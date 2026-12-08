@@ -63,12 +63,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * Retrieves Recurrence Policies in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurrencePolicies $params = null): \CommercetoolsSDK\DTOs\RecurrencePolicy\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\Get $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\RecurrencePolicy\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Recurrence Policies exist for the provided query predicate. Returns a `200` status if any Recurrence Policies match the query predicate, or a [NotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\RecurrencePolicies $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\RecurrencePolicy\\Draft',
             'nullable' => false,
@@ -155,10 +143,10 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * Creates a Recurrence Policy in the Project.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\RecurrencePolicies $params): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\RecurrencePolicy\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\Post $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
         /** @var \CommercetoolsSDK\DTOs\RecurrencePolicy $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,9 +170,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\RecurrencePolicy',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -194,10 +179,13 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * A Recurrence Policy can be deleted only if it is not referenced by any Embedded Price, Standalone Price, or (Custom) Line Item, otherwise a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\RecurrencePolicies\ByID $params): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\RecurrencePolicy $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -258,9 +246,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -268,10 +253,10 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * Retrieves a Recurrence Policy with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurrencePolicies\ByID $params = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\ByID\Get $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
         /** @var \CommercetoolsSDK\DTOs\RecurrencePolicy $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -303,7 +288,7 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -334,9 +319,6 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\RecurrencePolicy\\Update',
             'nullable' => false,
@@ -350,10 +332,10 @@ final class RecurrencePolicies extends \CommercetoolsSDK\Client
      *
      * Updates a Recurrence Policy using one or more [update actions](/api/projects/recurrence-policies#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\RecurrencePolicies\ByID $params): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\ByID $identifier, \CommercetoolsSDK\DTOs\RecurrencePolicy\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\ByID\Post $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
         /** @var \CommercetoolsSDK\DTOs\RecurrencePolicy $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

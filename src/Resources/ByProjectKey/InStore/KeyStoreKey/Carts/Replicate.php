@@ -89,10 +89,10 @@ final class Replicate extends \CommercetoolsSDK\Client
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\Replicate $identifier, \CommercetoolsSDK\DTOs\ReplicaCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\Replicate $identifier, \CommercetoolsSDK\DTOs\ReplicaCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

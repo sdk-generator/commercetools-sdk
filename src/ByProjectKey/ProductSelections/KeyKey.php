@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletion will only succeed if the Product Selection is not assigned to any [Store](ctp:api:type:Store).
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductSelections\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Selection
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/product-selections/key={key} [operationId: get.by.projectKey.product-selections.key={key}] */
     /**
      * Get ProductSelection by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductSelections\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product\Selection
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/product-selections/key={key} [operationId: head.by.projectKey.product-selections.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update ProductSelection by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductSelections\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Selection
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey $identifier, \CommercetoolsSDK\DTOs\Product\SelectionUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey::class)->post($identifier, $body, $query);
     }
 }

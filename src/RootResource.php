@@ -30,8 +30,8 @@ final class RootResource extends \CommercetoolsSDK\CommercetoolsComposableCommer
     /**
      * Update Project
      */
-    public static function postByProjectKey(string $projectKey, \CommercetoolsSDK\DTOs\Project\Update $payload): \CommercetoolsSDK\DTOs\Project
+    public static function postByProjectKey(string $projectKey, \CommercetoolsSDK\DTOs\Project\Update $body): \CommercetoolsSDK\DTOs\Project
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\RootResource::class)->postByProjectKey($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\RootResource::class)->postByProjectKey($projectKey, $body);
     }
 }

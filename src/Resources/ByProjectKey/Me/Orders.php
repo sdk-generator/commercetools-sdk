@@ -65,12 +65,6 @@ final class Orders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -83,10 +77,10 @@ final class Orders extends \CommercetoolsSDK\Client
      * - If no Orders exist for the provided query predicate.
      * - If an Order exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Orders $params = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Get $query = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Order\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -111,9 +105,6 @@ final class Orders extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -126,9 +117,9 @@ final class Orders extends \CommercetoolsSDK\Client
      * - If no Orders exist that match the provided query predicate.
      * - If one or more Orders exist but don't have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Orders $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -163,9 +154,6 @@ final class Orders extends \CommercetoolsSDK\Client
                     'type' => 'string',
                 ],
             ],
-        ],
-        'querySerialization' => [
-            'expand' => 'multi',
         ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\OrderFromCartDraft',
@@ -202,10 +190,10 @@ final class Orders extends \CommercetoolsSDK\Client
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Orders $params): \CommercetoolsSDK\DTOs\Order
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromCartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
         /** @var \CommercetoolsSDK\DTOs\Order $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -268,9 +256,6 @@ final class Orders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -283,10 +268,10 @@ final class Orders extends \CommercetoolsSDK\Client
      * - If no Order exists for the provided `id`.
      * - If the Order exists but does not have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Orders\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Orders\ByID $params = null): \CommercetoolsSDK\DTOs\Order
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
         /** @var \CommercetoolsSDK\DTOs\Order $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -325,7 +310,7 @@ final class Orders extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Orders\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 }

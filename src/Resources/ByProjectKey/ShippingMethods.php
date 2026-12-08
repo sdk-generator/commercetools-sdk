@@ -65,12 +65,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -78,10 +72,10 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Retrieves all ShippingMethods in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods $params = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -106,9 +100,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -116,9 +107,9 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Checks if one or more ShippingMethods exist for the provided query predicate. Returns a `200 OK` status if any ShippingMethods match the query predicate or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -144,9 +135,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShippingMethod\\Draft',
             'nullable' => false,
@@ -160,10 +148,10 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Creates a ShippingMethod in the Project.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ShippingMethods $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\ShippingMethod\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\Post $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -188,9 +176,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\ShippingMethod',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -198,10 +183,13 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Deletes a ShippingMethod in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ShippingMethods\ByID $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -264,9 +252,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -274,10 +259,10 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Retrieves a ShippingMethod with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\ByID $params = null): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\ByID\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -311,7 +296,7 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -343,9 +328,6 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShippingMethod\\Update',
             'nullable' => false,
@@ -359,10 +341,10 @@ final class ShippingMethods extends \CommercetoolsSDK\Client
      *
      * Updates a ShippingMethod in the Project using one or more [update actions](/api/projects/shippingMethods#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ShippingMethods\ByID $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\ByID $identifier, \CommercetoolsSDK\DTOs\ShippingMethod\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\ByID\Post $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

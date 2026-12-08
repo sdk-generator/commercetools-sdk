@@ -64,13 +64,6 @@ final class Products extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -78,10 +71,10 @@ final class Products extends \CommercetoolsSDK\Client
      *
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Products $params = null): \CommercetoolsSDK\DTOs\Product\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Get $query = null): \CommercetoolsSDK\DTOs\Product\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -104,9 +97,6 @@ final class Products extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -114,9 +104,9 @@ final class Products extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Products exist for the provided query predicate. Returns a `200` status if any Products match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Products $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -141,10 +131,6 @@ final class Products extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\Draft',
             'nullable' => false,
@@ -162,10 +148,10 @@ final class Products extends \CommercetoolsSDK\Client
      *
      * A failed response can return an [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError) error.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Products $params): \CommercetoolsSDK\DTOs\Product
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Post $query = null): \CommercetoolsSDK\DTOs\Product
     {
         /** @var \CommercetoolsSDK\DTOs\Product $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -189,10 +175,6 @@ final class Products extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Product',
-        'querySerialization' => [
-            'expand' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
     ];
 
     /**
@@ -201,10 +183,13 @@ final class Products extends \CommercetoolsSDK\Client
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      * Produces the [ProductDeleted](/projects/messages/product-catalog-messages#product-deleted) Message.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Products\ByID $params): \CommercetoolsSDK\DTOs\Product
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Product
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Product $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -265,10 +250,6 @@ final class Products extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
     ];
 
     /**
@@ -276,10 +257,10 @@ final class Products extends \CommercetoolsSDK\Client
      *
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Products\ByID $params = null): \CommercetoolsSDK\DTOs\Product
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product
     {
         /** @var \CommercetoolsSDK\DTOs\Product $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -311,7 +292,7 @@ final class Products extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -342,10 +323,6 @@ final class Products extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\Update',
             'nullable' => false,
@@ -361,10 +338,10 @@ final class Products extends \CommercetoolsSDK\Client
      *
      * A failed response can return a [DuplicatePriceScope](ctp:api:type:DuplicatePriceScopeError), [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError), [DuplicateVariantValues](ctp:api:type:DuplicateVariantValuesError), [DuplicateAttributeValue](ctp:api:type:DuplicateAttributeValueError), or [DuplicateAttributeValues](ctp:api:type:DuplicateAttributeValuesError) error.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Products\ByID $params): \CommercetoolsSDK\DTOs\Product
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\DTOs\Product\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Product
     {
         /** @var \CommercetoolsSDK\DTOs\Product $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

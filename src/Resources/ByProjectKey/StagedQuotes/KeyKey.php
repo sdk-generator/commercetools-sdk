@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\StagedQuote',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a StagedQuote in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StagedQuotes\KeyKey $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a StagedQuote with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StagedQuotes\KeyKey $params = null): \CommercetoolsSDK\DTOs\StagedQuote
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StagedQuoteUpdate',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a StagedQuote in the Project using one or more [update actions](/api/projects/staged-quotes#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StagedQuotes\KeyKey $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\KeyKey $identifier, \CommercetoolsSDK\DTOs\StagedQuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

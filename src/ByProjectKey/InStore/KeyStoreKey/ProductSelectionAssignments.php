@@ -17,8 +17,8 @@ final class ProductSelectionAssignments extends \CommercetoolsSDK\CommercetoolsC
      * the response contains assignments including both the Product and the Product Selection.
      * Only Products of Product Selections that are activated in the Store will be returned.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $params = null): \CommercetoolsSDK\DTOs\ProductsInStorePagedQueryResponse
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments\Get $query = null): \CommercetoolsSDK\DTOs\ProductsInStorePagedQueryResponse
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments::class)->get($identifier, $query);
     }
 }

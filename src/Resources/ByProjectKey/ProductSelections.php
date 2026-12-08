@@ -63,21 +63,15 @@ final class ProductSelections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query ProductSelections
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductSelections $params = null): \CommercetoolsSDK\DTOs\Product\SelectionPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\Get $query = null): \CommercetoolsSDK\DTOs\Product\SelectionPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\SelectionPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class ProductSelections extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class ProductSelections extends \CommercetoolsSDK\Client
      *
      * Checks if one or more ProductSelections exist for the provided query predicate. Returns a `200` status if any ProductSelections match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ProductSelections $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class ProductSelections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\SelectionDraft',
             'nullable' => false,
@@ -151,10 +139,10 @@ final class ProductSelections extends \CommercetoolsSDK\Client
     /**
      * Create ProductSelection
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ProductSelections $params): \CommercetoolsSDK\DTOs\Product\Selection
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\SelectionDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\Post $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Selection $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -178,9 +166,6 @@ final class ProductSelections extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Product\\Selection',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -188,10 +173,13 @@ final class ProductSelections extends \CommercetoolsSDK\Client
      *
      * Deletion will only succeed if the Product Selection is not assigned to any [Store](ctp:api:type:Store).
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductSelections\ByID $params): \CommercetoolsSDK\DTOs\Product\Selection
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Product\Selection $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -252,18 +240,15 @@ final class ProductSelections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get ProductSelection by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductSelections\ByID $params = null): \CommercetoolsSDK\DTOs\Product\Selection
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Selection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -295,7 +280,7 @@ final class ProductSelections extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -326,9 +311,6 @@ final class ProductSelections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\SelectionUpdate',
             'nullable' => false,
@@ -340,10 +322,10 @@ final class ProductSelections extends \CommercetoolsSDK\Client
     /**
      * Update ProductSelection by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductSelections\ByID $params): \CommercetoolsSDK\DTOs\Product\Selection
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\ByID $identifier, \CommercetoolsSDK\DTOs\Product\SelectionUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Product\Selection
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Selection $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

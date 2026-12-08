@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletes a ShippingMethod in the Project.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ShippingMethods\KeyKey $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/shipping-methods/key={key} [operationId: get.by.projectKey.shipping-methods.key={key}] */
@@ -23,9 +23,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a ShippingMethod with the provided `key`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\KeyKey $params = null): \CommercetoolsSDK\DTOs\ShippingMethod
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/shipping-methods/key={key} [operationId: head.by.projectKey.shipping-methods.key={key}] */
@@ -45,8 +45,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a ShippingMethod in the Project using one or more [update actions](/api/projects/shippingMethods#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ShippingMethods\KeyKey $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\DTOs\ShippingMethod\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\KeyKey::class)->post($identifier, $body, $query);
     }
 }

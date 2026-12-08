@@ -12,9 +12,9 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves all Zones in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Zones $params = null): \CommercetoolsSDK\DTOs\Zone\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Get $query = null): \CommercetoolsSDK\DTOs\Zone\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/zones [operationId: head.by.projectKey.zones] */
@@ -23,9 +23,9 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if one or more Zones exist for the provided query predicate. Returns a `200 OK` status if any Zones match the query predicate, or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Zones $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/zones [operationId: post.by.projectKey.zones] */
@@ -34,9 +34,9 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Creates a Zone in the Project.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Zones $params): \CommercetoolsSDK\DTOs\Zone
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Zone\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Post $query = null): \CommercetoolsSDK\DTOs\Zone
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/zones/{ID} [operationId: delete.by.projectKey.zones.by.ID] */
@@ -45,9 +45,9 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Deletes a Zone in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Zones\ByID $params): \CommercetoolsSDK\DTOs\Zone
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Zone
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/zones/{ID} [operationId: get.by.projectKey.zones.by.ID] */
@@ -56,9 +56,9 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves a Zone with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Zones\ByID $params = null): \CommercetoolsSDK\DTOs\Zone
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Zone
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/zones/{ID} [operationId: head.by.projectKey.zones.by.ID] */
@@ -76,8 +76,8 @@ final class Zones extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
     /**
      * Update Zone by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Zones\ByID $params): \CommercetoolsSDK\DTOs\Zone
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\DTOs\Zone\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Zone
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Zones::class)->postByID($identifier, $body, $query);
     }
 }

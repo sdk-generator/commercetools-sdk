@@ -19,9 +19,9 @@ final class ActiveCart extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      * - If no active Cart exists.
      * - If an active Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\ActiveCart $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ActiveCart\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ActiveCart::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ActiveCart::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/active-cart [operationId: head.by.projectKey.me.active-cart] */

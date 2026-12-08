@@ -73,7 +73,7 @@ final class Associates extends \CommercetoolsSDK\Client
     public function getByAssociateId(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByBusinessUnitId\Associates\ByAssociateId $identifier): \CommercetoolsSDK\DTOs\BusinessUnit\Associate\Response
     {
         /** @var \CommercetoolsSDK\DTOs\BusinessUnit\Associate\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ASSOCIATE_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ASSOCIATE_ID), path: $identifier);
         return $result;
     }
 }

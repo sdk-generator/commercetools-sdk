@@ -12,9 +12,9 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Retrieves Payments in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Payments $params = null): \CommercetoolsSDK\DTOs\Payment\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Get $query = null): \CommercetoolsSDK\DTOs\Payment\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/payments [operationId: head.by.projectKey.payments] */
@@ -23,9 +23,9 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Checks if one or more Payments exist for the provided query predicate. Returns a `200` status if any Payments match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Payments $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/payments [operationId: post.by.projectKey.payments] */
@@ -35,9 +35,9 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      * Creates a Payment in the Project.
      * Creating a Payment produces the [PaymentCreated](ctp:api:type:PaymentCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Payments $params): \CommercetoolsSDK\DTOs\Payment
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Payment\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Post $query = null): \CommercetoolsSDK\DTOs\Payment
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/payments/{ID} [operationId: delete.by.projectKey.payments.by.ID] */
@@ -46,9 +46,9 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Deletes a Payment in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Payments\ByID $params): \CommercetoolsSDK\DTOs\Payment
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Payment
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/payments/{ID} [operationId: get.by.projectKey.payments.by.ID] */
@@ -57,9 +57,9 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Retrieves a Payment with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Payments\ByID $params = null): \CommercetoolsSDK\DTOs\Payment
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Payment
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/payments/{ID} [operationId: head.by.projectKey.payments.by.ID] */
@@ -79,8 +79,8 @@ final class Payments extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Updates a Payment in the Project using one or more [update actions](/api/projects/payments#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Payments\ByID $params): \CommercetoolsSDK\DTOs\Payment
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\DTOs\Payment\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Payment
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Payments::class)->postByID($identifier, $body, $query);
     }
 }

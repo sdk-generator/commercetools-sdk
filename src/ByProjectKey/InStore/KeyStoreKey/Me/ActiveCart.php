@@ -20,9 +20,9 @@ final class ActiveCart extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      * - If an active Cart exists but does not have a `store` specified, or the `store` field references a different Store.
      * - If an active Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ActiveCart::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/me/active-cart [operationId: head.by.projectKey.in-store.key={storeKey}.me.active-cart] */

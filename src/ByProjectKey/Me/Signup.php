@@ -14,8 +14,8 @@ final class Signup extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Creating a Customer produces the [CustomerCreated](ctp:api:type:CustomerCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerDraft $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerDraft $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Signup::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Signup::class)->post($projectKey, $body);
     }
 }

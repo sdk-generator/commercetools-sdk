@@ -63,11 +63,6 @@ final class ProductSelectionAssignments extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -80,10 +75,10 @@ final class ProductSelectionAssignments extends \CommercetoolsSDK\Client
      * the response contains assignments including both the Product and the Product Selection.
      * Only Products of Product Selections that are activated in the Store will be returned.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $params = null): \CommercetoolsSDK\DTOs\ProductsInStorePagedQueryResponse
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ProductSelectionAssignments\Get $query = null): \CommercetoolsSDK\DTOs\ProductsInStorePagedQueryResponse
     {
         /** @var \CommercetoolsSDK\DTOs\ProductsInStorePagedQueryResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 }

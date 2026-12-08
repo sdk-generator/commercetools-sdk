@@ -12,8 +12,8 @@ final class Graphql extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
      *
      * Execute a GraphQL request.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\GraphQL\Request $payload): \CommercetoolsSDK\DTOs\GraphQL\Response
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\GraphQL\Request $body): \CommercetoolsSDK\DTOs\GraphQL\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Graphql::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Graphql::class)->post($projectKey, $body);
     }
 }

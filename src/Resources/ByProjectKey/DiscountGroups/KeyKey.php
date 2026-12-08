@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Discount\\Group',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -39,10 +36,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * If the DiscountGroup is referenced by a CartDiscount, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountGroups\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -103,9 +103,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -113,10 +110,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a DiscountGroup with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountGroups\KeyKey $params = null): \CommercetoolsSDK\DTOs\Discount\Group
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -149,7 +146,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -180,9 +177,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\GroupUpdate',
             'nullable' => false,
@@ -196,10 +190,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a DiscountGroup in the Project using one or more [update actions](/api/projects/discount-groups#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountGroups\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\KeyKey $identifier, \CommercetoolsSDK\DTOs\Discount\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

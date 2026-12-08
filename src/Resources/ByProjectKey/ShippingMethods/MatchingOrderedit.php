@@ -77,10 +77,13 @@ final class MatchingOrderedit extends \CommercetoolsSDK\Client
      *
      * If the OrderEdit preview cannot be generated, an [EditPreviewFailed](ctp:api:type:EditPreviewFailedError) error is returned.
      */
-    public function get(string $projectKey, \CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\MatchingOrderedit $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingOrderedit\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -148,9 +151,12 @@ final class MatchingOrderedit extends \CommercetoolsSDK\Client
      *
      * Checks if an active ShippingMethod that can ship to the provided [Location](ctp:api:type:Location) exists for the provided [OrderEdit](ctp:api:type:OrderEdit). Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods\MatchingOrderedit $params): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingOrderedit\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 }

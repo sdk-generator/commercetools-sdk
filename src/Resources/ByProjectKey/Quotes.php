@@ -63,12 +63,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Retrieves all Quotes in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Quotes $params = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\Get $query = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Quotes exist for the provided query predicate. Returns a `200 OK` status if any Quotes match the query predicate, or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Quotes $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Quote\\Draft',
             'nullable' => false,
@@ -155,10 +143,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Creates a Quote in the Project.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Quotes $params): \CommercetoolsSDK\DTOs\Quote
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Quote\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,9 +170,6 @@ final class Quotes extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Quote',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -192,10 +177,13 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Deletes a Quote in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Quotes\ByID $params): \CommercetoolsSDK\DTOs\Quote
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Quote
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -256,9 +244,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -266,10 +251,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Retrieves a Quote with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Quotes\ByID $params = null): \CommercetoolsSDK\DTOs\Quote
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -301,7 +286,7 @@ final class Quotes extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -332,9 +317,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Quote\\Update',
             'nullable' => false,
@@ -348,10 +330,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Updates a Quote in the Project using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Quotes\ByID $params): \CommercetoolsSDK\DTOs\Quote
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\ByID $identifier, \CommercetoolsSDK\DTOs\Quote\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

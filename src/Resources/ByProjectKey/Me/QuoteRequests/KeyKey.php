@@ -64,9 +64,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -74,10 +71,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a QuoteRequest with the provided `key` for the authenticated Customer.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\QuoteRequests\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote\Request
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -111,7 +108,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -143,9 +140,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\QuoteRequestUpdate',
             'nullable' => false,
@@ -159,10 +153,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a QuoteRequest for the authenticated Customer using one or more [update actions](/api/projects/quote-requests#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\QuoteRequests\KeyKey $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\QuoteRequestUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

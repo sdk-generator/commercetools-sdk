@@ -10,9 +10,9 @@ final class Customers extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
     /**
      * Query Customers
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Customers $params = null): \CommercetoolsSDK\DTOs\Customer\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\Get $query = null): \CommercetoolsSDK\DTOs\Customer\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/customers [operationId: head.by.projectKey.customers] */
@@ -21,9 +21,9 @@ final class Customers extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Checks if one or more Customers exist for the provided query predicate. Returns a `200` status if any Customers match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Customers $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/customers [operationId: post.by.projectKey.customers] */
@@ -34,9 +34,9 @@ final class Customers extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Creating a Customer produces the [CustomerCreated](ctp:api:type:CustomerCreatedMessage) Message. Simultaneously creating two Customers with the same email address can return a [LockedField](ctp:api:type:LockedFieldError) error.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Customers $params): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\Post $query = null): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/customers/{ID} [operationId: delete.by.projectKey.customers.by.ID] */
@@ -45,18 +45,18 @@ final class Customers extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Deleting a Customer produces the [CustomerDeleted](ctp:api:type:CustomerDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Customers\ByID $params): \CommercetoolsSDK\DTOs\Customer
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/customers/{ID} [operationId: get.by.projectKey.customers.by.ID] */
     /**
      * Get Customer by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Customers\ByID $params = null): \CommercetoolsSDK\DTOs\Customer
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/customers/{ID} [operationId: head.by.projectKey.customers.by.ID] */
@@ -76,8 +76,8 @@ final class Customers extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Simultaneously updating two Customers with the same email address can return a [LockedField](ctp:api:type:LockedFieldError) error.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Customers\ByID $params): \CommercetoolsSDK\DTOs\Customer
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\ByID $identifier, \CommercetoolsSDK\DTOs\Customer\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers::class)->postByID($identifier, $body, $query);
     }
 }

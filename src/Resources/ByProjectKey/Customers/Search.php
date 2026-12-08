@@ -77,7 +77,7 @@ final class Search extends \CommercetoolsSDK\Client
      */
     public function head(string $projectKey): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey]);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey]);
         return;
     }
 
@@ -145,10 +145,10 @@ final class Search extends \CommercetoolsSDK\Client
      * If the initial indexing is in progress or the feature is inactive, a [SearchNotReady](ctp:api:type:SearchNotReadyError) error is returned.
      * If inactive, you can [reactivate](/api/customers-apis-overview#reactivate) it.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Search\Request $payload): \CommercetoolsSDK\DTOs\Customer\PagedSearch\Response
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Search\Request $body): \CommercetoolsSDK\DTOs\Customer\PagedSearch\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\PagedSearch\Response $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

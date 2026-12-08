@@ -64,17 +64,6 @@ final class Search extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/text\\.[a-z]{2}(-[A-Z]{2})?/' => 'multi',
-            'expand' => 'multi',
-            'facet' => 'multi',
-            'filter' => 'multi',
-            'filter.facets' => 'multi',
-            'filter.query' => 'multi',
-            'localeProjection' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-            'sort' => 'multi',
-        ],
     ];
 
     /**
@@ -85,10 +74,10 @@ final class Search extends \CommercetoolsSDK\Client
      * Exceeding this limit will result in URL truncation, potentially leading to unexpected results.
      * For funnel searches on Product Listing Pages, where users select multiple filters, we recommend the [POST](ctp:api:endpoint:/{projectKey}/product-projections/search:POST) method which passes the query parameters within the request body, avoiding URL length restrictions.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections\Search $params = null): \CommercetoolsSDK\DTOs\Product\ProjectionPagedSearch\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Search\Get $query = null): \CommercetoolsSDK\DTOs\Product\ProjectionPagedSearch\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\ProjectionPagedSearch\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 }

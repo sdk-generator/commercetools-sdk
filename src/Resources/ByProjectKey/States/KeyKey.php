@@ -26,18 +26,18 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\State',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete State by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\States\KeyKey $params): \CommercetoolsSDK\DTOs\State
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\State
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\State $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -98,18 +98,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get State by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\States\KeyKey $params = null): \CommercetoolsSDK\DTOs\State
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\State
     {
         /** @var \CommercetoolsSDK\DTOs\State $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -141,7 +138,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -172,9 +169,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\State\\Update',
             'nullable' => false,
@@ -186,10 +180,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update State by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\States\KeyKey $params): \CommercetoolsSDK\DTOs\State
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\DTOs\State\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\State
     {
         /** @var \CommercetoolsSDK\DTOs\State $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

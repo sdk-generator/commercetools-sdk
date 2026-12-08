@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Cart',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a Cart in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Carts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -111,10 +108,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * Retrieves a Cart with the provided `key`.
      * To ensure the Cart is up-to-date with current values (such as Prices and Discounts), use the [Recalculate](ctp:api:type:CartRecalculateAction) update action.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Carts\KeyKey $params = null): \CommercetoolsSDK\DTOs\Cart
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -146,7 +143,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -177,9 +174,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Cart\\Update',
             'nullable' => false,
@@ -193,10 +187,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a Cart in the Project using one or more [update actions](/api/projects/carts#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Carts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\DTOs\Cart\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

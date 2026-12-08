@@ -79,10 +79,10 @@ final class Merge extends \CommercetoolsSDK\Client
      *
      * For more information about merge mode behaviors, merge rules, and tax recalculation, see [Merge a Cart](/api/carts-orders-apis-overview#merge-a-cart).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\CustomerIdCustomerId\Merge $identifier, \CommercetoolsSDK\DTOs\MergeCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\CustomerIdCustomerId\Merge $identifier, \CommercetoolsSDK\DTOs\MergeCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

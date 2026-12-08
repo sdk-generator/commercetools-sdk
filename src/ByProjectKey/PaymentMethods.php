@@ -12,9 +12,9 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Retrieves all PaymentMethods in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\PaymentMethods $params = null): \CommercetoolsSDK\DTOs\Payment\MethodPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\Get $query = null): \CommercetoolsSDK\DTOs\Payment\MethodPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/payment-methods [operationId: head.by.projectKey.payment-methods] */
@@ -24,9 +24,9 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      * Checks if one or more PaymentMethods exist for the provided query predicate.
      * Returns a `200` status if any PaymentMethods match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\PaymentMethods $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/payment-methods [operationId: post.by.projectKey.payment-methods] */
@@ -36,9 +36,9 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      * Creates a PaymentMethod in the Project.
      * This request generates the [PaymentMethodCreated](ctp:api:type:PaymentMethodCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\PaymentMethods $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Payment\MethodDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\Post $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/payment-methods/{ID} [operationId: delete.by.projectKey.payment-methods.by.ID] */
@@ -48,9 +48,9 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      * Deletes a PaymentMethod in the Project.
      * This request generates the [PaymentMethodDeleted](ctp:api:type:PaymentMethodDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\PaymentMethods\ByID $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/payment-methods/{ID} [operationId: get.by.projectKey.payment-methods.by.ID] */
@@ -59,9 +59,9 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Retrieves a PaymentMethod with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\PaymentMethods\ByID $params = null): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/payment-methods/{ID} [operationId: head.by.projectKey.payment-methods.by.ID] */
@@ -82,8 +82,8 @@ final class PaymentMethods extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Updates a PaymentMethod in the Project using one or more [update actions](/api/projects/payment-methods#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\PaymentMethods\ByID $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\ByID $identifier, \CommercetoolsSDK\DTOs\Payment\MethodUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods::class)->postByID($identifier, $body, $query);
     }
 }

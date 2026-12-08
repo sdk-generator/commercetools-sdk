@@ -17,9 +17,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If no ShoppingList exists for the provided query predicate.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\ShoppingLists $params = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/shopping-lists [operationId: head.by.projectKey.me.shopping-lists] */
@@ -33,9 +33,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If no ShoppingList exists for the provided query predicate.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\ShoppingLists $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/me/shopping-lists [operationId: post.by.projectKey.me.shopping-lists] */
@@ -44,9 +44,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Creates a ShoppingList for the authenticated Customer or anonymous user. The `customerId` or `anonymousId` on the ShoppingList is automatically set based on the given [customer:{id}](/scopes#internal-oauth) or [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\ShoppingLists $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\ShoppingListDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/me/shopping-lists/{ID} [operationId: delete.by.projectKey.me.shopping-lists.by.ID] */
@@ -60,9 +60,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If no ShoppingList exists with the provided `id`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/me/shopping-lists/{ID} [operationId: get.by.projectKey.me.shopping-lists.by.ID] */
@@ -76,9 +76,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If no ShoppingList exists with the provided `id`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\ShoppingLists\ByID $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\ByID\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/shopping-lists/{ID} [operationId: head.by.projectKey.me.shopping-lists.by.ID] */
@@ -108,8 +108,8 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If no ShoppingList exists for the provided `id`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DTOs\My\ShoppingListUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\ByID\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\ShoppingLists::class)->postByID($identifier, $body, $query);
     }
 }

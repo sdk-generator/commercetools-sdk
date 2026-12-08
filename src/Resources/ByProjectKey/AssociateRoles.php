@@ -63,21 +63,15 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query AssociateRoles
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles $params = null): \CommercetoolsSDK\DTOs\AssociateRole\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
      *
      * Checks if one or more AssociateRoles exist for the provided query predicate. Returns a `200` status if any AssociateRole match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\AssociateRoles $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\AssociateRole\\Draft',
             'nullable' => false,
@@ -153,10 +141,10 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
      *
      * Creating a Associate Role generates the [AssociateRoleCreated](ctp:api:type:AssociateRoleCreatedMessage) Message.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\AssociateRole\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -180,18 +168,18 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\AssociateRole',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete AssociateRole by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AssociateRoles\ByID $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -252,18 +240,15 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get AssociateRole by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles\ByID $params = null): \CommercetoolsSDK\DTOs\AssociateRole
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -295,7 +280,7 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -326,9 +311,6 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\AssociateRole\\Update',
             'nullable' => false,
@@ -340,10 +322,10 @@ final class AssociateRoles extends \CommercetoolsSDK\Client
     /**
      * Update AssociateRole by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles\ByID $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\DTOs\AssociateRole\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

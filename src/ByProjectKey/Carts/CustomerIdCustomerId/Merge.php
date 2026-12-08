@@ -18,8 +18,8 @@ final class Merge extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *     - The referenced Shipping Method is scoped to a Store that differs from the Cart's Store.
      *     - The referenced Shipping Method is scoped to a Store, but the Cart does not belong to a Store.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\CustomerIdCustomerId\Merge $identifier, \CommercetoolsSDK\DTOs\MergeCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\CustomerIdCustomerId\Merge $identifier, \CommercetoolsSDK\DTOs\MergeCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\CustomerIdCustomerId\Merge::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\CustomerIdCustomerId\Merge::class)->post($identifier, $body);
     }
 }

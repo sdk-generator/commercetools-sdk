@@ -64,21 +64,15 @@ final class Channels extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Channels
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Channels $params = null): \CommercetoolsSDK\DTOs\Channel\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\Get $query = null): \CommercetoolsSDK\DTOs\Channel\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Channel\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Channels extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Channels extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Channels exist for the provided query predicate. Returns a `200` status if any Channels match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Channels $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class Channels extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Channel\\Draft',
             'nullable' => false,
@@ -154,10 +142,10 @@ final class Channels extends \CommercetoolsSDK\Client
     /**
      * Create Channel
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Channels $params): \CommercetoolsSDK\DTOs\Channel
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Channel\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\Post $query = null): \CommercetoolsSDK\DTOs\Channel
     {
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,9 +170,6 @@ final class Channels extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Channel',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -192,10 +177,13 @@ final class Channels extends \CommercetoolsSDK\Client
      *
      * If the Channel is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Channels\ByID $params): \CommercetoolsSDK\DTOs\Channel
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Channel
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -257,18 +245,15 @@ final class Channels extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get Channel by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Channels\ByID $params = null): \CommercetoolsSDK\DTOs\Channel
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Channel
     {
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -301,7 +286,7 @@ final class Channels extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -333,9 +318,6 @@ final class Channels extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Channel\\Update',
             'nullable' => false,
@@ -347,10 +329,10 @@ final class Channels extends \CommercetoolsSDK\Client
     /**
      * Update Channel by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Channels\ByID $params): \CommercetoolsSDK\DTOs\Channel
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\ByID $identifier, \CommercetoolsSDK\DTOs\Channel\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Channel
     {
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

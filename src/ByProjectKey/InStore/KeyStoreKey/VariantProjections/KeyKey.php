@@ -24,9 +24,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * - To access Variant Projections in the context of a Store, the `view_products:{projectKey}:{storeKey}` scope is required.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/variant-projections/key={key} [operationId: head.by.projectKey.in-store.key={storeKey}.variant-projections.key={key}] */
@@ -36,8 +36,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Checks if a Variant Projection exists with the provided `key` in the specified [Store](ctp:api:type:Store).
      * Returns a `200` status if the Variant Projection exists, or a `404` status otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey::class)->head($identifier, $query);
     }
 }

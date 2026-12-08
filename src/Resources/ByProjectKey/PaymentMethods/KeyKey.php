@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Payment\\Method',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -37,10 +34,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * Deletes a PaymentMethod in the Project.
      * This request generates the [PaymentMethodDeleted](ctp:api:type:PaymentMethodDeletedMessage) Message.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\PaymentMethods\KeyKey $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Payment\Method $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -101,9 +101,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -111,10 +108,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a PaymentMethod with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\PaymentMethods\KeyKey $params = null): \CommercetoolsSDK\DTOs\Payment\Method
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
         /** @var \CommercetoolsSDK\DTOs\Payment\Method $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -147,7 +144,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -178,9 +175,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Payment\\MethodUpdate',
             'nullable' => false,
@@ -194,10 +188,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a PaymentMethod in the Project using one or more [update actions](/api/projects/payment-methods#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\PaymentMethods\KeyKey $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\DTOs\Payment\MethodUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
         /** @var \CommercetoolsSDK\DTOs\Payment\Method $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

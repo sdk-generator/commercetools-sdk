@@ -12,9 +12,9 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * Retrieves [Categories](ctp:api:type:Category) that are either assigned to the specified [Store](ctp:api:type:Store) or global.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Categories $params = null): \CommercetoolsSDK\DTOs\Category\PagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\Get $query = null): \CommercetoolsSDK\DTOs\Category\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/categories [operationId: head.by.projectKey.in-store.key={storeKey}.categories] */
@@ -25,9 +25,9 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * For global Categories, use the [Check if Category exists by Query Predicate](ctp:api:endpoint:/{projectKey}/categories:HEAD) endpoint.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Categories $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->head($identifier, $query);
     }
 
     /** POST /{projectKey}/in-store/key={storeKey}/categories [operationId: post.by.projectKey.in-store.key={storeKey}.categories] */
@@ -42,9 +42,9 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * Creating a Category produces the [CategoryCreated](ctp:api:type:CategoryCreatedMessage) Message.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Categories $params): \CommercetoolsSDK\DTOs\Category
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories $identifier, \CommercetoolsSDK\DTOs\Category\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\Post $query = null): \CommercetoolsSDK\DTOs\Category
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->post($identifier, $body, $query);
     }
 
     /** DELETE /{projectKey}/in-store/key={storeKey}/categories/{ID} [operationId: delete.by.projectKey.in-store.key={storeKey}.categories.by.ID] */
@@ -59,9 +59,9 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * If the Category does not exist in the Store, a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $params): \CommercetoolsSDK\DTOs\Category
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Category
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/categories/{ID} [operationId: get.by.projectKey.in-store.key={storeKey}.categories.by.ID] */
@@ -74,9 +74,9 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * If the Category does not exist in the Store, a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $params = null): \CommercetoolsSDK\DTOs\Category
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Category
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/categories/{ID} [operationId: head.by.projectKey.in-store.key={storeKey}.categories.by.ID] */
@@ -102,8 +102,8 @@ final class Categories extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * If the Category does not exist in the Store, a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $params): \CommercetoolsSDK\DTOs\Category
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Categories\ByID $identifier, \CommercetoolsSDK\DTOs\Category\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Categories\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Category
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Categories::class)->postByID($identifier, $body, $query);
     }
 }

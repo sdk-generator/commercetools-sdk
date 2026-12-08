@@ -20,9 +20,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * - To retrieve the staged representation (draft data), the API Client must have the `view_products:{projectKey}` scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\VariantProjections $params = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\Get $query = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/variant-projections [operationId: head.by.projectKey.variant-projections] */
@@ -32,9 +32,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      * Checks if a Variant Projection exists for the provided query predicate.
      * Returns a `200` status if any Variant Projections match, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\VariantProjections $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->head($projectKey, $query);
     }
 
     /** GET /{projectKey}/variant-projections/{ID} [operationId: get.by.projectKey.variant-projections.by.ID] */
@@ -43,9 +43,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * Retrieves a Variant Projection by its ID.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\VariantProjections\ByID $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/variant-projections/{ID} [operationId: head.by.projectKey.variant-projections.by.ID] */
@@ -54,8 +54,8 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * Checks if a VariantProjection exists with the provided `id`. Returns a `200` status if the VariantProjection exists, or a `404` status otherwise.
      */
-    public static function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\VariantProjections\ByID $params = null): void
+    public static function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\ByID\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->headByID($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections::class)->headByID($identifier, $query);
     }
 }

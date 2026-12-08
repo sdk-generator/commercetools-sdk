@@ -18,9 +18,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If a ShoppingList exists but does not have a `store` specified, or the `store` field references a different Store.
      * - If a ShoppingList exists in a Store but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $params = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/me/shopping-lists [operationId: head.by.projectKey.in-store.key={storeKey}.me.shopping-lists] */
@@ -35,9 +35,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If a ShoppingList matches the query predicate but does not have a `store` specified, or the `store` field references a different Store.
      * - If a ShoppingList exists in a Store but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->head($identifier, $query);
     }
 
     /** POST /{projectKey}/in-store/key={storeKey}/me/shopping-lists [operationId: post.by.projectKey.in-store.key={storeKey}.me.shopping-lists] */
@@ -48,9 +48,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * When using this endpoint, the `store` field of a ShoppingList is always set to the Store specified in the path parameter.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists $identifier, \CommercetoolsSDK\DTOs\My\ShoppingListDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->post($identifier, $body, $query);
     }
 
     /** DELETE /{projectKey}/in-store/key={storeKey}/me/shopping-lists/{ID} [operationId: delete.by.projectKey.in-store.key={storeKey}.me.shopping-lists.by.ID] */
@@ -65,9 +65,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If a ShoppingList matches the provided `id` but does not have a `store` specified, or the `store` field references a different Store.
      * - If a ShoppingList matches the provided `id` in a Store but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/me/shopping-lists/{ID} [operationId: get.by.projectKey.in-store.key={storeKey}.me.shopping-lists.by.ID] */
@@ -82,9 +82,9 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If a ShoppingList matches the provided `id` but does not have a `store` specified, or the `store` field references a different Store.
      * - If a ShoppingList matches the provided `id` in a Store but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/me/shopping-lists/{ID} [operationId: head.by.projectKey.in-store.key={storeKey}.me.shopping-lists.by.ID] */
@@ -116,8 +116,8 @@ final class ShoppingLists extends \CommercetoolsSDK\CommercetoolsComposableComme
      * - If a ShoppingList matches the provided `id` but does not have a `store` specified, or the `store` field references a different Store.
      * - If a ShoppingList matches the provided `id` in a Store but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DTOs\My\ShoppingListUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists\ByID\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\ShoppingLists::class)->postByID($identifier, $body, $query);
     }
 }

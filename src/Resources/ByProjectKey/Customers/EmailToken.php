@@ -72,10 +72,10 @@ final class EmailToken extends \CommercetoolsSDK\Client
      * Creating an email token for the Customer produces the [CustomerEmailTokenCreated](ctp:api:type:CustomerEmailTokenCreatedMessage) Message.
      * The Message will include the token's value, if the token's validity is 60 minutes or less.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\CreateEmailToken $payload): \CommercetoolsSDK\DTOs\Customer\Token
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\CreateEmailToken $body): \CommercetoolsSDK\DTOs\Customer\Token
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\Token $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

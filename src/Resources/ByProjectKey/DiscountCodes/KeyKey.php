@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Discount\\Code',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -38,10 +35,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountCodes\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -102,9 +102,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -112,10 +109,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Discount\Code
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -147,7 +144,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -178,9 +175,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\CodeUpdate',
             'nullable' => false,
@@ -194,10 +188,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\DTOs\Discount\CodeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

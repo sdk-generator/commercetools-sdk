@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Variant Projection by its key.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\VariantProjections\KeyKey $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/variant-projections/key={key} [operationId: head.by.projectKey.variant-projections.key={key}] */
@@ -23,8 +23,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Checks if a VariantProjection exists with the provided `key`. Returns a `200` status if the VariantProjection exists, or a `404` status otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\VariantProjections\KeyKey $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\KeyKey\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections\KeyKey::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\VariantProjections\KeyKey::class)->head($identifier, $query);
     }
 }

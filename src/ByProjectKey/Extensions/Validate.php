@@ -18,8 +18,8 @@ final class Validate extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      * - uniqueness of the `key`
      * - that the Extensions in `dependencies` exist and are triggered by the same resource types and actions, and the depth and cycles of the resulting chain
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $payload): void
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $body): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\Validate::class)->post($projectKey, $payload);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\Validate::class)->post($projectKey, $body);
     }
 }

@@ -78,10 +78,10 @@ final class Import extends \CommercetoolsSDK\Client
      * - [OutOfStock](ctp:api:type:OutOfStockError)
      * - [CountryNotConfiguredInStore](ctp:api:type:CountryNotConfiguredInStoreError)
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\ImportDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\ImportDraft $body): \CommercetoolsSDK\DTOs\Order
     {
         /** @var \CommercetoolsSDK\DTOs\Order $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

@@ -10,9 +10,9 @@ final class CustomerGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
     /**
      * Query CustomerGroups
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomerGroups $params = null): \CommercetoolsSDK\DTOs\Customer\GroupPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Get $query = null): \CommercetoolsSDK\DTOs\Customer\GroupPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/customer-groups [operationId: head.by.projectKey.customer-groups] */
@@ -21,36 +21,36 @@ final class CustomerGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Checks if one or more CustomerGroups exist for the provided query predicate. Returns a `200` status if any CustomerGroup match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CustomerGroups $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/customer-groups [operationId: post.by.projectKey.customer-groups] */
     /**
      * Create CustomerGroup
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CustomerGroups $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Post $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/customer-groups/{ID} [operationId: delete.by.projectKey.customer-groups.by.ID] */
     /**
      * Delete CustomerGroup by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CustomerGroups\ByID $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/customer-groups/{ID} [operationId: get.by.projectKey.customer-groups.by.ID] */
     /**
      * Get CustomerGroup by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomerGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/customer-groups/{ID} [operationId: head.by.projectKey.customer-groups.by.ID] */
@@ -68,8 +68,8 @@ final class CustomerGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
     /**
      * Update CustomerGroup by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CustomerGroups\ByID $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Customer\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups::class)->postByID($identifier, $body, $query);
     }
 }

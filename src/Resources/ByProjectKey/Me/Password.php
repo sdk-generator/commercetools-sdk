@@ -77,10 +77,10 @@ final class Password extends \CommercetoolsSDK\Client
      *
      * If the current password does not match, an [InvalidCurrentPassword](ctp:api:type:InvalidCurrentPasswordError) error is returned.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerChangePassword $payload): \CommercetoolsSDK\DTOs\Customer
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerChangePassword $body): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

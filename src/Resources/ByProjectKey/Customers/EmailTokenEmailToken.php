@@ -63,9 +63,6 @@ final class EmailTokenEmailToken extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -73,10 +70,10 @@ final class EmailTokenEmailToken extends \CommercetoolsSDK\Client
      *
      * Use this method to retrieve a global Customer's details by using the email token during their [email verification process](/api/customers-apis-overview#customer-email-verification).
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\EmailTokenEmailToken $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Customers\EmailTokenEmailToken $params = null): \CommercetoolsSDK\DTOs\Customer
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\EmailTokenEmailToken $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\EmailTokenEmailToken\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 }

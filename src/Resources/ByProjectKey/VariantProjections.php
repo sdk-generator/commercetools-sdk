@@ -64,15 +64,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -88,10 +79,10 @@ final class VariantProjections extends \CommercetoolsSDK\Client
      *
      * - To retrieve the staged representation (draft data), the API Client must have the `view_products:{projectKey}` scope.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\VariantProjections $params = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\Get $query = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -115,11 +106,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -128,9 +114,9 @@ final class VariantProjections extends \CommercetoolsSDK\Client
      * Checks if a Variant Projection exists for the provided query predicate.
      * Returns a `200` status if any Variant Projections match, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\VariantProjections $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -192,12 +178,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
     ];
 
     /**
@@ -205,10 +185,10 @@ final class VariantProjections extends \CommercetoolsSDK\Client
      *
      * Retrieves a Variant Projection by its ID.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\VariantProjections\ByID $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
         /** @var \CommercetoolsSDK\DTOs\Variant\Projection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -232,10 +212,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-        ],
     ];
 
     /**
@@ -243,9 +219,9 @@ final class VariantProjections extends \CommercetoolsSDK\Client
      *
      * Checks if a VariantProjection exists with the provided `id`. Returns a `200` status if the VariantProjection exists, or a `404` status otherwise.
      */
-    public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\VariantProjections\ByID $params = null): void
+    public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections\ByID\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier, query: $query);
         return;
     }
 }

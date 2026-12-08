@@ -81,10 +81,10 @@ final class Login extends \CommercetoolsSDK\Client
      *
      * If an account with the given credentials is not found, an [InvalidCredentials](ctp:api:type:InvalidCredentialsError) error is returned.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Signin $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Signin $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\SignInResult $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

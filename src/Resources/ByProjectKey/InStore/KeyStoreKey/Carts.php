@@ -64,12 +64,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -77,10 +71,10 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * Retrieves Carts in a [Store](ctp:api:type:Store).
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Carts $params = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -104,9 +98,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -114,9 +105,9 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Carts exist for the provided query predicate in a [Store](ctp:api:type:Store). Returns a `200` status if any Carts match the query predicate, or a `404` status otherwise.
      */
-    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Carts $params = null): void
+    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier, query: $query);
         return;
     }
 
@@ -141,9 +132,6 @@ final class Carts extends \CommercetoolsSDK\Client
                     'type' => 'string',
                 ],
             ],
-        ],
-        'querySerialization' => [
-            'expand' => 'multi',
         ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Cart\\Draft',
@@ -170,10 +158,10 @@ final class Carts extends \CommercetoolsSDK\Client
      *     - The referenced Shipping Method is not active.
      *     - The referenced Shipping Method is scoped to a Store that differs from the Cart's Store.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Carts $params): \CommercetoolsSDK\DTOs\Cart
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts $identifier, \CommercetoolsSDK\DTOs\Cart\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -198,9 +186,6 @@ final class Carts extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Cart',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -210,10 +195,13 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * If the Cart exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -275,9 +263,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -289,10 +274,10 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * To ensure the Cart is up-to-date with current values (such as Prices and Discounts), use the [Recalculate](ctp:api:type:CartRecalculateAction) update action.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -325,7 +310,7 @@ final class Carts extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -357,9 +342,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Cart\\Update',
             'nullable' => false,
@@ -375,10 +357,10 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * If the Cart exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Carts\ByID $identifier, \CommercetoolsSDK\DTOs\Cart\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Carts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

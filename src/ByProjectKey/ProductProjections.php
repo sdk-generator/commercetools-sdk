@@ -21,9 +21,9 @@ final class ProductProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * - To retrieve the staged representation of Products (draft data) or access unpublished Products, the API Client must have the `view_products:{projectKey}` scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections $params = null): \CommercetoolsSDK\DTOs\Product\ProjectionPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Get $query = null): \CommercetoolsSDK\DTOs\Product\ProjectionPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/product-projections [operationId: head.by.projectKey.product-projections] */
@@ -32,9 +32,9 @@ final class ProductProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * Checks if the current or staged representation of a Product exists for the provided query predicate. Returns a `200` status if any ProductProjections match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ProductProjections $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->head($projectKey, $query);
     }
 
     /** GET /{projectKey}/product-projections/{ID} [operationId: get.by.projectKey.product-projections.by.ID] */
@@ -52,9 +52,9 @@ final class ProductProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * - To retrieve the staged representation of Products (draft data) or access unpublished Products, the API Client must have the `view_products:{projectKey}` scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductProjections\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections\ByID $params = null): \CommercetoolsSDK\DTOs\Product\Projection
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/product-projections/{ID} [operationId: head.by.projectKey.product-projections.by.ID] */

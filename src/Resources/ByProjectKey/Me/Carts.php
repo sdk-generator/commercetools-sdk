@@ -65,12 +65,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -78,10 +72,10 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * Retrieves Carts for the authenticated Customer or anonymous user.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Carts $params = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -106,9 +100,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -116,9 +107,9 @@ final class Carts extends \CommercetoolsSDK\Client
      *
      * Checks if a Cart exists that matches a given Query Predicate and contains either a matching `customerId` or `anonymousId`. Returns a `200` status if the Cart exists, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Carts $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -145,9 +136,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\CartDraft',
             'nullable' => false,
@@ -168,10 +156,10 @@ final class Carts extends \CommercetoolsSDK\Client
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Carts $params): \CommercetoolsSDK\DTOs\Cart
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -197,9 +185,6 @@ final class Carts extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Cart',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -212,10 +197,13 @@ final class Carts extends \CommercetoolsSDK\Client
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -278,9 +266,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -293,10 +278,10 @@ final class Carts extends \CommercetoolsSDK\Client
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Carts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -335,7 +320,7 @@ final class Carts extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -368,9 +353,6 @@ final class Carts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\CartUpdate',
             'nullable' => false,
@@ -389,10 +371,10 @@ final class Carts extends \CommercetoolsSDK\Client
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DTOs\My\CartUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

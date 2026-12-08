@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Customer',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deleting a Customer produces the [CustomerDeleted](ctp:api:type:CustomerDeletedMessage) Message.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Customers\KeyKey $params): \CommercetoolsSDK\DTOs\Customer
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Customer
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get Customer by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Customers\KeyKey $params = null): \CommercetoolsSDK\DTOs\Customer
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -143,7 +140,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -174,9 +171,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Customer\\Update',
             'nullable' => false,
@@ -190,10 +184,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Simultaneously updating two Customers with the same email address can return a [LockedField](ctp:api:type:LockedFieldError) error.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Customers\KeyKey $params): \CommercetoolsSDK\DTOs\Customer
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\KeyKey $identifier, \CommercetoolsSDK\DTOs\Customer\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

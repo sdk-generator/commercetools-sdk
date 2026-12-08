@@ -69,10 +69,10 @@ final class Apply extends \CommercetoolsSDK\Client
      *
      * Applying an OrderEdit produces the [OrderEditApplied](ctp:api:type:OrderEditAppliedMessage) Message.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID\Apply $identifier, \CommercetoolsSDK\DTOs\Order\EditApply $payload): \CommercetoolsSDK\DTOs\Order\Edit
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID\Apply $identifier, \CommercetoolsSDK\DTOs\Order\EditApply $body): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

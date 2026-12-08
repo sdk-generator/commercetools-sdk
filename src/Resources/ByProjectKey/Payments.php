@@ -63,12 +63,6 @@ final class Payments extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class Payments extends \CommercetoolsSDK\Client
      *
      * Retrieves Payments in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Payments $params = null): \CommercetoolsSDK\DTOs\Payment\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Get $query = null): \CommercetoolsSDK\DTOs\Payment\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Payment\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Payments extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Payments extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Payments exist for the provided query predicate. Returns a `200` status if any Payments match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Payments $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class Payments extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Payment\\Draft',
             'nullable' => false,
@@ -156,10 +144,10 @@ final class Payments extends \CommercetoolsSDK\Client
      * Creates a Payment in the Project.
      * Creating a Payment produces the [PaymentCreated](ctp:api:type:PaymentCreatedMessage) Message.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Payments $params): \CommercetoolsSDK\DTOs\Payment
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Payment\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\Post $query = null): \CommercetoolsSDK\DTOs\Payment
     {
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -183,9 +171,6 @@ final class Payments extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Payment',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -193,10 +178,13 @@ final class Payments extends \CommercetoolsSDK\Client
      *
      * Deletes a Payment in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Payments\ByID $params): \CommercetoolsSDK\DTOs\Payment
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Payment
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -257,9 +245,6 @@ final class Payments extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -267,10 +252,10 @@ final class Payments extends \CommercetoolsSDK\Client
      *
      * Retrieves a Payment with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Payments\ByID $params = null): \CommercetoolsSDK\DTOs\Payment
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Payment
     {
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -302,7 +287,7 @@ final class Payments extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -333,9 +318,6 @@ final class Payments extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Payment\\Update',
             'nullable' => false,
@@ -349,10 +331,10 @@ final class Payments extends \CommercetoolsSDK\Client
      *
      * Updates a Payment in the Project using one or more [update actions](/api/projects/payments#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Payments\ByID $params): \CommercetoolsSDK\DTOs\Payment
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\ByID $identifier, \CommercetoolsSDK\DTOs\Payment\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Payment
     {
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

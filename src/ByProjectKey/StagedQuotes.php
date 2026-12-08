@@ -12,9 +12,9 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Retrieves all StagedQuotes in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\StagedQuotes $params = null): \CommercetoolsSDK\DTOs\StagedQuotePagedQueryResponse
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Get $query = null): \CommercetoolsSDK\DTOs\StagedQuotePagedQueryResponse
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/staged-quotes [operationId: head.by.projectKey.staged-quotes] */
@@ -23,9 +23,9 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Checks if one or more StagedQuotes exist for the provided query predicate. Returns a `200 OK` status if any StagedQuotes match the query predicate or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\StagedQuotes $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/staged-quotes [operationId: post.by.projectKey.staged-quotes] */
@@ -39,9 +39,9 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *     - The referenced Shipping Method is scoped to a Store that differs from the Store referenced by the [Quote Request](ctp:api:type:QuoteRequest).
      *     - The referenced Shipping Method is scoped to a Store, but the [Quote Request](ctp:api:type:QuoteRequest) does not belong to a Store.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\StagedQuotes $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\StagedQuoteDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Post $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/staged-quotes/{ID} [operationId: delete.by.projectKey.staged-quotes.by.ID] */
@@ -50,9 +50,9 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Deletes a StagedQuote in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StagedQuotes\ByID $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/staged-quotes/{ID} [operationId: get.by.projectKey.staged-quotes.by.ID] */
@@ -61,9 +61,9 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Retrieves a StagedQuote with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StagedQuotes\ByID $params = null): \CommercetoolsSDK\DTOs\StagedQuote
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/staged-quotes/{ID} [operationId: head.by.projectKey.staged-quotes.by.ID] */
@@ -83,8 +83,8 @@ final class StagedQuotes extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Updates a StagedQuote in the Project using one or more [update actions](/api/projects/staged-quotes#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StagedQuotes\ByID $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\DTOs\StagedQuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StagedQuotes::class)->postByID($identifier, $body, $query);
     }
 }

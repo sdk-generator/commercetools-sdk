@@ -44,10 +44,10 @@ final class Bulk extends \CommercetoolsSDK\Client
      * Returns a `207 Multi-Status` response with the result for each Variant.
      * Each Variant is updated independently, so some may succeed while others fail.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Variants\Bulk $params): \CommercetoolsSDK\DTOs\Variant\BulkUpdate\Response
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Variant\BulkUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\Bulk\Post $query = null): \CommercetoolsSDK\DTOs\Variant\BulkUpdate\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Variant\BulkUpdate\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 }

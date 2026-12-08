@@ -19,8 +19,8 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [InvalidItemShippingDetails](ctp:api:type:InvalidItemShippingDetailsError)
      * - [OutOfStock](ctp:api:type:OutOfStockError)
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes $identifier, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes $identifier, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $body): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes::class)->post($identifier, $body);
     }
 }

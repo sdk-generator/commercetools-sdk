@@ -73,10 +73,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Delete Extension by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Extensions\KeyKey $params): \CommercetoolsSDK\DTOs\Extension
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Extensions\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Extension
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +148,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
     public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier): \CommercetoolsSDK\DTOs\Extension
     {
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 
@@ -214,7 +217,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -291,10 +294,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update Extension by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Extension\Update $payload): \CommercetoolsSDK\DTOs\Extension
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Extension\Update $body): \CommercetoolsSDK\DTOs\Extension
     {
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

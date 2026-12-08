@@ -27,9 +27,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Category',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -37,10 +34,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Either the [scope](/api/scopes) `manage_products:{projectKey}` or `manage_categories:{projectKey}` is required.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Categories\KeyKey $params): \CommercetoolsSDK\DTOs\Category
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Category
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -102,9 +102,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -112,10 +109,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Categories\KeyKey $params = null): \CommercetoolsSDK\DTOs\Category
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Category
     {
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -148,7 +145,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -193,9 +190,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Category\\Update',
             'nullable' => false,
@@ -211,10 +205,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * The response status code is `200 OK`, unless the request contains a [Set Stores with Descendants](ctp:api:type:CategorySetStoresWithDescendantsAction), [Add Store with Descendants](ctp:api:type:CategoryAddStoreWithDescendantsAction), or [Remove Store with Descendants](ctp:api:type:CategoryRemoveStoreWithDescendantsAction) update action. In that case, the API responds with `202 Accepted`, and the returned Category contains a `warnings` field with a [StoreSettingOngoing](ctp:api:type:StoreSettingOngoingWarning) Warning.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Categories\KeyKey $params): \CommercetoolsSDK\DTOs\Category
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\KeyKey $identifier, \CommercetoolsSDK\DTOs\Category\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Category
     {
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

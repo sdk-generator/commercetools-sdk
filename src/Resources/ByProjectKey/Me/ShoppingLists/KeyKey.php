@@ -28,9 +28,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\ShoppingList',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -43,10 +40,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * - If no ShoppingList exists with the provided `key`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -109,9 +109,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -124,10 +121,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * - If no ShoppingList exists with the provided `key`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\ShoppingLists\KeyKey $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -166,7 +163,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -199,9 +196,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\ShoppingListUpdate',
             'nullable' => false,
@@ -220,10 +214,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * - If no ShoppingList exists for the provided `key`.
      * - If a ShoppingList exists but does not contain either an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope, or a `customer` with `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\ShoppingListUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ShoppingLists\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

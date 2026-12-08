@@ -10,9 +10,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete Extension by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Extensions\KeyKey $params): \CommercetoolsSDK\DTOs\Extension
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Extensions\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Extension
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/extensions/key={key} [operationId: get.by.projectKey.extensions.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update Extension by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Extension\Update $payload): \CommercetoolsSDK\DTOs\Extension
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Extension\Update $body): \CommercetoolsSDK\DTOs\Extension
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\KeyKey::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Extensions\KeyKey::class)->post($identifier, $body);
     }
 }

@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletes a Variant identified by its key.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Variants\KeyKey $params): \CommercetoolsSDK\DTOs\Variant
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Variant
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/variants/key={key} [operationId: get.by.projectKey.variants.key={key}] */
@@ -23,9 +23,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Variant by its key.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Variants\KeyKey $params = null): \CommercetoolsSDK\DTOs\Variant
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Variant
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/variants/key={key} [operationId: head.by.projectKey.variants.key={key}] */
@@ -46,8 +46,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Variant identified by its key.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Variants\KeyKey $params): \CommercetoolsSDK\DTOs\Variant
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\KeyKey $identifier, \CommercetoolsSDK\DTOs\Variant\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Variant
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Variants\KeyKey::class)->post($identifier, $body, $query);
     }
 }

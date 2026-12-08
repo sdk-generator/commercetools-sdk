@@ -14,9 +14,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * If a ShoppingList exists in a Project but does _not_ have the `store` field, or the `store` field references a different Store,
      * the [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/shopping-lists/key={key} [operationId: get.by.projectKey.in-store.key={storeKey}.shopping-lists.key={key}] */
@@ -27,9 +27,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * If a ShoppingList exists in a Project but does _not_ have the `store` field, or the `store` field references a different Store,
      * the [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/shopping-lists/key={key} [operationId: head.by.projectKey.in-store.key={storeKey}.shopping-lists.key={key}] */
@@ -51,8 +51,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * If a ShoppingList exists in a Project but does _not_ have the `store` field, or the `store` field references a different Store,
      * the [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error is returned.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DTOs\ShoppingList\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShoppingLists\KeyKey::class)->post($identifier, $body, $query);
     }
 }

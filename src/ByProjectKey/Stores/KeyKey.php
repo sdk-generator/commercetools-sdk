@@ -14,18 +14,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * To avoid dependency conflicts, first delete all active and anonymous Carts that reference the Store, then delete all Orders.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Stores\KeyKey $params): \CommercetoolsSDK\DTOs\Store
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/stores/key={key} [operationId: get.by.projectKey.stores.key={key}] */
     /**
      * Get Store by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Stores\KeyKey $params = null): \CommercetoolsSDK\DTOs\Store
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/stores/key={key} [operationId: head.by.projectKey.stores.key={key}] */
@@ -43,8 +43,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update Store by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Stores\KeyKey $params): \CommercetoolsSDK\DTOs\Store
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\KeyKey $identifier, \CommercetoolsSDK\DTOs\Store\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores\KeyKey::class)->post($identifier, $body, $query);
     }
 }

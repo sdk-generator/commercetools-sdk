@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\ShoppingList',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a ShoppingList in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a ShoppingList with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShoppingLists\KeyKey $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShoppingList\\Update',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a ShoppingList in the Project using one or more [update actions](/api/projects/shoppingLists#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ShoppingLists\KeyKey $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\KeyKey $identifier, \CommercetoolsSDK\DTOs\ShoppingList\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

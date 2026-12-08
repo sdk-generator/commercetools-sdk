@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0] — 2026-12-08
+
+Regenerated from the same API contract with sdk-generator 3.0.0 and requires `sdk-generator/sdk-runtime ^2.1.0`. Operations now take separate body, query, header and cookie arguments where the contract declares them. Review signatures and generated input classes when upgrading. The [input migration guide](https://github.com/sdk-generator/sdk-generator/blob/v3.0.0/docs/SEPARATE_INPUTS.md) lists the new locations and examples.
+
 ## [0.3.0] - 2026-12-04
 
 - Regenerated against upstream RAML revision `d77630e`. Adds validation of extension drafts without creating an extension (requires `manage_extensions`); no operations were removed. The existing five unsupported operations remain out of scope.

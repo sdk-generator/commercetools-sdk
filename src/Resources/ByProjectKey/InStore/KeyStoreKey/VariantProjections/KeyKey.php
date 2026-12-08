@@ -65,12 +65,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-            'priceCustomerGroupAssignments' => 'multi',
-        ],
     ];
 
     /**
@@ -90,10 +84,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * - To access Variant Projections in the context of a Store, the `view_products:{projectKey}:{storeKey}` scope is required.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
         /** @var \CommercetoolsSDK\DTOs\Variant\Projection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -118,10 +112,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'filter[attributes]' => 'multi',
-            'localeProjection' => 'multi',
-        ],
     ];
 
     /**
@@ -130,9 +120,9 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * Checks if a Variant Projection exists with the provided `key` in the specified [Store](ctp:api:type:Store).
      * Returns a `200` status if the Variant Projection exists, or a `404` status otherwise.
      */
-    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $params = null): void
+    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\KeyKey\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier, query: $query);
         return;
     }
 }

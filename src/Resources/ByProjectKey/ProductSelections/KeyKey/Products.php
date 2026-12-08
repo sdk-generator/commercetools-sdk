@@ -63,20 +63,15 @@ final class Products extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Products in ProductSelection by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey\Products $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductSelections\KeyKey\Products $params = null): \CommercetoolsSDK\DTOs\Product\SelectionProductPagedQuery\Response
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey\Products $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Products\Get $query = null): \CommercetoolsSDK\DTOs\Product\SelectionProductPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\SelectionProductPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 }

@@ -37,7 +37,7 @@ final class Health extends \CommercetoolsSDK\Client
      */
     public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID\Health $identifier): void
     {
-        $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $this->executeInputs(self::operation(self::GET), path: $identifier);
         return;
     }
 }

@@ -10,8 +10,8 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
     /**
      * Query Products in ProductSelection by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey\Products $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductSelections\KeyKey\Products $params = null): \CommercetoolsSDK\DTOs\Product\SelectionProductPagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductSelections\KeyKey\Products $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Products\Get $query = null): \CommercetoolsSDK\DTOs\Product\SelectionProductPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey\Products::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductSelections\KeyKey\Products::class)->get($identifier, $query);
     }
 }

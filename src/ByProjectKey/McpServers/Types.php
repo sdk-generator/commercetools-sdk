@@ -23,8 +23,8 @@ final class Types extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Returns a single [MCP Server type](ctp:api:type:McpServerType). When `majorVersion` is omitted, the latest major version is returned.
      */
-    public static function getByMcpServerType(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\Types\ByMcpServerType $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\McpServers\Types\ByMcpServerType $params = null): \CommercetoolsSDK\DTOs\McpServer\Type
+    public static function getByMcpServerType(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\Types\ByMcpServerType $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\Types\ByMcpServerType\Get $query = null): \CommercetoolsSDK\DTOs\McpServer\Type
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\Types::class)->getByMcpServerType($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\Types::class)->getByMcpServerType($identifier, $query);
     }
 }

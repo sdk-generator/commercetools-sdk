@@ -71,18 +71,15 @@ final class ByContainer extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete CustomObject by Container and Key
      */
-    public function deleteByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\DeleteParams\ByProjectKey\CustomObjects\ByContainer\ByKey $params = null): \CommercetoolsSDK\DTOs\CustomObject
+    public function deleteByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\ByKey\Delete $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
         /** @var \CommercetoolsSDK\DTOs\CustomObject $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_KEY), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_KEY), path: $identifier, query: $query);
         return $result;
     }
 
@@ -146,18 +143,15 @@ final class ByContainer extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get CustomObject by Container and Key
      */
-    public function getByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects\ByContainer\ByKey $params = null): \CommercetoolsSDK\DTOs\CustomObject
+    public function getByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\ByKey\Get $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
         /** @var \CommercetoolsSDK\DTOs\CustomObject $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_KEY), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_KEY), path: $identifier, query: $query);
         return $result;
     }
 }

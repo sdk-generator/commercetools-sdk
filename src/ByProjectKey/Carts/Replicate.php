@@ -28,8 +28,8 @@ final class Replicate extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\Replicate::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\Replicate::class)->post($projectKey, $body);
     }
 }

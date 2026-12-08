@@ -12,9 +12,9 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Retrieves Business Units for the authenticated Customer. Returns a `200` status if successful, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\BusinessUnits $params = null): \CommercetoolsSDK\DTOs\BusinessUnit\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/business-units [operationId: head.by.projectKey.me.business-units] */
@@ -23,9 +23,9 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more BusinessUnits exist for the provided query predicate. Returns a `200` status if any BusinessUnits match the Query Predicate and the Customer has access to them, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\BusinessUnits $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/me/business-units [operationId: post.by.projectKey.me.business-units] */
@@ -34,9 +34,9 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Automatically assigns the Associate to the Business Unit in the default [Associate Role](ctp:api:type:AssociateRole) defined in [BusinessUnitConfiguration](ctp:api:type:BusinessUnitConfiguration). If there is no default Associate Role configured, this request fails with an [InvalidOperation](ctp:api:type:InvalidOperationError) error. When creating a Division, the Associate must have the `AddChildUnits` [Permission](ctp:api:type:Permission) in the parent unit. If the required [Permission](ctp:api:type:Permission) is missing, an [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError) error is returned.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\BusinessUnits $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\BusinessUnitDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->post($projectKey, $body, $query);
     }
 
     /** GET /{projectKey}/me/business-units/{ID} [operationId: get.by.projectKey.me.business-units.by.ID] */
@@ -45,9 +45,9 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Returns a Business Unit for a given `id`. Returns a `200` status if the Business Unit exists and the Customer has access to it, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\BusinessUnits\ByID $params = null): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\ByID\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/business-units/{ID} [operationId: head.by.projectKey.me.business-units.by.ID] */
@@ -67,8 +67,8 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Updates a Business Unit for a given `id`. Returns a `200` status if the Business Unit exists and the Customer has access to it, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\BusinessUnits\ByID $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\ByID $identifier, \CommercetoolsSDK\DTOs\My\BusinessUnitUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\ByID\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits::class)->postByID($identifier, $body, $query);
     }
 }

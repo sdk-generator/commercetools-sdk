@@ -75,7 +75,7 @@ final class Types extends \CommercetoolsSDK\Client
     public function get(string $projectKey): \CommercetoolsSDK\Collections\ByProjectKey\McpServers\Types\Get\McpServersTypesCollection
     {
         /** @var \CommercetoolsSDK\Collections\ByProjectKey\McpServers\Types\Get\McpServersTypesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey]);
         return $result;
     }
 
@@ -145,10 +145,10 @@ final class Types extends \CommercetoolsSDK\Client
      *
      * Returns a single [MCP Server type](ctp:api:type:McpServerType). When `majorVersion` is omitted, the latest major version is returned.
      */
-    public function getByMcpServerType(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\Types\ByMcpServerType $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\McpServers\Types\ByMcpServerType $params = null): \CommercetoolsSDK\DTOs\McpServer\Type
+    public function getByMcpServerType(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\Types\ByMcpServerType $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\Types\ByMcpServerType\Get $query = null): \CommercetoolsSDK\DTOs\McpServer\Type
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer\Type $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MCP_SERVER_TYPE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MCP_SERVER_TYPE), path: $identifier, query: $query);
         return $result;
     }
 }

@@ -27,9 +27,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\ShippingMethod',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -37,10 +34,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a ShippingMethod in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ShippingMethods\KeyKey $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -103,9 +103,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -113,10 +110,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a ShippingMethod with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\KeyKey $params = null): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -150,7 +147,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -182,9 +179,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShippingMethod\\Update',
             'nullable' => false,
@@ -198,10 +192,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a ShippingMethod in the Project using one or more [update actions](/api/projects/shippingMethods#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ShippingMethods\KeyKey $params): \CommercetoolsSDK\DTOs\ShippingMethod
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ShippingMethods\KeyKey $identifier, \CommercetoolsSDK\DTOs\ShippingMethod\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\ShippingMethod
     {
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

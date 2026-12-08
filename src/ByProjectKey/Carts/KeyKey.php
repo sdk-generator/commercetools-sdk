@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletes a Cart in the Project.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Carts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/carts/key={key} [operationId: get.by.projectKey.carts.key={key}] */
@@ -24,9 +24,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Retrieves a Cart with the provided `key`.
      * To ensure the Cart is up-to-date with current values (such as Prices and Discounts), use the [Recalculate](ctp:api:type:CartRecalculateAction) update action.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Carts\KeyKey $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/carts/key={key} [operationId: head.by.projectKey.carts.key={key}] */
@@ -46,8 +46,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Cart in the Project using one or more [update actions](/api/projects/carts#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Carts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\KeyKey $identifier, \CommercetoolsSDK\DTOs\Cart\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\KeyKey::class)->post($identifier, $body, $query);
     }
 }

@@ -17,9 +17,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - If no Orders exist for the provided query predicate.
      * - If an Order exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Orders $params = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Get $query = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/orders [operationId: head.by.projectKey.me.orders] */
@@ -33,9 +33,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - If no Orders exist that match the provided query predicate.
      * - If one or more Orders exist but don't have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Orders $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/me/orders [operationId: post.by.projectKey.me.orders] */
@@ -66,9 +66,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Orders $params): \CommercetoolsSDK\DTOs\Order
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromCartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->post($projectKey, $body, $query);
     }
 
     /** GET /{projectKey}/me/orders/{ID} [operationId: get.by.projectKey.me.orders.by.ID] */
@@ -82,9 +82,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - If no Order exists for the provided `id`.
      * - If the Order exists but does not have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Orders\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Orders\ByID $params = null): \CommercetoolsSDK\DTOs\Order
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Orders\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/orders/{ID} [operationId: head.by.projectKey.me.orders.by.ID] */

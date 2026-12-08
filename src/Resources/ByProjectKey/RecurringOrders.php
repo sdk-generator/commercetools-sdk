@@ -63,12 +63,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      *
      * Retrieves Recurring Orders in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurringOrders $params = null): \CommercetoolsSDK\DTOs\RecurringOrder\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\Get $query = null): \CommercetoolsSDK\DTOs\RecurringOrder\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Recurring Orders exist for the provided query predicate. Returns a `200` status if any Recurring Orders match the query predicate, or a [NotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\RecurringOrders $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -148,9 +139,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\RecurringOrder\\Draft',
             'nullable' => false,
@@ -171,10 +159,10 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      * If a server-side problem occurs, indicated by a 500 Internal Server Error HTTP response, the Recurring Order creation may still successfully complete after the error is returned.
      * If you receive this error, you should verify the status of the Recurring Order by querying a unique identifier supplied during the creation request, such as the key.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\RecurringOrders $params): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\RecurringOrder\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\Post $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -198,9 +186,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\RecurringOrder',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -208,10 +193,13 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      *
      * Deletes a Recurring Order in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\RecurringOrders\ByID $params): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -272,9 +260,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -282,10 +267,10 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      *
      * Retrieves a Recurring Order with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurringOrders\ByID $params = null): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\ByID\Get $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -317,7 +302,7 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -348,9 +333,6 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\RecurringOrder\\Update',
             'nullable' => false,
@@ -366,10 +348,10 @@ final class RecurringOrders extends \CommercetoolsSDK\Client
      *
      * A Recurring Order can only be updated when it is not processing an Order. Otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\RecurringOrders\ByID $params): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\ByID $identifier, \CommercetoolsSDK\DTOs\RecurringOrder\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\ByID\Post $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a QuoteRequest with the provided `key` for the authenticated Customer.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\QuoteRequests\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\QuoteRequests\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\QuoteRequests\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/quote-requests/key={key} [operationId: head.by.projectKey.me.quote-requests.key={key}] */
@@ -35,8 +35,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a QuoteRequest for the authenticated Customer using one or more [update actions](/api/projects/quote-requests#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\QuoteRequests\KeyKey $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\QuoteRequestUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\QuoteRequests\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\QuoteRequests\KeyKey::class)->post($identifier, $body, $query);
     }
 }

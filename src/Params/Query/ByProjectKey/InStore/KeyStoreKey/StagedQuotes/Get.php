@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\StagedQuotes;
+
+final class Get extends \SDKGenerator\Runtime\QueryParams
+{
+    public const array OPERATION_FIELDS = [
+        'query' => [
+            '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
+            'expand' => 'expand',
+            'limit' => 'limit',
+            'offset' => 'offset',
+            'sort' => 'sort',
+            'where' => 'where',
+            'withTotal' => 'withTotal',
+        ],
+    ];
+
+    protected const array SERIALIZATION = [
+        '/^var[.][a-zA-Z0-9]+$/' => 'multi',
+        'expand' => 'multi',
+        'sort' => 'multi',
+        'where' => 'multi',
+    ];
+
+    protected const array PROPERTY_MAP = [
+        '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
+    ];
+    protected const array WIRE_PROPERTY_MAP = [
+        'VarAZAZ09' => '/^var[.][a-zA-Z0-9]+$/',
+    ];
+
+    protected const array VALIDATION = [
+        'VarAZAZ09' => [
+            'items' => [
+                'type' => 'string',
+                'rules' => [],
+            ],
+        ],
+        'expand' => [
+            'items' => [
+                'type' => 'string',
+                'rules' => [],
+            ],
+        ],
+        'limit' => [
+            'minimum' => 0,
+            'maximum' => 500,
+            'format' => 'int32',
+        ],
+        'offset' => [
+            'maximum' => 10000,
+            'format' => 'int32',
+        ],
+        'sort' => [
+            'items' => [
+                'type' => 'string',
+                'rules' => [],
+            ],
+        ],
+        'where' => [
+            'items' => [
+                'type' => 'string',
+                'rules' => [],
+            ],
+        ],
+    ];
+
+    /** @var list<string>|null */
+    public ?array $VarAZAZ09;
+    /** @var list<string>|null */
+    public ?array $expand;
+    public ?int $limit {
+        set {
+            $this->assigning('limit', $value);
+            $this->limit = $value;
+        }
+    }
+    public ?int $offset {
+        set {
+            $this->assigning('offset', $value);
+            $this->offset = $value;
+        }
+    }
+    /** @var list<string>|null */
+    public ?array $sort;
+    /** @var list<string>|null */
+    public ?array $where;
+    public ?bool $withTotal;
+
+    /**
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $VarAZAZ09
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $expand
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $sort
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $where
+     */
+    public function __construct(array|null|\SDKGenerator\Runtime\Omitted $VarAZAZ09 = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $sort = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $where = \SDKGenerator\Runtime\Omitted::Value, bool|null|\SDKGenerator\Runtime\Omitted $withTotal = \SDKGenerator\Runtime\Omitted::Value)
+    {
+        if ($VarAZAZ09 !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->VarAZAZ09 = $VarAZAZ09;
+        }
+        if ($expand !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->expand = $expand;
+        }
+        if ($limit !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->limit = $limit;
+        }
+        if ($offset !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->offset = $offset;
+        }
+        if ($sort !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->sort = $sort;
+        }
+        if ($where !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->where = $where;
+        }
+        if ($withTotal !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->withTotal = $withTotal;
+        }
+        $this->validateLevel('request');
+    }
+}

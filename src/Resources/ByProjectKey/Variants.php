@@ -63,12 +63,6 @@ final class Variants extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -79,10 +73,10 @@ final class Variants extends \CommercetoolsSDK\Client
      *
      * When querying an Attribute, you must always include both the `attribute-name` and `attribute-value` details in the QueryPredicate. Otherwise, a [400 Bad Request](/errors#400-bad-request) error will occur.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Variants $params = null): \CommercetoolsSDK\DTOs\Variant\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\Get $query = null): \CommercetoolsSDK\DTOs\Variant\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Variant\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -105,9 +99,6 @@ final class Variants extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -116,9 +107,12 @@ final class Variants extends \CommercetoolsSDK\Client
      * Checks if a Variant exists for the provided query predicate.
      * Returns a `200` status if any Variants match, or a `404` status otherwise.
      */
-    public function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\Variants $params): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -143,9 +137,6 @@ final class Variants extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Variant\\Draft',
             'nullable' => false,
@@ -159,10 +150,10 @@ final class Variants extends \CommercetoolsSDK\Client
      *
      * Creates a new Variant with only the current representation. Produces the [VariantCreated](ctp:api:type:VariantCreatedMessage) Message.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Variants $params): \CommercetoolsSDK\DTOs\Variant
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Variant\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\Post $query = null): \CommercetoolsSDK\DTOs\Variant
     {
         /** @var \CommercetoolsSDK\DTOs\Variant $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -186,9 +177,6 @@ final class Variants extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Variant',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -196,10 +184,13 @@ final class Variants extends \CommercetoolsSDK\Client
      *
      * Deletes a Variant identified by its ID.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Variants\ByID $params): \CommercetoolsSDK\DTOs\Variant
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Variant
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Variant $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -260,9 +251,6 @@ final class Variants extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -270,10 +258,10 @@ final class Variants extends \CommercetoolsSDK\Client
      *
      * Retrieves a Variant by its ID.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Variants\ByID $params = null): \CommercetoolsSDK\DTOs\Variant
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Variant
     {
         /** @var \CommercetoolsSDK\DTOs\Variant $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -306,7 +294,7 @@ final class Variants extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -337,9 +325,6 @@ final class Variants extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Variant\\Update',
             'nullable' => false,
@@ -353,10 +338,10 @@ final class Variants extends \CommercetoolsSDK\Client
      *
      * Updates a Variant identified by its ID.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Variants\ByID $params): \CommercetoolsSDK\DTOs\Variant
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Variants\ByID $identifier, \CommercetoolsSDK\DTOs\Variant\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Variants\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Variant
     {
         /** @var \CommercetoolsSDK\DTOs\Variant $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

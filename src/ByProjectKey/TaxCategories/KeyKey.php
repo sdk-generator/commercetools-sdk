@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * If the TaxCategory is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\TaxCategories\KeyKey $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/tax-categories/key={key} [operationId: get.by.projectKey.tax-categories.key={key}] */
     /**
      * Get TaxCategory by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\TaxCategories\KeyKey $params = null): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/tax-categories/key={key} [operationId: head.by.projectKey.tax-categories.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update TaxCategory by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\TaxCategories\KeyKey $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\DTOs\TaxCategory\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories\KeyKey::class)->post($identifier, $body, $query);
     }
 }

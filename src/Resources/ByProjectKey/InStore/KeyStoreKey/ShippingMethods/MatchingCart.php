@@ -68,9 +68,6 @@ final class MatchingCart extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -86,10 +83,13 @@ final class MatchingCart extends \CommercetoolsSDK\Client
      *
      * If a matching ShippingMethod has `isDefault` set to `true`, it is returned as the first item in the array.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, \CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -161,9 +161,12 @@ final class MatchingCart extends \CommercetoolsSDK\Client
      *
      * Checks if an active ShippingMethod that can ship to the shipping address of the provided Cart exists in a [Store](ctp:api:type:Store). Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, \CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $params): void
+    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier, parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier, query: $query);
         return;
     }
 }

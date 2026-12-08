@@ -12,9 +12,9 @@ final class Me extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISDK
      *
      * Deletes the Customer specified in the [customer:{id}](/scopes#internal-oauth) scope. Returns a `200` status if successful.
      */
-    public static function delete(string $projectKey, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me $params): \CommercetoolsSDK\DTOs\Customer
+    public static function delete(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Delete $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->delete($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->delete($projectKey, $query);
     }
 
     /** GET /{projectKey}/me [operationId: get.by.projectKey.me] */
@@ -28,9 +28,9 @@ final class Me extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISDK
      * - If no Customer exists for the given Query Predicate.
      * - If a Customer exists for the given Query Predicate, but does not have an `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me $params = null): \CommercetoolsSDK\DTOs\Customer
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->get($projectKey, $query);
     }
 
     /** POST /{projectKey}/me [operationId: post.by.projectKey.me] */
@@ -39,8 +39,8 @@ final class Me extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISDK
      *
      * Updates the Customer specified in the [customer:{id}](/scopes#internal-oauth) scope. Returns a `200` status if successful.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerUpdate $payload): \CommercetoolsSDK\DTOs\Customer
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerUpdate $body): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me::class)->post($projectKey, $body);
     }
 }

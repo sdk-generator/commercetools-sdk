@@ -70,10 +70,10 @@ final class Search extends \CommercetoolsSDK\Client
      * If indexing is in progress or if Product Search is inactive, an [ObjectNotFound](ctp:api:type:ObjectNotFoundError) error is returned.
      * If inactive, you can [reactivate](/api/storefront-search-apis-overview#activate-the-product-search-api) it.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\Search\Request $payload): \CommercetoolsSDK\DTOs\Product\PagedSearch\Response
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\Search\Request $body): \CommercetoolsSDK\DTOs\Product\PagedSearch\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\PagedSearch\Response $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

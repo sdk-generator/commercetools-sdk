@@ -63,21 +63,15 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query StandalonePrices
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\StandalonePrices $params = null): \CommercetoolsSDK\DTOs\StandalonePrice\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\Get $query = null): \CommercetoolsSDK\DTOs\StandalonePrice\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
      *
      * Checks if one or more StandalonePrices exist for the provided query predicate. Returns a `200` status if any StandalonePrices match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\StandalonePrices $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StandalonePrice\\Draft',
             'nullable' => false,
@@ -158,10 +146,10 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
      * - If a modification is already in progress for the exact combination of SKU and price scope fields, an [ExactLockConflict](ctp:api:type:ExactLockConflictError) error is returned.
      * - If a modification is already in progress for the combination of SKU and price scope fields (but potentially different validity period), a [ValidityLockConflict](ctp:api:type:ValidityLockConflictError) error is returned.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\StandalonePrices $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\StandalonePrice\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\Post $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -185,9 +173,6 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\StandalonePrice',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -195,10 +180,13 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
      *
      * Produces the [StandalonePriceDeleted](ctp:api:type:StandalonePriceDeletedMessage) Message.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StandalonePrices\ByID $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -259,18 +247,15 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get StandalonePrice by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StandalonePrices\ByID $params = null): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\ByID\Get $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -302,7 +287,7 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -333,9 +318,6 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StandalonePrice\\Update',
             'nullable' => false,
@@ -351,10 +333,10 @@ final class StandalonePrices extends \CommercetoolsSDK\Client
      *
      * If a modification is already in progress for the combination of SKU and price scope fields (but potentially different validity period), a [ValidityLockConflict](ctp:api:type:ValidityLockConflictError) error is returned.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StandalonePrices\ByID $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\ByID $identifier, \CommercetoolsSDK\DTOs\StandalonePrice\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\ByID\Post $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

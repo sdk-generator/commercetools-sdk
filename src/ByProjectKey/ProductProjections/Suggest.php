@@ -10,8 +10,8 @@ final class Suggest extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
     /**
      * Query Suggestions
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections\Suggest $params = null): \CommercetoolsSDK\DTOs\SuggestionResult
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Suggest\Get $query = null): \CommercetoolsSDK\DTOs\SuggestionResult
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections\Suggest::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections\Suggest::class)->get($projectKey, $query);
     }
 }

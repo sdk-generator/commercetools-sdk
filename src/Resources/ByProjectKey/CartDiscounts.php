@@ -64,21 +64,15 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query CartDiscounts
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CartDiscounts $params = null): \CommercetoolsSDK\DTOs\Cart\DiscountPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\DiscountPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\DiscountPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
      *
      * Checks if one or more CartDiscounts exist for the provided query predicate. Returns a `200` status if any CartDiscounts match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CartDiscounts $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Cart\\DiscountDraft',
             'nullable' => false,
@@ -156,10 +144,10 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
      *
      * Creating a Cart Discount produces the [CartDiscountCreated](ctp:api:type:CartDiscountCreatedMessage) Message.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CartDiscounts $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Cart\DiscountDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Post $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\Discount $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -184,9 +172,6 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Cart\\Discount',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -194,10 +179,13 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
      *
      * Deleting a Cart Discount produces the [CartDiscountDeleted](ctp:api:type:CartDiscountDeletedMessage) Message.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CartDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Cart\Discount $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -259,18 +247,15 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get CartDiscount by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CartDiscounts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart\Discount
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\Discount $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -303,7 +288,7 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -335,9 +320,6 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Cart\\DiscountUpdate',
             'nullable' => false,
@@ -349,10 +331,10 @@ final class CartDiscounts extends \CommercetoolsSDK\Client
     /**
      * Update CartDiscount by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CartDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\DTOs\Cart\DiscountUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
         /** @var \CommercetoolsSDK\DTOs\Cart\Discount $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

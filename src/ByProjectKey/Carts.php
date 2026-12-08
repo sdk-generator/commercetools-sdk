@@ -12,9 +12,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves Carts in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Carts $params = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/carts [operationId: head.by.projectKey.carts] */
@@ -23,9 +23,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if one or more Carts exist for the provided query predicate. Returns a `200` status if any Carts match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Carts $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/carts [operationId: post.by.projectKey.carts] */
@@ -50,9 +50,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *     - The referenced Shipping Method is scoped to a Store that differs from the Cart's Store.
      *     - The referenced Shipping Method is scoped to a Store, but the Cart does not belong to a Store.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Carts $params): \CommercetoolsSDK\DTOs\Cart
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Cart\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/carts/{ID} [operationId: delete.by.projectKey.carts.by.ID] */
@@ -61,9 +61,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Deletes a Cart in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/carts/{ID} [operationId: get.by.projectKey.carts.by.ID] */
@@ -73,9 +73,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * Retrieves a Cart with the provided `id`.
      * To ensure the Cart is up-to-date with current values (such as Prices and Discounts), use the [Recalculate](ctp:api:type:CartRecalculateAction) update action.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Carts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/carts/{ID} [operationId: head.by.projectKey.carts.by.ID] */
@@ -95,8 +95,8 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Updates a Cart in the Project using one or more [update actions](/api/projects/carts#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\ByID $identifier, \CommercetoolsSDK\DTOs\Cart\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts::class)->postByID($identifier, $body, $query);
     }
 }

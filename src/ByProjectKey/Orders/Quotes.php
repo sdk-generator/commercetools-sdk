@@ -24,8 +24,8 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *     - The referenced Shipping Method is scoped to a Store, but the [Quote](ctp:api:type:Quote) does not belong to a Store.
      * - [OutOfStock](ctp:api:type:OutOfStockError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $body): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Quotes::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Quotes::class)->post($projectKey, $body);
     }
 }

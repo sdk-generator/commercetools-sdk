@@ -14,9 +14,9 @@ final class CustomObjects extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * This endpoint is deprecated and replaced by the [Query CustomObjects in Container](ctp:api:endpoint:/{projectKey}/custom-objects/{container}:GET) endpoint.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects $params = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Get $query = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/custom-objects [operationId: head.by.projectKey.custom-objects] */
@@ -25,9 +25,9 @@ final class CustomObjects extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more CustomObjects exist for the provided query predicate. Returns a `200` status if any CustomObjects match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CustomObjects $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/custom-objects [operationId: post.by.projectKey.custom-objects] */
@@ -39,17 +39,17 @@ final class CustomObjects extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Fields within `value` that have `null` values **are not saved**.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CustomObjects $params): \CommercetoolsSDK\DTOs\CustomObject
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Custom\ObjectDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Post $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->post($projectKey, $body, $query);
     }
 
     /** GET /{projectKey}/custom-objects/{container} [operationId: get.by.projectKey.custom-objects.by.container] */
     /**
      * Query CustomObjects
      */
-    public static function getByContainer(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects\ByContainer $params = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
+    public static function getByContainer(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\Get $query = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->getByContainer($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects::class)->getByContainer($identifier, $query);
     }
 }

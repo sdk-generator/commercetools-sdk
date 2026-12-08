@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\RecurringOrder',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a Recurring Order in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\RecurringOrders\KeyKey $params): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a Recurring Order with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurringOrders\KeyKey $params = null): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\RecurringOrder\\Update',
             'nullable' => false,
@@ -194,10 +188,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * A Recurring Order can only be updated when it is not processing an Order. Otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\RecurringOrders\KeyKey $params): \CommercetoolsSDK\DTOs\RecurringOrder
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\RecurringOrders\KeyKey $identifier, \CommercetoolsSDK\DTOs\RecurringOrder\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurringOrders\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\RecurringOrder
     {
         /** @var \CommercetoolsSDK\DTOs\RecurringOrder $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves all Quotes for the authenticated Customer.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes $params = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\Get $query = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/quotes [operationId: head.by.projectKey.me.quotes] */
@@ -24,9 +24,9 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Checks if one or more Quotes exist for the provided query predicate for the authenticated Customer.
      * Returns a `200 OK` status if any Quotes match the query predicate, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Quotes $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->head($projectKey, $query);
     }
 
     /** GET /{projectKey}/me/quotes/{ID} [operationId: get.by.projectKey.me.quotes.by.ID] */
@@ -35,9 +35,9 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Quote with the provided `id` for the authenticated Customer.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes\ByID $params = null): \CommercetoolsSDK\DTOs\Quote
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/quotes/{ID} [operationId: head.by.projectKey.me.quotes.by.ID] */
@@ -58,8 +58,8 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Quote for the authenticated Customer using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Quotes\ByID $params): \CommercetoolsSDK\DTOs\Quote
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, \CommercetoolsSDK\DTOs\My\QuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes::class)->postByID($identifier, $body, $query);
     }
 }

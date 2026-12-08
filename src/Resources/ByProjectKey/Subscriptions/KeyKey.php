@@ -73,10 +73,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Delete Subscription by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Subscriptions\KeyKey $params): \CommercetoolsSDK\DTOs\Subscription
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Subscription
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +148,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
     public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier): \CommercetoolsSDK\DTOs\Subscription
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 
@@ -214,7 +217,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -291,10 +294,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update Subscription by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $payload): \CommercetoolsSDK\DTOs\Subscription
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $body): \CommercetoolsSDK\DTOs\Subscription
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

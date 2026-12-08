@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletes a Quote in the Project.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Quotes\KeyKey $params): \CommercetoolsSDK\DTOs\Quote
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/quotes/key={key} [operationId: get.by.projectKey.quotes.key={key}] */
@@ -23,9 +23,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Quote with the provided `key`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Quotes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/quotes/key={key} [operationId: head.by.projectKey.quotes.key={key}] */
@@ -45,8 +45,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Quote in the Project using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Quotes\KeyKey $params): \CommercetoolsSDK\DTOs\Quote
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Quotes\KeyKey $identifier, \CommercetoolsSDK\DTOs\Quote\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Quotes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Quotes\KeyKey::class)->post($identifier, $body, $query);
     }
 }

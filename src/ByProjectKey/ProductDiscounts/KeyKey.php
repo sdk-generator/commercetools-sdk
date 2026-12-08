@@ -10,18 +10,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete ProductDiscount by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductDiscounts\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/product-discounts/key={key} [operationId: get.by.projectKey.product-discounts.key={key}] */
     /**
      * Get ProductDiscount by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductDiscounts\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/product-discounts/key={key} [operationId: head.by.projectKey.product-discounts.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update ProductDiscount by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductDiscounts\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\KeyKey $identifier, \CommercetoolsSDK\DTOs\Product\DiscountUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts\KeyKey::class)->post($identifier, $body, $query);
     }
 }

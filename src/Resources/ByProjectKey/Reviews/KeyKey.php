@@ -26,18 +26,18 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Review',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete Review by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Reviews\KeyKey $params): \CommercetoolsSDK\DTOs\Review
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Review
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Review $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -98,18 +98,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get Review by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Reviews\KeyKey $params = null): \CommercetoolsSDK\DTOs\Review
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Review
     {
         /** @var \CommercetoolsSDK\DTOs\Review $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -141,7 +138,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -172,9 +169,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Review\\Update',
             'nullable' => false,
@@ -186,10 +180,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update Review by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Reviews\KeyKey $params): \CommercetoolsSDK\DTOs\Review
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\KeyKey $identifier, \CommercetoolsSDK\DTOs\Review\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Review
     {
         /** @var \CommercetoolsSDK\DTOs\Review $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

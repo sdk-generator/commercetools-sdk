@@ -63,12 +63,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      *
      * Retrieves all DiscountGroups in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountGroups $params = null): \CommercetoolsSDK\DTOs\Discount\GroupPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Get $query = null): \CommercetoolsSDK\DTOs\Discount\GroupPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\GroupPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -113,9 +104,9 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      * Checks if one or more DiscountGroups exist for the provided query predicate.
      * Returns a `200` status if any DiscountGroups match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\DiscountGroups $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\GroupDraft',
             'nullable' => false,
@@ -159,10 +147,10 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      *
      * If the [limit](/api/limits#discount-groups) for active Discount Groups has been reached, a [MaxDiscountGroupsReached](ctp:api:type:MaxDiscountGroupsReachedError) error is returned.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountGroups $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Discount\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -186,9 +174,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Discount\\Group',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -199,10 +184,13 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      *
      * If the DiscountGroup is referenced by a CartDiscount, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountGroups\ByID $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -263,9 +251,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -273,10 +258,10 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      *
      * Retrieves a DiscountGroup with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Discount\Group
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -309,7 +294,7 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -340,9 +325,6 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\GroupUpdate',
             'nullable' => false,
@@ -356,10 +338,10 @@ final class DiscountGroups extends \CommercetoolsSDK\Client
      *
      * Updates a DiscountGroup in the Project using one or more [update actions](/api/projects/discount-groups#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountGroups\ByID $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Discount\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Produces the [StandalonePriceDeleted](ctp:api:type:StandalonePriceDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StandalonePrices\KeyKey $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/standalone-prices/key={key} [operationId: get.by.projectKey.standalone-prices.key={key}] */
     /**
      * Get StandalonePrice by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StandalonePrices\KeyKey $params = null): \CommercetoolsSDK\DTOs\StandalonePrice
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/standalone-prices/key={key} [operationId: head.by.projectKey.standalone-prices.key={key}] */
@@ -45,8 +45,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * If a modification is already in progress for the combination of SKU and price scope fields (but potentially different validity period), a [ValidityLockConflict](ctp:api:type:ValidityLockConflictError) error is returned.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StandalonePrices\KeyKey $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\DTOs\StandalonePrice\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\StandalonePrices\KeyKey::class)->post($identifier, $body, $query);
     }
 }

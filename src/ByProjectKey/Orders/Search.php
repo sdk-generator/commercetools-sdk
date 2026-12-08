@@ -20,8 +20,8 @@ final class Search extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Search Orders
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\Search\Request $payload): \CommercetoolsSDK\DTOs\Order\PagedSearch\Response
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\Search\Request $body): \CommercetoolsSDK\DTOs\Order\PagedSearch\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Search::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Search::class)->post($projectKey, $body);
     }
 }

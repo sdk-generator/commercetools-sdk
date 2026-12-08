@@ -91,7 +91,7 @@ try {
 - You need a commercetools project and an API client (Merchant Center, Settings, Developer settings) with the scopes of what you call. Use a test project first.
 - The quick start has not been run against a live project (it needs credentials); the SDK is checked against the description: generation, PHPStan at the maximum level and loading of every class.
 - The region is a server variable (`us-central1.gcp`, `europe-west1.gcp`, `eu-central-1.aws`...): set the one your project lives in.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

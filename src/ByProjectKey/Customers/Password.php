@@ -12,8 +12,8 @@ final class Password extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Changing the password produces the [CustomerPasswordUpdated](ctp:api:type:CustomerPasswordUpdatedMessage) Message with `reset=false`.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\ChangePassword $payload): \CommercetoolsSDK\DTOs\Customer
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\ChangePassword $body): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers\Password::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers\Password::class)->post($projectKey, $body);
     }
 }

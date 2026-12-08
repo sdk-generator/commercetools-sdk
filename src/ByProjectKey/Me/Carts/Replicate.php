@@ -31,8 +31,8 @@ final class Replicate extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *     - The referenced Shipping Method is scoped to a Store that differs from the Cart's Store.
      *     - The referenced Shipping Method is scoped to a Store, but the Cart does not belong to a Store.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaMyCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaMyCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts\Replicate::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts\Replicate::class)->post($projectKey, $body);
     }
 }

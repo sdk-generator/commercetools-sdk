@@ -10,9 +10,9 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Query BusinessUnits
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\BusinessUnits $params = null): \CommercetoolsSDK\DTOs\BusinessUnit\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/business-units [operationId: head.by.projectKey.business-units] */
@@ -21,36 +21,36 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more BusinessUnits exist for the provided query predicate. Returns a `200` status if any BusinessUnits match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\BusinessUnits $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/business-units [operationId: post.by.projectKey.business-units] */
     /**
      * Create BusinessUnit
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\BusinessUnits $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\BusinessUnit\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/business-units/{ID} [operationId: delete.by.projectKey.business-units.by.ID] */
     /**
      * Delete BusinessUnit by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\BusinessUnits\ByID $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/business-units/{ID} [operationId: get.by.projectKey.business-units.by.ID] */
     /**
      * Get BusinessUnit by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\BusinessUnits\ByID $params = null): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\ByID\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/business-units/{ID} [operationId: head.by.projectKey.business-units.by.ID] */
@@ -68,8 +68,8 @@ final class BusinessUnits extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Update BusinessUnit by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\BusinessUnits\ByID $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\ByID $identifier, \CommercetoolsSDK\DTOs\BusinessUnit\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\ByID\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits::class)->postByID($identifier, $body, $query);
     }
 }

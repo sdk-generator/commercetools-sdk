@@ -14,9 +14,9 @@ final class CustomerIdCustomerId extends \CommercetoolsSDK\CommercetoolsComposab
      *
      * To ensure the Cart is up-to-date with current values (such as Prices and Discounts), use the [Recalculate](ctp:api:type:CartRecalculateAction) update action.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\CustomerIdCustomerId $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Carts\CustomerIdCustomerId $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Carts\CustomerIdCustomerId $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Carts\CustomerIdCustomerId\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\CustomerIdCustomerId::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Carts\CustomerIdCustomerId::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/carts/customer-id={customerId} [operationId: head.by.projectKey.carts.customer-id={customerId}] */

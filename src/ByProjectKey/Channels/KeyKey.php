@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * If the Channel is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Channels\KeyKey $params): \CommercetoolsSDK\DTOs\Channel
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Channel
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/channels/key={key} [operationId: get.by.projectKey.channels.key={key}] */
     /**
      * Get Channel by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Channels\KeyKey $params = null): \CommercetoolsSDK\DTOs\Channel
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Channel
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/channels/key={key} [operationId: head.by.projectKey.channels.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update Channel by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Channels\KeyKey $params): \CommercetoolsSDK\DTOs\Channel
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\DTOs\Channel\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Channel
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Channels\KeyKey::class)->post($identifier, $body, $query);
     }
 }

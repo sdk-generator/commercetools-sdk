@@ -12,9 +12,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves Carts for the authenticated Customer or anonymous user.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Carts $params = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/me/carts [operationId: head.by.projectKey.me.carts] */
@@ -23,9 +23,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if a Cart exists that matches a given Query Predicate and contains either a matching `customerId` or `anonymousId`. Returns a `200` status if the Cart exists, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Carts $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/me/carts [operationId: post.by.projectKey.me.carts] */
@@ -41,9 +41,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Carts $params): \CommercetoolsSDK\DTOs\Cart
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/me/carts/{ID} [operationId: delete.by.projectKey.me.carts.by.ID] */
@@ -57,9 +57,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/me/carts/{ID} [operationId: get.by.projectKey.me.carts.by.ID] */
@@ -73,9 +73,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Carts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/carts/{ID} [operationId: head.by.projectKey.me.carts.by.ID] */
@@ -105,8 +105,8 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If no Cart exists with the provided `id`.
      * - If the Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DTOs\My\CartUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Carts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Carts::class)->postByID($identifier, $body, $query);
     }
 }

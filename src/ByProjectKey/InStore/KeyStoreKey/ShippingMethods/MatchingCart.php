@@ -20,9 +20,9 @@ final class MatchingCart extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * If a matching ShippingMethod has `isDefault` set to `true`, it is returned as the first item in the array.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, \CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/shipping-methods/matching-cart [operationId: head.by.projectKey.in-store.key={storeKey}.shipping-methods.matching-cart] */
@@ -31,8 +31,8 @@ final class MatchingCart extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Checks if an active ShippingMethod that can ship to the shipping address of the provided Cart exists in a [Store](ctp:api:type:Store). Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, \CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $params): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ShippingMethods\MatchingCart::class)->head($identifier, $query);
     }
 }

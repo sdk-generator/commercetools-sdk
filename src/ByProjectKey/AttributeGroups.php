@@ -10,9 +10,9 @@ final class AttributeGroups extends \CommercetoolsSDK\CommercetoolsComposableCom
     /**
      * Query AttributeGroups
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\AttributeGroups $params = null): \CommercetoolsSDK\DTOs\Attribute\GroupPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Get $query = null): \CommercetoolsSDK\DTOs\Attribute\GroupPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/attribute-groups [operationId: head.by.projectKey.attribute-groups] */
@@ -21,36 +21,36 @@ final class AttributeGroups extends \CommercetoolsSDK\CommercetoolsComposableCom
      *
      * Checks if one or more AttributeGroups exist for the provided query predicate. Returns `200` status if any AttributeGroups match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\AttributeGroups $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/attribute-groups [operationId: post.by.projectKey.attribute-groups] */
     /**
      * Create AttributeGroup
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\AttributeGroups $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Attribute\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Post $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/attribute-groups/{ID} [operationId: delete.by.projectKey.attribute-groups.by.ID] */
     /**
      * Delete AttributeGroup by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AttributeGroups\ByID $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/attribute-groups/{ID} [operationId: get.by.projectKey.attribute-groups.by.ID] */
     /**
      * Get AttributeGroup by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AttributeGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Attribute\Group
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/attribute-groups/{ID} [operationId: head.by.projectKey.attribute-groups.by.ID] */
@@ -68,8 +68,8 @@ final class AttributeGroups extends \CommercetoolsSDK\CommercetoolsComposableCom
     /**
      * Update AttributeGroup by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AttributeGroups\ByID $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Attribute\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AttributeGroups::class)->postByID($identifier, $body, $query);
     }
 }

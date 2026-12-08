@@ -73,7 +73,7 @@ final class IndexingStatus extends \CommercetoolsSDK\Client
     public function get(string $projectKey): \CommercetoolsSDK\DTOs\BusinessUnit\SearchIndexingStatus\Response
     {
         /** @var \CommercetoolsSDK\DTOs\BusinessUnit\SearchIndexingStatus\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey]);
         return $result;
     }
 }

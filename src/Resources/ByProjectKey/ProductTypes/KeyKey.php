@@ -27,18 +27,18 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Product\\Type',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete ProductType by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductTypes\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Type
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get ProductType by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductTypes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product\Type
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -144,7 +141,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\TypeUpdate',
             'nullable' => false,
@@ -190,10 +184,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update ProductType by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductTypes\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Type
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\KeyKey $identifier, \CommercetoolsSDK\DTOs\Product\TypeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }
