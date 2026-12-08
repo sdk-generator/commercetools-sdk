@@ -64,21 +64,15 @@ final class Customers extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Customers in Store
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Customers $params = null): \CommercetoolsSDK\DTOs\Customer\PagedQuery\Response
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\Get $query = null): \CommercetoolsSDK\DTOs\Customer\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Customers extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Customers extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Customers exist for the provided query predicate. Returns a `200` status if any Customers match the query predicate, or a `404` status otherwise.
      */
-    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Customers $params = null): void
+    public function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier, query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class Customers extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Customer\\Draft',
             'nullable' => false,
@@ -163,10 +151,10 @@ final class Customers extends \CommercetoolsSDK\Client
      *
      * Creating a Customer produces the [CustomerCreated](ctp:api:type:CustomerCreatedMessage) Message. Simultaneously creating two Customers with the same email address can return a [LockedField](ctp:api:type:LockedFieldError) error.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Customers $params): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers $identifier, \CommercetoolsSDK\DTOs\Customer\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\Post $query = null): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\SignInResult $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -191,9 +179,6 @@ final class Customers extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Customer',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -203,10 +188,13 @@ final class Customers extends \CommercetoolsSDK\Client
      *
      * If the Customer exists in the Project but the `stores` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $params): \CommercetoolsSDK\DTOs\Customer
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Customer
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -268,9 +256,6 @@ final class Customers extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -278,10 +263,10 @@ final class Customers extends \CommercetoolsSDK\Client
      *
      * If the Customer exists in the Project but the `stores` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $params = null): \CommercetoolsSDK\DTOs\Customer
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -314,7 +299,7 @@ final class Customers extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -346,9 +331,6 @@ final class Customers extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Customer\\Update',
             'nullable' => false,
@@ -364,10 +346,10 @@ final class Customers extends \CommercetoolsSDK\Client
      *
      * Simultaneously updating two Customers with the same email address can return a [LockedField](ctp:api:type:LockedFieldError) error.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $params): \CommercetoolsSDK\DTOs\Customer
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\ByID $identifier, \CommercetoolsSDK\DTOs\Customer\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Customers\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

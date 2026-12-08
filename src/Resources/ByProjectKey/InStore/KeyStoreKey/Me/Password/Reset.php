@@ -80,10 +80,10 @@ final class Reset extends \CommercetoolsSDK\Client
      * - If no Customer exists with the `id` specified in the [customer:{id}](/scopes#internal-oauth) scope.
      * - If the Customer exists but is associated with a different Store than what is specified in the `manage_my_profile:{projectKey}:{storeKey}` scope.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Password\Reset $identifier, \CommercetoolsSDK\DTOs\My\CustomerResetPassword $payload): \CommercetoolsSDK\DTOs\Customer
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Password\Reset $identifier, \CommercetoolsSDK\DTOs\My\CustomerResetPassword $body): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

@@ -65,9 +65,6 @@ final class ActiveCart extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -82,10 +79,10 @@ final class ActiveCart extends \CommercetoolsSDK\Client
      * - If no active Cart exists.
      * - If an active Cart exists but does not have a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\ActiveCart $params = null): \CommercetoolsSDK\DTOs\Cart
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\ActiveCart\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -161,7 +158,7 @@ final class ActiveCart extends \CommercetoolsSDK\Client
      */
     public function head(string $projectKey): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey]);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey]);
         return;
     }
 }

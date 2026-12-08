@@ -63,12 +63,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Retrieves ShoppingLists in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShoppingLists $params = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Checks if one or more ShoppingLists exist for the provided query predicate. Returns a `200` status if any ShoppingLists match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ShoppingLists $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShoppingList\\Draft',
             'nullable' => false,
@@ -155,10 +143,10 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Create a ShoppingList in the Project.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ShoppingLists $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\ShoppingList\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,9 +170,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\ShoppingList',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -192,10 +177,13 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Deletes a ShoppingList in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -256,9 +244,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -266,10 +251,10 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Retrieves a ShoppingList with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ShoppingLists\ByID $params = null): \CommercetoolsSDK\DTOs\ShoppingList
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\ByID\Get $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -301,7 +286,7 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -332,9 +317,6 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ShoppingList\\Update',
             'nullable' => false,
@@ -348,10 +330,10 @@ final class ShoppingLists extends \CommercetoolsSDK\Client
      *
      * Updates a ShoppingList in the Project using one or more [update actions](/api/projects/shoppingLists#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ShoppingLists\ByID $params): \CommercetoolsSDK\DTOs\ShoppingList
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ShoppingLists\ByID $identifier, \CommercetoolsSDK\DTOs\ShoppingList\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShoppingLists\ByID\Post $query = null): \CommercetoolsSDK\DTOs\ShoppingList
     {
         /** @var \CommercetoolsSDK\DTOs\ShoppingList $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

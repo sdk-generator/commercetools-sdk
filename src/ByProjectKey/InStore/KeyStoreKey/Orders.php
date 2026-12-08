@@ -12,9 +12,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves Orders in a [Store](ctp:api:type:Store).
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Orders $params = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\Get $query = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/orders [operationId: head.by.projectKey.in-store.key={storeKey}.orders] */
@@ -23,9 +23,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Checks if one or more Orders exist for the provided query predicate in a [Store](ctp:api:type:Store). Returns a `200` status if any Orders match the query predicate, or a `404` status otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Orders $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->head($identifier, $query);
     }
 
     /** POST /{projectKey}/in-store/key={storeKey}/orders [operationId: post.by.projectKey.in-store.key={storeKey}.orders] */
@@ -54,9 +54,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      * - [CountryNotConfiguredInStore](ctp:api:type:CountryNotConfiguredInStoreError)
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Orders $params): \CommercetoolsSDK\DTOs\Order
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders $identifier, \CommercetoolsSDK\DTOs\Order\FromCartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->post($identifier, $body, $query);
     }
 
     /** DELETE /{projectKey}/in-store/key={storeKey}/orders/{ID} [operationId: delete.by.projectKey.in-store.key={storeKey}.orders.by.ID] */
@@ -68,9 +68,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deleting an Order produces the [OrderDeleted](ctp:api:type:OrderDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $params): \CommercetoolsSDK\DTOs\Order
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/orders/{ID} [operationId: get.by.projectKey.in-store.key={storeKey}.orders.by.ID] */
@@ -80,9 +80,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Retrieves an Order with the provided `id` in a [Store](ctp:api:type:Store).
      * If the Order exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $params = null): \CommercetoolsSDK\DTOs\Order
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/orders/{ID} [operationId: head.by.projectKey.in-store.key={storeKey}.orders.by.ID] */
@@ -103,8 +103,8 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Updates an Order in a [Store](ctp:api:type:Store) using one or more [update actions](/api/projects/orders#update-actions).
      * If the Order exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $params): \CommercetoolsSDK\DTOs\Order
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\ByID $identifier, \CommercetoolsSDK\DTOs\Order\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders::class)->postByID($identifier, $body, $query);
     }
 }

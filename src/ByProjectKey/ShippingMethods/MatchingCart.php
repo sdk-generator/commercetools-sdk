@@ -18,9 +18,9 @@ final class MatchingCart extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * If a matching ShippingMethod has `isDefault` set to `true`, it is returned as the first item in the array.
      */
-    public static function get(string $projectKey, \CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\MatchingCart $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingCart\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCart::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCart::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/shipping-methods/matching-cart [operationId: head.by.projectKey.shipping-methods.matching-cart] */
@@ -29,8 +29,8 @@ final class MatchingCart extends \CommercetoolsSDK\CommercetoolsComposableCommer
      *
      * Checks if an active ShippingMethod exists for the provided Cart. Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods\MatchingCart $params): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingCart\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCart::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCart::class)->head($projectKey, $query);
     }
 }

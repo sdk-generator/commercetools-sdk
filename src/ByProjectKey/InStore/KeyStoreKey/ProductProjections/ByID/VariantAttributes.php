@@ -22,8 +22,8 @@ final class VariantAttributes extends \CommercetoolsSDK\CommercetoolsComposableC
      * - To retrieve the current representation of published Products (published data), the `view_published_products:{projectKey}` and `view_products:{projectKey}:{storeKey}` scope is required.
      * - To retrieve the staged representation of Products (draft data), the API Client must have the `view_products:{projectKey}` and `view_products:{projectKey}:{storeKey}` scope.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes $identifier, \CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes $params): \CommercetoolsSDK\DTOs\Variant\Attributes
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Attributes
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductProjections\ByID\VariantAttributes::class)->get($identifier, $query);
     }
 }

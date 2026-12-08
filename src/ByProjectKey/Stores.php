@@ -10,9 +10,9 @@ final class Stores extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Query Stores
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Stores $params = null): \CommercetoolsSDK\DTOs\Store\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Get $query = null): \CommercetoolsSDK\DTOs\Store\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/stores [operationId: head.by.projectKey.stores] */
@@ -21,18 +21,18 @@ final class Stores extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Checks if one or more Stores exist for the provided query predicate. Returns a `200` status if any Stores match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Stores $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/stores [operationId: post.by.projectKey.stores] */
     /**
      * Create Store
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Stores $params): \CommercetoolsSDK\DTOs\Store
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Store\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Post $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/stores/{ID} [operationId: delete.by.projectKey.stores.by.ID] */
@@ -43,18 +43,18 @@ final class Stores extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * To avoid dependency conflicts, first delete all active and anonymous Carts that reference the Store, then delete all Orders.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Stores\ByID $params): \CommercetoolsSDK\DTOs\Store
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/stores/{ID} [operationId: get.by.projectKey.stores.by.ID] */
     /**
      * Get Store by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Stores\ByID $params = null): \CommercetoolsSDK\DTOs\Store
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/stores/{ID} [operationId: head.by.projectKey.stores.by.ID] */
@@ -72,8 +72,8 @@ final class Stores extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update Store by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Stores\ByID $params): \CommercetoolsSDK\DTOs\Store
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\DTOs\Store\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Store
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Stores::class)->postByID($identifier, $body, $query);
     }
 }

@@ -27,9 +27,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\TaxCategory',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -37,10 +34,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * If the TaxCategory is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\TaxCategories\KeyKey $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\TaxCategory $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -102,18 +102,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get TaxCategory by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\TaxCategories\KeyKey $params = null): \CommercetoolsSDK\DTOs\TaxCategory
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
         /** @var \CommercetoolsSDK\DTOs\TaxCategory $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -146,7 +143,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -178,9 +175,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\TaxCategory\\Update',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update TaxCategory by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\TaxCategories\KeyKey $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\KeyKey $identifier, \CommercetoolsSDK\DTOs\TaxCategory\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
         /** @var \CommercetoolsSDK\DTOs\TaxCategory $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

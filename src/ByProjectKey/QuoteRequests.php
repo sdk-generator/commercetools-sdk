@@ -12,9 +12,9 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Retrieves all QuoteRequests in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\QuoteRequests $params = null): \CommercetoolsSDK\DTOs\Quote\RequestPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\Get $query = null): \CommercetoolsSDK\DTOs\Quote\RequestPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/quote-requests [operationId: head.by.projectKey.quote-requests] */
@@ -23,9 +23,9 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more QuoteRequests exist for the provided query predicate. Returns a `200 OK` status if any QuoteRequests match the query predicate, or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\QuoteRequests $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/quote-requests [operationId: post.by.projectKey.quote-requests] */
@@ -34,9 +34,9 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Creates a QuoteRequest in the Project.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\QuoteRequests $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Quote\RequestDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/quote-requests/{ID} [operationId: delete.by.projectKey.quote-requests.by.ID] */
@@ -45,9 +45,9 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deletes a QuoteRequest in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\QuoteRequests\ByID $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/quote-requests/{ID} [operationId: get.by.projectKey.quote-requests.by.ID] */
@@ -56,9 +56,9 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Retrieves a QuoteRequest with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\QuoteRequests\ByID $params = null): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/quote-requests/{ID} [operationId: head.by.projectKey.quote-requests.by.ID] */
@@ -78,8 +78,8 @@ final class QuoteRequests extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Updates a QuoteRequest in the Project using one or more [update actions](/api/projects/quote-requests#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\QuoteRequests\ByID $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\ByID $identifier, \CommercetoolsSDK\DTOs\Quote\RequestUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\QuoteRequests::class)->postByID($identifier, $body, $query);
     }
 }

@@ -13,9 +13,9 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      * Deletes an Order in the Project.
      * Deleting an Order produces the [OrderDeleted](ctp:api:type:OrderDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\OrderNumberOrderNumber $params): \CommercetoolsSDK\DTOs\Order
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\OrderNumberOrderNumber\Delete $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/orders/order-number={orderNumber} [operationId: get.by.projectKey.orders.order-number={orderNumber}] */
@@ -24,9 +24,9 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      *
      * Retrieves an Order with the provided `orderNumber`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\OrderNumberOrderNumber $params = null): \CommercetoolsSDK\DTOs\Order
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\OrderNumberOrderNumber\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/orders/order-number={orderNumber} [operationId: head.by.projectKey.orders.order-number={orderNumber}] */
@@ -46,8 +46,8 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      *
      * Updates an Order in the Project using one or more [update actions](/api/projects/orders#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\OrderNumberOrderNumber $params): \CommercetoolsSDK\DTOs\Order
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\DTOs\Order\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\OrderNumberOrderNumber\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\OrderNumberOrderNumber::class)->post($identifier, $body, $query);
     }
 }

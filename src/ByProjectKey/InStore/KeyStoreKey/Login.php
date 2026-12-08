@@ -24,8 +24,8 @@ final class Login extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * If the Customer exists in the Project but the `stores` field references a different [Store](ctp:api:type:Store), this method returns an [InvalidCredentials](ctp:api:type:InvalidCredentialsError) error.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Login $identifier, \CommercetoolsSDK\DTOs\Customer\Signin $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Login $identifier, \CommercetoolsSDK\DTOs\Customer\Signin $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Login::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Login::class)->post($identifier, $body);
     }
 }

@@ -10,9 +10,9 @@ final class CartDiscounts extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Query CartDiscounts
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CartDiscounts $params = null): \CommercetoolsSDK\DTOs\Cart\DiscountPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\DiscountPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/cart-discounts [operationId: head.by.projectKey.cart-discounts] */
@@ -21,9 +21,9 @@ final class CartDiscounts extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more CartDiscounts exist for the provided query predicate. Returns a `200` status if any CartDiscounts match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CartDiscounts $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/cart-discounts [operationId: post.by.projectKey.cart-discounts] */
@@ -32,9 +32,9 @@ final class CartDiscounts extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Creating a Cart Discount produces the [CartDiscountCreated](ctp:api:type:CartDiscountCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CartDiscounts $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Cart\DiscountDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\Post $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/cart-discounts/{ID} [operationId: delete.by.projectKey.cart-discounts.by.ID] */
@@ -43,18 +43,18 @@ final class CartDiscounts extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deleting a Cart Discount produces the [CartDiscountDeleted](ctp:api:type:CartDiscountDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CartDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/cart-discounts/{ID} [operationId: get.by.projectKey.cart-discounts.by.ID] */
     /**
      * Get CartDiscount by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CartDiscounts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/cart-discounts/{ID} [operationId: head.by.projectKey.cart-discounts.by.ID] */
@@ -72,8 +72,8 @@ final class CartDiscounts extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Update CartDiscount by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CartDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\ByID $identifier, \CommercetoolsSDK\DTOs\Cart\DiscountUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts::class)->postByID($identifier, $body, $query);
     }
 }

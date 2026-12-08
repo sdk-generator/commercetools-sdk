@@ -66,12 +66,6 @@ final class CustomObjects extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -81,10 +75,10 @@ final class CustomObjects extends \CommercetoolsSDK\Client
      *
      * This endpoint is deprecated and replaced by the [Query CustomObjects in Container](ctp:api:endpoint:/{projectKey}/custom-objects/{container}:GET) endpoint.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects $params = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Get $query = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -110,9 +104,6 @@ final class CustomObjects extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -120,9 +111,9 @@ final class CustomObjects extends \CommercetoolsSDK\Client
      *
      * Checks if one or more CustomObjects exist for the provided query predicate. Returns a `200` status if any CustomObjects match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CustomObjects $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -160,9 +151,6 @@ final class CustomObjects extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Custom\\ObjectDraft',
             'nullable' => false,
@@ -179,10 +167,10 @@ final class CustomObjects extends \CommercetoolsSDK\Client
      *
      * Fields within `value` that have `null` values **are not saved**.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CustomObjects $params): \CommercetoolsSDK\DTOs\CustomObject
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Custom\ObjectDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\Post $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
         /** @var \CommercetoolsSDK\DTOs\CustomObject $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -246,21 +234,15 @@ final class CustomObjects extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query CustomObjects
      */
-    public function getByContainer(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects\ByContainer $params = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
+    public function getByContainer(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\Get $query = null): \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Custom\ObjectPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONTAINER), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONTAINER), path: $identifier, query: $query);
         return $result;
     }
 }

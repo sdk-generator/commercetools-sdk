@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deleting an AssociateRole generates the [AssociateRoleDeleted](ctp:api:type:AssociateRoleDeletedMessage) Message. An AssociateRole can only be deleted if it is not assigned to any [Associates](ctp:api:type:Associate).
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AssociateRoles\KeyKey $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/associate-roles/key={key} [operationId: get.by.projectKey.associate-roles.key={key}] */
     /**
      * Get AssociateRole by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles\KeyKey $params = null): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/associate-roles/key={key} [operationId: head.by.projectKey.associate-roles.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update AssociateRole by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles\KeyKey $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\DTOs\AssociateRole\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles\KeyKey::class)->post($identifier, $body, $query);
     }
 }

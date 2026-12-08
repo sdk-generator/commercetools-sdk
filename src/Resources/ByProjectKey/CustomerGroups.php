@@ -64,21 +64,15 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query CustomerGroups
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomerGroups $params = null): \CommercetoolsSDK\DTOs\Customer\GroupPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Get $query = null): \CommercetoolsSDK\DTOs\Customer\GroupPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\GroupPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
      *
      * Checks if one or more CustomerGroups exist for the provided query predicate. Returns a `200` status if any CustomerGroup match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\CustomerGroups $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Customer\\GroupDraft',
             'nullable' => false,
@@ -154,10 +142,10 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
     /**
      * Create CustomerGroup
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\CustomerGroups $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\Post $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,18 +170,18 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Customer\\Group',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete CustomerGroup by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CustomerGroups\ByID $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Customer\Group $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -255,18 +243,15 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get CustomerGroup by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomerGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Customer\Group
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\Group $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -299,7 +284,7 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -331,9 +316,6 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Customer\\GroupUpdate',
             'nullable' => false,
@@ -345,10 +327,10 @@ final class CustomerGroups extends \CommercetoolsSDK\Client
     /**
      * Update CustomerGroup by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CustomerGroups\ByID $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Customer\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

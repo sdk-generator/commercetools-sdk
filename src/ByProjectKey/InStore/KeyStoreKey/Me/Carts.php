@@ -12,9 +12,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves Carts for the authenticated Customer or anonymous user in a [Store](ctp:api:type:Store).
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $params = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\Get $query = null): \CommercetoolsSDK\DTOs\Cart\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/me/carts [operationId: head.by.projectKey.in-store.key={storeKey}.me.carts] */
@@ -23,9 +23,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if a Cart exists for a Store that matches the given Query Predicate, and contains a matching `customerId` or `anonymousId`. Returns a `200` status if any Carts match these conditions, or a `404` status otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->head($identifier, $query);
     }
 
     /** POST /{projectKey}/in-store/key={storeKey}/me/carts [operationId: post.by.projectKey.in-store.key={storeKey}.me.carts] */
@@ -44,9 +44,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $params): \CommercetoolsSDK\DTOs\Cart
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts $identifier, \CommercetoolsSDK\DTOs\My\CartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->post($identifier, $body, $query);
     }
 
     /** DELETE /{projectKey}/in-store/key={storeKey}/me/carts/{ID} [operationId: delete.by.projectKey.in-store.key={storeKey}.me.carts.by.ID] */
@@ -61,9 +61,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If the Cart exists in the Project but does not belong to a Store, or the Cart's `store` field references a different Store.
      * - If the Cart exists in the Project but does not have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/me/carts/{ID} [operationId: get.by.projectKey.in-store.key={storeKey}.me.carts.by.ID] */
@@ -78,9 +78,9 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If the Cart exists but does not belong to a Store, or the Cart's `store` field references a different Store.
      * - If the Cart exists but does not have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $params = null): \CommercetoolsSDK\DTOs\Cart
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/me/carts/{ID} [operationId: head.by.projectKey.in-store.key={storeKey}.me.carts.by.ID] */
@@ -104,8 +104,8 @@ final class Carts extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      * - If the Cart exists but does not belong to a Store, or the Cart's `store` field references a different Store.
      * - If the Cart exists but does not have either a `customerId` that matches the [customer:{id}](/scopes#internal-oauth) scope, or an `anonymousId` that matches the [anonymous_id:{id}](/scopes#internal-oauth) scope.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $params): \CommercetoolsSDK\DTOs\Cart
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID $identifier, \CommercetoolsSDK\DTOs\My\CartUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Me\Carts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Cart
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Carts::class)->postByID($identifier, $body, $query);
     }
 }

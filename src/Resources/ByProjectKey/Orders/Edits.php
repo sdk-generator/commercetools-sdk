@@ -63,12 +63,6 @@ final class Edits extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * Retrieves OrderEdits in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits $params = null): \CommercetoolsSDK\DTOs\Order\EditPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Get $query = null): \CommercetoolsSDK\DTOs\Order\EditPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Order\EditPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Edits extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * Checks if one or more OrderEdits exist for the provided query predicate. Returns a `200` status if any OrderEdits match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Orders\Edits $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class Edits extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Order\\EditDraft',
             'nullable' => false,
@@ -158,10 +146,10 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * You can only create an Order Edit if the [InventoryMode](ctp:api:type:InventoryMode) of the Order and its [LineItems](/projects/carts#lineitem) is `None`.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\EditDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -185,9 +173,6 @@ final class Edits extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Order\\Edit',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -195,10 +180,13 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * Deletes an OrderEdit in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\Edits\ByID $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -259,9 +247,6 @@ final class Edits extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -269,10 +254,10 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * Retrieves an OrderEdit with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits\ByID $params = null): \CommercetoolsSDK\DTOs\Order\Edit
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -304,7 +289,7 @@ final class Edits extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -335,9 +320,6 @@ final class Edits extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Order\\EditUpdate',
             'nullable' => false,
@@ -351,10 +333,10 @@ final class Edits extends \CommercetoolsSDK\Client
      *
      * Updates an OrderEdit in the Project using one or more [update actions](/api/projects/order-edits#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits\ByID $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\DTOs\Order\EditUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

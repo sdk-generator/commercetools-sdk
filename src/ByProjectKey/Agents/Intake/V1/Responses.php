@@ -22,8 +22,8 @@ final class Responses extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * For a list of possible errors returned by Intake, see [Intake Errors](/api/errors#intake) type.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Agent\Responses\Request $payload): \CommercetoolsSDK\DTOs\Agent\ResponsesSuccess
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Agent\Responses\Request $body): \CommercetoolsSDK\DTOs\Agent\ResponsesSuccess
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Agents\Intake\V1\Responses::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Agents\Intake\V1\Responses::class)->post($projectKey, $body);
     }
 }

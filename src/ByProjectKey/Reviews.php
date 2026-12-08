@@ -10,9 +10,9 @@ final class Reviews extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
     /**
      * Query Reviews
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Reviews $params = null): \CommercetoolsSDK\DTOs\Review\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\Get $query = null): \CommercetoolsSDK\DTOs\Review\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/reviews [operationId: head.by.projectKey.reviews] */
@@ -21,36 +21,36 @@ final class Reviews extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
      *
      * Checks if one or more Reviews exist for the provided query predicate. Returns a `200` status if any Reviews match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Reviews $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/reviews [operationId: post.by.projectKey.reviews] */
     /**
      * Create Review
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Reviews $params): \CommercetoolsSDK\DTOs\Review
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Review\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\Post $query = null): \CommercetoolsSDK\DTOs\Review
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/reviews/{ID} [operationId: delete.by.projectKey.reviews.by.ID] */
     /**
      * Delete Review by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Reviews\ByID $params): \CommercetoolsSDK\DTOs\Review
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Review
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/reviews/{ID} [operationId: get.by.projectKey.reviews.by.ID] */
     /**
      * Get Review by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Reviews\ByID $params = null): \CommercetoolsSDK\DTOs\Review
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Review
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/reviews/{ID} [operationId: head.by.projectKey.reviews.by.ID] */
@@ -68,8 +68,8 @@ final class Reviews extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
     /**
      * Update Review by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Reviews\ByID $params): \CommercetoolsSDK\DTOs\Review
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Reviews\ByID $identifier, \CommercetoolsSDK\DTOs\Review\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Reviews\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Review
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Reviews::class)->postByID($identifier, $body, $query);
     }
 }

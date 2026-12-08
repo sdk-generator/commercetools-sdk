@@ -63,21 +63,15 @@ final class ApiClients extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query ApiClients
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ApiClients $params = null): \CommercetoolsSDK\DTOs\ApiClient\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Get $query = null): \CommercetoolsSDK\DTOs\ApiClient\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\ApiClient\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class ApiClients extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class ApiClients extends \CommercetoolsSDK\Client
      *
      * Checks if an API Client exists for the provided query predicate. Returns a `200` status if any API Clients match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ApiClients $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class ApiClients extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\ApiClient\\Draft',
             'nullable' => false,
@@ -151,10 +139,10 @@ final class ApiClients extends \CommercetoolsSDK\Client
     /**
      * Create ApiClient
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ApiClients $params): \CommercetoolsSDK\DTOs\ApiClient
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\ApiClient\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Post $query = null): \CommercetoolsSDK\DTOs\ApiClient
     {
         /** @var \CommercetoolsSDK\DTOs\ApiClient $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -223,7 +211,7 @@ final class ApiClients extends \CommercetoolsSDK\Client
     public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ApiClients\ByID $identifier): \CommercetoolsSDK\DTOs\ApiClient
     {
         /** @var \CommercetoolsSDK\DTOs\ApiClient $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -292,7 +280,7 @@ final class ApiClients extends \CommercetoolsSDK\Client
     public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ApiClients\ByID $identifier): \CommercetoolsSDK\DTOs\ApiClient
     {
         /** @var \CommercetoolsSDK\DTOs\ApiClient $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -361,7 +349,7 @@ final class ApiClients extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\ApiClients\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 }

@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Product\\Tailoring',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Generates the [ProductTailoringDeleted](ctp:api:type:ProductTailoringDeletedMessage) Message.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductTailoring\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Tailoring
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTailoring\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Tailoring
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Product\Tailoring $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get ProductTailoring by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductTailoring\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product\Tailoring
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTailoring\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product\Tailoring
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Tailoring $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -142,9 +139,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\TailoringUpdate',
             'nullable' => false,
@@ -156,10 +150,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update ProductTailoring by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductTailoring\KeyKey $params): \CommercetoolsSDK\DTOs\Product\Tailoring
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTailoring\KeyKey $identifier, \CommercetoolsSDK\DTOs\Product\TailoringUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTailoring\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Product\Tailoring
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Tailoring $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -76,10 +76,13 @@ final class Me extends \CommercetoolsSDK\Client
      *
      * Deletes the Customer specified in the [customer:{id}](/scopes#internal-oauth) scope. Returns a `200` status if successful.
      */
-    public function delete(string $projectKey, \CommercetoolsSDK\DeleteParams\ByProjectKey\Me $params): \CommercetoolsSDK\DTOs\Customer
+    public function delete(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Delete $query = null): \CommercetoolsSDK\DTOs\Customer
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -141,12 +144,6 @@ final class Me extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -159,10 +156,10 @@ final class Me extends \CommercetoolsSDK\Client
      * - If no Customer exists for the given Query Predicate.
      * - If a Customer exists for the given Query Predicate, but does not have an `id` value that matches the [customer:{id}](/scopes#internal-oauth) scope.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me $params = null): \CommercetoolsSDK\DTOs\Customer
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -230,10 +227,10 @@ final class Me extends \CommercetoolsSDK\Client
      *
      * Updates the Customer specified in the [customer:{id}](/scopes#internal-oauth) scope. Returns a `200` status if successful.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerUpdate $payload): \CommercetoolsSDK\DTOs\Customer
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerUpdate $body): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

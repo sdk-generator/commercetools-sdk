@@ -64,18 +64,15 @@ final class Suggest extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/' => 'multi',
-        ],
     ];
 
     /**
      * Query Suggestions
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections\Suggest $params = null): \CommercetoolsSDK\DTOs\SuggestionResult
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Suggest\Get $query = null): \CommercetoolsSDK\DTOs\SuggestionResult
     {
         /** @var \CommercetoolsSDK\DTOs\SuggestionResult $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 }

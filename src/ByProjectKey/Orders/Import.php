@@ -18,8 +18,8 @@ final class Import extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [OutOfStock](ctp:api:type:OutOfStockError)
      * - [CountryNotConfiguredInStore](ctp:api:type:CountryNotConfiguredInStoreError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\ImportDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\ImportDraft $body): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Import::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Import::class)->post($projectKey, $body);
     }
 }

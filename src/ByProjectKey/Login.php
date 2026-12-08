@@ -24,8 +24,8 @@ final class Login extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * If an account with the given credentials is not found, an [InvalidCredentials](ctp:api:type:InvalidCredentialsError) error is returned.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Signin $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\Signin $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Login::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Login::class)->post($projectKey, $body);
     }
 }

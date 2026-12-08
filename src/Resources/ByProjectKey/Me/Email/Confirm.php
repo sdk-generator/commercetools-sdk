@@ -72,10 +72,10 @@ final class Confirm extends \CommercetoolsSDK\Client
      *
      * After the email is verified, all email tokens issued previously through the [email verification flow](/api/projects/customers#email-verification-of-customer) are invalidated. This invalidation of tokens is [eventually consistent](/api/general-concepts#eventual-consistency).
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerEmailVerify $payload): \CommercetoolsSDK\DTOs\Customer
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\CustomerEmailVerify $body): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

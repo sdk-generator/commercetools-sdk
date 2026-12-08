@@ -79,10 +79,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      * - [InvalidItemShippingDetails](ctp:api:type:InvalidItemShippingDetailsError)
      * - [OutOfStock](ctp:api:type:OutOfStockError)
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes $identifier, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Orders\Quotes $identifier, \CommercetoolsSDK\DTOs\Order\FromQuoteDraft $body): \CommercetoolsSDK\DTOs\Order
     {
         /** @var \CommercetoolsSDK\DTOs\Order $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

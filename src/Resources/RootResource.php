@@ -71,7 +71,7 @@ final class RootResource extends \CommercetoolsSDK\Client
     public function getByProjectKey(string $projectKey): \CommercetoolsSDK\DTOs\Project
     {
         /** @var \CommercetoolsSDK\DTOs\Project $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PROJECT_KEY), path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PROJECT_KEY), path: ['projectKey' => $projectKey]);
         return $result;
     }
 
@@ -94,7 +94,7 @@ final class RootResource extends \CommercetoolsSDK\Client
      */
     public function headByProjectKey(string $projectKey): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_PROJECT_KEY), path: ['projectKey' => $projectKey]);
+        $this->executeInputs(self::operation(self::HEAD_BY_PROJECT_KEY), path: ['projectKey' => $projectKey]);
         return;
     }
 
@@ -129,10 +129,10 @@ final class RootResource extends \CommercetoolsSDK\Client
     /**
      * Update Project
      */
-    public function postByProjectKey(string $projectKey, \CommercetoolsSDK\DTOs\Project\Update $payload): \CommercetoolsSDK\DTOs\Project
+    public function postByProjectKey(string $projectKey, \CommercetoolsSDK\DTOs\Project\Update $body): \CommercetoolsSDK\DTOs\Project
     {
         /** @var \CommercetoolsSDK\DTOs\Project $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_PROJECT_KEY), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PROJECT_KEY), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

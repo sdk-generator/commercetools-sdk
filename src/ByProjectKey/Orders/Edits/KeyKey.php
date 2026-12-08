@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deletes an OrderEdit in the Project.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\Edits\KeyKey $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/orders/edits/key={key} [operationId: get.by.projectKey.orders.edits.key={key}] */
@@ -23,9 +23,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves an OrderEdit with the provided `key`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits\KeyKey $params = null): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/orders/edits/key={key} [operationId: head.by.projectKey.orders.edits.key={key}] */
@@ -45,8 +45,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates an OrderEdit in the Project using one or more [update actions](/api/projects/order-edits#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits\KeyKey $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\DTOs\Order\EditUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits\KeyKey::class)->post($identifier, $body, $query);
     }
 }

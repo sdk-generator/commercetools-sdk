@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Returns a Business Unit for a given `key`. Returns a `200` status if the Business Unit exists and the Customer has access to it, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\BusinessUnits\KeyKey $params = null): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/business-units/key={key} [operationId: head.by.projectKey.me.business-units.key={key}] */
@@ -34,8 +34,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Business Unit for a given `key`. Returns a `200` status if the Business Unit exists and the Customer has access to it, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\BusinessUnits\KeyKey $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\BusinessUnits\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\BusinessUnitUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\BusinessUnits\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\BusinessUnits\KeyKey::class)->post($identifier, $body, $query);
     }
 }

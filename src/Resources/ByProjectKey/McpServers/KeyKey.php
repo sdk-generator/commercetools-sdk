@@ -73,10 +73,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Delete MCP Server by Key
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\McpServers\KeyKey $params): \CommercetoolsSDK\DTOs\McpServer
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\McpServer
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -146,7 +149,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
     public function get(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier): \CommercetoolsSDK\DTOs\McpServer
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 
@@ -219,10 +222,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      * Specific Error Codes:
      * - [InvalidOperation](ctp:api:type:InvalidOperationError)
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $payload): \CommercetoolsSDK\DTOs\McpServer
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $body): \CommercetoolsSDK\DTOs\McpServer
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

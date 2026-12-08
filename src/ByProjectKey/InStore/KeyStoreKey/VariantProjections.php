@@ -25,9 +25,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * - To access Variant Projections in the context of a Store, the `view_products:{projectKey}:{storeKey}` scope is required.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $params = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\Get $query = null): \CommercetoolsSDK\DTOs\Variant\ProjectionPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/variant-projections [operationId: head.by.projectKey.in-store.key={storeKey}.variant-projections] */
@@ -37,9 +37,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      * Checks if one or more Variant Projections exist for the provided query predicate in the specified [Store](ctp:api:type:Store).
      * Returns a `200` status if any Variant Projections match, or a `404` status otherwise.
      */
-    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $params = null): void
+    public static function head(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->head($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->head($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/variant-projections/{ID} [operationId: get.by.projectKey.in-store.key={storeKey}.variant-projections.by.ID] */
@@ -60,9 +60,9 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      *
      * - To access Variant Projections in the context of a Store, the `view_products:{projectKey}:{storeKey}` scope is required.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $params = null): \CommercetoolsSDK\DTOs\Variant\Projection
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Variant\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/variant-projections/{ID} [operationId: head.by.projectKey.in-store.key={storeKey}.variant-projections.by.ID] */
@@ -72,8 +72,8 @@ final class VariantProjections extends \CommercetoolsSDK\CommercetoolsComposable
      * Checks if a Variant Projection exists with the provided `id` in the specified [Store](ctp:api:type:Store).
      * Returns a `200` status if the Variant Projection exists, or a `404` status otherwise.
      */
-    public static function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\HeadParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $params = null): void
+    public static function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\VariantProjections\ByID\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->headByID($identifier, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\VariantProjections::class)->headByID($identifier, $query);
     }
 }

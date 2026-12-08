@@ -10,9 +10,9 @@ final class ApiClients extends \CommercetoolsSDK\CommercetoolsComposableCommerce
     /**
      * Query ApiClients
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ApiClients $params = null): \CommercetoolsSDK\DTOs\ApiClient\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Get $query = null): \CommercetoolsSDK\DTOs\ApiClient\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/api-clients [operationId: head.by.projectKey.api-clients] */
@@ -21,18 +21,18 @@ final class ApiClients extends \CommercetoolsSDK\CommercetoolsComposableCommerce
      *
      * Checks if an API Client exists for the provided query predicate. Returns a `200` status if any API Clients match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ApiClients $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/api-clients [operationId: post.by.projectKey.api-clients] */
     /**
      * Create ApiClient
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ApiClients $params): \CommercetoolsSDK\DTOs\ApiClient
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\ApiClient\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ApiClients\Post $query = null): \CommercetoolsSDK\DTOs\ApiClient
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ApiClients::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/api-clients/{ID} [operationId: delete.by.projectKey.api-clients.by.ID] */

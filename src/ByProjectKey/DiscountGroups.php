@@ -12,9 +12,9 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Retrieves all DiscountGroups in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountGroups $params = null): \CommercetoolsSDK\DTOs\Discount\GroupPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Get $query = null): \CommercetoolsSDK\DTOs\Discount\GroupPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/discount-groups [operationId: head.by.projectKey.discount-groups] */
@@ -24,9 +24,9 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      * Checks if one or more DiscountGroups exist for the provided query predicate.
      * Returns a `200` status if any DiscountGroups match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\DiscountGroups $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/discount-groups [operationId: post.by.projectKey.discount-groups] */
@@ -38,9 +38,9 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * If the [limit](/api/limits#discount-groups) for active Discount Groups has been reached, a [MaxDiscountGroupsReached](ctp:api:type:MaxDiscountGroupsReachedError) error is returned.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountGroups $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Discount\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/discount-groups/{ID} [operationId: delete.by.projectKey.discount-groups.by.ID] */
@@ -52,9 +52,9 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * If the DiscountGroup is referenced by a CartDiscount, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountGroups\ByID $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/discount-groups/{ID} [operationId: get.by.projectKey.discount-groups.by.ID] */
@@ -63,9 +63,9 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Retrieves a DiscountGroup with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Discount\Group
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/discount-groups/{ID} [operationId: head.by.projectKey.discount-groups.by.ID] */
@@ -86,8 +86,8 @@ final class DiscountGroups extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Updates a DiscountGroup in the Project using one or more [update actions](/api/projects/discount-groups#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountGroups\ByID $params): \CommercetoolsSDK\DTOs\Discount\Group
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Discount\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountGroups::class)->postByID($identifier, $body, $query);
     }
 }

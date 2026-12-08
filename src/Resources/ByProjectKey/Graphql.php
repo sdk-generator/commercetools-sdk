@@ -69,10 +69,10 @@ final class Graphql extends \CommercetoolsSDK\Client
      *
      * Execute a GraphQL request.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\GraphQL\Request $payload): \CommercetoolsSDK\DTOs\GraphQL\Response
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\GraphQL\Request $body): \CommercetoolsSDK\DTOs\GraphQL\Response
     {
         /** @var \CommercetoolsSDK\DTOs\GraphQL\Response $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

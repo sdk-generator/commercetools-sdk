@@ -10,9 +10,9 @@ final class Subscriptions extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Query Subscriptions
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Subscriptions $params = null): \CommercetoolsSDK\DTOs\Subscription\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\Get $query = null): \CommercetoolsSDK\DTOs\Subscription\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/subscriptions [operationId: head.by.projectKey.subscriptions] */
@@ -21,9 +21,9 @@ final class Subscriptions extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more Subscriptions exist for the provided query predicate. Returns a `200` status if any Subscriptions match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Subscriptions $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/subscriptions [operationId: post.by.projectKey.subscriptions] */
@@ -32,18 +32,18 @@ final class Subscriptions extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * A test notification is sent to ensure the correct configuration of the Destination. If the notification cannot be delivered, the Subscription will not be created. The payload of the test notification is of type [ResourceCreated](/api/projects/subscriptions#resourcecreateddeliverypayload) for the `resourceTypeId` `subscription`.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Subscription\Draft $payload): \CommercetoolsSDK\DTOs\Subscription
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Subscription\Draft $body): \CommercetoolsSDK\DTOs\Subscription
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->post($projectKey, $body);
     }
 
     /** DELETE /{projectKey}/subscriptions/{ID} [operationId: delete.by.projectKey.subscriptions.by.ID] */
     /**
      * Delete Subscription by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Subscriptions\ByID $params): \CommercetoolsSDK\DTOs\Subscription
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Subscription
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/subscriptions/{ID} [operationId: get.by.projectKey.subscriptions.by.ID] */
@@ -70,8 +70,8 @@ final class Subscriptions extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Update Subscription by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $payload): \CommercetoolsSDK\DTOs\Subscription
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $body): \CommercetoolsSDK\DTOs\Subscription
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->postByID($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions::class)->postByID($identifier, $body);
     }
 }

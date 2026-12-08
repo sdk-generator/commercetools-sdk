@@ -21,9 +21,9 @@ final class MatchingLocation extends \CommercetoolsSDK\CommercetoolsComposableCo
      * - If the `currency` parameter is provided, exactly one ShippingRate will contain it.
      * - If a matching ShippingMethod has `isDefault` set to `true`, it is returned as the first item in the array.
      */
-    public static function get(string $projectKey, \CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\MatchingLocation $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingLocation\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingLocation::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingLocation::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/shipping-methods/matching-location [operationId: head.by.projectKey.shipping-methods.matching-location] */
@@ -32,8 +32,8 @@ final class MatchingLocation extends \CommercetoolsSDK\CommercetoolsComposableCo
      *
      * Checks if an active ShippingMethod that can ship to the provided [Location](ctp:api:type:Location) exists. Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods\MatchingLocation $params): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingLocation\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingLocation::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingLocation::class)->head($projectKey, $query);
     }
 }

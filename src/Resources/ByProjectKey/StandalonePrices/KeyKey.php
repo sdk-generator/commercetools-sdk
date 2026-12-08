@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\StandalonePrice',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Produces the [StandalonePriceDeleted](ctp:api:type:StandalonePriceDeletedMessage) Message.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StandalonePrices\KeyKey $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get StandalonePrice by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StandalonePrices\KeyKey $params = null): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -143,7 +140,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -174,9 +171,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StandalonePrice\\Update',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * If a modification is already in progress for the combination of SKU and price scope fields (but potentially different validity period), a [ValidityLockConflict](ctp:api:type:ValidityLockConflictError) error is returned.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StandalonePrices\KeyKey $params): \CommercetoolsSDK\DTOs\StandalonePrice
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\StandalonePrices\KeyKey $identifier, \CommercetoolsSDK\DTOs\StandalonePrice\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StandalonePrices\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\StandalonePrice
     {
         /** @var \CommercetoolsSDK\DTOs\StandalonePrice $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

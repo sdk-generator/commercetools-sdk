@@ -10,18 +10,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete BusinessUnit by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\BusinessUnits\KeyKey $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/business-units/key={key} [operationId: get.by.projectKey.business-units.key={key}] */
     /**
      * Get BusinessUnit by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\BusinessUnits\KeyKey $params = null): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/business-units/key={key} [operationId: head.by.projectKey.business-units.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update BusinessUnit by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\BusinessUnits\KeyKey $params): \CommercetoolsSDK\DTOs\BusinessUnit
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\BusinessUnits\KeyKey $identifier, \CommercetoolsSDK\DTOs\BusinessUnit\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\BusinessUnits\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\BusinessUnit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\KeyKey::class)->post($identifier, $body, $query);
     }
 }

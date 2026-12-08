@@ -12,9 +12,9 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves OrderEdits in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits $params = null): \CommercetoolsSDK\DTOs\Order\EditPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Get $query = null): \CommercetoolsSDK\DTOs\Order\EditPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/orders/edits [operationId: head.by.projectKey.orders.edits] */
@@ -23,9 +23,9 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if one or more OrderEdits exist for the provided query predicate. Returns a `200` status if any OrderEdits match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Orders\Edits $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/orders/edits [operationId: post.by.projectKey.orders.edits] */
@@ -37,9 +37,9 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * You can only create an Order Edit if the [InventoryMode](ctp:api:type:InventoryMode) of the Order and its [LineItems](/projects/carts#lineitem) is `None`.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\EditDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/orders/edits/{ID} [operationId: delete.by.projectKey.orders.edits.by.ID] */
@@ -48,9 +48,9 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Deletes an OrderEdit in the Project.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\Edits\ByID $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/orders/edits/{ID} [operationId: get.by.projectKey.orders.edits.by.ID] */
@@ -59,9 +59,9 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Retrieves an OrderEdit with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits\ByID $params = null): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/orders/edits/{ID} [operationId: head.by.projectKey.orders.edits.by.ID] */
@@ -81,8 +81,8 @@ final class Edits extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Updates an OrderEdit in the Project using one or more [update actions](/api/projects/order-edits#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits\ByID $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\ByID $identifier, \CommercetoolsSDK\DTOs\Order\EditUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders\Edits::class)->postByID($identifier, $body, $query);
     }
 }

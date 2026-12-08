@@ -12,8 +12,8 @@ final class PasswordTokenPasswordToken extends \CommercetoolsSDK\CommercetoolsCo
      *
      * Use this method to retrieve the details of a global Customer by using the password token during their [password reset process](/api/customers-apis-overview#customer-password-reset).
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\PasswordTokenPasswordToken $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Customers\PasswordTokenPasswordToken $params = null): \CommercetoolsSDK\DTOs\Customer
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Customers\PasswordTokenPasswordToken $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Customers\PasswordTokenPasswordToken\Get $query = null): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers\PasswordTokenPasswordToken::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Customers\PasswordTokenPasswordToken::class)->get($identifier, $query);
     }
 }

@@ -12,9 +12,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves Orders in the Project.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders $params = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Get $query = null): \CommercetoolsSDK\DTOs\Order\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/orders [operationId: head.by.projectKey.orders] */
@@ -23,9 +23,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Checks if one or more Orders exist for the provided query predicate. Returns a `200` status if any Orders match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Orders $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/orders [operationId: post.by.projectKey.orders] */
@@ -57,9 +57,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [MatchingPriceNotFound](ctp:api:type:MatchingPriceNotFoundError)
      * - [MissingTaxRateForCountry](ctp:api:type:MissingTaxRateForCountryError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Orders $params): \CommercetoolsSDK\DTOs\Order
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Order\FromCartDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/orders/{ID} [operationId: delete.by.projectKey.orders.by.ID] */
@@ -69,9 +69,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Deletes an Order in the Project.
      * Deleting an Order produces the [OrderDeleted](ctp:api:type:OrderDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\ByID $params): \CommercetoolsSDK\DTOs\Order
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/orders/{ID} [operationId: get.by.projectKey.orders.by.ID] */
@@ -80,9 +80,9 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves an Order with the provided `id`.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\ByID $params = null): \CommercetoolsSDK\DTOs\Order
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/orders/{ID} [operationId: head.by.projectKey.orders.by.ID] */
@@ -102,8 +102,8 @@ final class Orders extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates an Order in the Project using one or more [update actions](/api/projects/orders#update-actions).
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\ByID $params): \CommercetoolsSDK\DTOs\Order
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\ByID $identifier, \CommercetoolsSDK\DTOs\Order\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Orders::class)->postByID($identifier, $body, $query);
     }
 }

@@ -63,21 +63,15 @@ final class Stores extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Stores
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Stores $params = null): \CommercetoolsSDK\DTOs\Store\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Get $query = null): \CommercetoolsSDK\DTOs\Store\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Store\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class Stores extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class Stores extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Stores exist for the provided query predicate. Returns a `200` status if any Stores match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Stores $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class Stores extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Store\\Draft',
             'nullable' => false,
@@ -151,10 +139,10 @@ final class Stores extends \CommercetoolsSDK\Client
     /**
      * Create Store
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Stores $params): \CommercetoolsSDK\DTOs\Store
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Store\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\Post $query = null): \CommercetoolsSDK\DTOs\Store
     {
         /** @var \CommercetoolsSDK\DTOs\Store $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -178,9 +166,6 @@ final class Stores extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Store',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -190,10 +175,13 @@ final class Stores extends \CommercetoolsSDK\Client
      *
      * To avoid dependency conflicts, first delete all active and anonymous Carts that reference the Store, then delete all Orders.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Stores\ByID $params): \CommercetoolsSDK\DTOs\Store
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Store
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Store $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -254,18 +242,15 @@ final class Stores extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get Store by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Stores\ByID $params = null): \CommercetoolsSDK\DTOs\Store
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Store
     {
         /** @var \CommercetoolsSDK\DTOs\Store $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -297,7 +282,7 @@ final class Stores extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -328,9 +313,6 @@ final class Stores extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Store\\Update',
             'nullable' => false,
@@ -342,10 +324,10 @@ final class Stores extends \CommercetoolsSDK\Client
     /**
      * Update Store by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Stores\ByID $params): \CommercetoolsSDK\DTOs\Store
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Stores\ByID $identifier, \CommercetoolsSDK\DTOs\Store\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Stores\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Store
     {
         /** @var \CommercetoolsSDK\DTOs\Store $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -10,9 +10,9 @@ final class ProductDiscounts extends \CommercetoolsSDK\CommercetoolsComposableCo
     /**
      * Query ProductDiscounts
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductDiscounts $params = null): \CommercetoolsSDK\DTOs\Product\DiscountPagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\Get $query = null): \CommercetoolsSDK\DTOs\Product\DiscountPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/product-discounts [operationId: head.by.projectKey.product-discounts] */
@@ -21,36 +21,36 @@ final class ProductDiscounts extends \CommercetoolsSDK\CommercetoolsComposableCo
      *
      * Checks if one or more ProductDiscounts exist for the provided query predicate. Returns a `200` status if any ProductDiscounts match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ProductDiscounts $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/product-discounts [operationId: post.by.projectKey.product-discounts] */
     /**
      * Create ProductDiscount
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ProductDiscounts $params): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\DiscountDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\Post $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/product-discounts/{ID} [operationId: delete.by.projectKey.product-discounts.by.ID] */
     /**
      * Delete ProductDiscount by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/product-discounts/{ID} [operationId: get.by.projectKey.product-discounts.by.ID] */
     /**
      * Get ProductDiscount by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductDiscounts\ByID $params = null): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/product-discounts/{ID} [operationId: head.by.projectKey.product-discounts.by.ID] */
@@ -68,8 +68,8 @@ final class ProductDiscounts extends \CommercetoolsSDK\CommercetoolsComposableCo
     /**
      * Update ProductDiscount by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductDiscounts\ByID $params): \CommercetoolsSDK\DTOs\Product\Discount
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductDiscounts\ByID $identifier, \CommercetoolsSDK\DTOs\Product\DiscountUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductDiscounts\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Product\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductDiscounts::class)->postByID($identifier, $body, $query);
     }
 }

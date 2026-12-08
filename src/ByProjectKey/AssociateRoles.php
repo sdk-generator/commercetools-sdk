@@ -10,9 +10,9 @@ final class AssociateRoles extends \CommercetoolsSDK\CommercetoolsComposableComm
     /**
      * Query AssociateRoles
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles $params = null): \CommercetoolsSDK\DTOs\AssociateRole\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/associate-roles [operationId: head.by.projectKey.associate-roles] */
@@ -21,9 +21,9 @@ final class AssociateRoles extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Checks if one or more AssociateRoles exist for the provided query predicate. Returns a `200` status if any AssociateRole match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\AssociateRoles $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/associate-roles [operationId: post.by.projectKey.associate-roles] */
@@ -32,27 +32,27 @@ final class AssociateRoles extends \CommercetoolsSDK\CommercetoolsComposableComm
      *
      * Creating a Associate Role generates the [AssociateRoleCreated](ctp:api:type:AssociateRoleCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\AssociateRole\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/associate-roles/{ID} [operationId: delete.by.projectKey.associate-roles.by.ID] */
     /**
      * Delete AssociateRole by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AssociateRoles\ByID $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/associate-roles/{ID} [operationId: get.by.projectKey.associate-roles.by.ID] */
     /**
      * Get AssociateRole by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles\ByID $params = null): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/associate-roles/{ID} [operationId: head.by.projectKey.associate-roles.by.ID] */
@@ -70,8 +70,8 @@ final class AssociateRoles extends \CommercetoolsSDK\CommercetoolsComposableComm
     /**
      * Update AssociateRole by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles\ByID $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\ByID $identifier, \CommercetoolsSDK\DTOs\AssociateRole\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\ByID\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\AssociateRoles::class)->postByID($identifier, $body, $query);
     }
 }

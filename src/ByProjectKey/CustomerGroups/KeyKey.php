@@ -10,18 +10,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete CustomerGroup by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CustomerGroups\KeyKey $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/customer-groups/key={key} [operationId: get.by.projectKey.customer-groups.key={key}] */
     /**
      * Get CustomerGroup by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomerGroups\KeyKey $params = null): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/customer-groups/key={key} [operationId: head.by.projectKey.customer-groups.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update CustomerGroup by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CustomerGroups\KeyKey $params): \CommercetoolsSDK\DTOs\Customer\Group
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\CustomerGroups\KeyKey $identifier, \CommercetoolsSDK\DTOs\Customer\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomerGroups\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Customer\Group
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomerGroups\KeyKey::class)->post($identifier, $body, $query);
     }
 }

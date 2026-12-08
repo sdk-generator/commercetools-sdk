@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deleting a Cart Discount produces the [CartDiscountDeleted](ctp:api:type:CartDiscountDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\CartDiscounts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/cart-discounts/key={key} [operationId: get.by.projectKey.cart-discounts.key={key}] */
     /**
      * Get CartDiscount by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CartDiscounts\KeyKey $params = null): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/cart-discounts/key={key} [operationId: head.by.projectKey.cart-discounts.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update CartDiscount by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\CartDiscounts\KeyKey $params): \CommercetoolsSDK\DTOs\Cart\Discount
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\CartDiscounts\KeyKey $identifier, \CommercetoolsSDK\DTOs\Cart\DiscountUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CartDiscounts\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Cart\Discount
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CartDiscounts\KeyKey::class)->post($identifier, $body, $query);
     }
 }

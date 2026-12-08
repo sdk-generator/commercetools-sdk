@@ -63,12 +63,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes $params = null): \CommercetoolsSDK\DTOs\Discount\CodePagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Get $query = null): \CommercetoolsSDK\DTOs\Discount\CodePagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\CodePagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Checks if one or more DiscountCodes exist for the provided query predicate. Returns a `200` status if any DiscountCodes match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\DiscountCodes $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\CodeDraft',
             'nullable' => false,
@@ -157,10 +145,10 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Discount\CodeDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -184,9 +172,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Discount\\Code',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -196,10 +181,13 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountCodes\ByID $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -260,9 +248,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -270,10 +255,10 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes\ByID $params = null): \CommercetoolsSDK\DTOs\Discount\Code
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -305,7 +290,7 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -336,9 +321,6 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Discount\\CodeUpdate',
             'nullable' => false,
@@ -352,10 +334,10 @@ final class DiscountCodes extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes\ByID $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\DTOs\Discount\CodeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
         /** @var \CommercetoolsSDK\DTOs\Discount\Code $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

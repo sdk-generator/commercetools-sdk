@@ -80,10 +80,10 @@ final class Signup extends \CommercetoolsSDK\Client
      *
      * Creating a Customer produces the [CustomerCreated](ctp:api:type:CustomerCreatedMessage) Message.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Signup $identifier, \CommercetoolsSDK\DTOs\My\CustomerDraft $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Signup $identifier, \CommercetoolsSDK\DTOs\My\CustomerDraft $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\SignInResult $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

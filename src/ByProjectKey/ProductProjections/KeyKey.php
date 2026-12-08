@@ -21,9 +21,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * - To retrieve the staged representation of Products (draft data) or access unpublished Products, the API Client must have the `view_products:{projectKey}` scope.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductProjections\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductProjections\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product\Projection
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\ProductProjections\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product\Projection
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ProductProjections\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/product-projections/key={key} [operationId: head.by.projectKey.product-projections.key={key}] */

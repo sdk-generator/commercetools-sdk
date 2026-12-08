@@ -10,17 +10,17 @@ final class ByContainer extends \CommercetoolsSDK\CommercetoolsComposableCommerc
     /**
      * Delete CustomObject by Container and Key
      */
-    public static function deleteByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\DeleteParams\ByProjectKey\CustomObjects\ByContainer\ByKey $params = null): \CommercetoolsSDK\DTOs\CustomObject
+    public static function deleteByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\ByKey\Delete $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects\ByContainer::class)->deleteByKey($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects\ByContainer::class)->deleteByKey($identifier, $query);
     }
 
     /** GET /{projectKey}/custom-objects/{container}/{key} [operationId: get.by.projectKey.custom-objects.by.container.by.key] */
     /**
      * Get CustomObject by Container and Key
      */
-    public static function getByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\CustomObjects\ByContainer\ByKey $params = null): \CommercetoolsSDK\DTOs\CustomObject
+    public static function getByKey(\CommercetoolsSDK\PathParams\ByProjectKey\CustomObjects\ByContainer\ByKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\CustomObjects\ByContainer\ByKey\Get $query = null): \CommercetoolsSDK\DTOs\CustomObject
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects\ByContainer::class)->getByKey($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\CustomObjects\ByContainer::class)->getByKey($identifier, $query);
     }
 }

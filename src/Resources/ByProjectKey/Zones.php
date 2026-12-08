@@ -64,12 +64,6 @@ final class Zones extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -77,10 +71,10 @@ final class Zones extends \CommercetoolsSDK\Client
      *
      * Retrieves all Zones in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Zones $params = null): \CommercetoolsSDK\DTOs\Zone\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Get $query = null): \CommercetoolsSDK\DTOs\Zone\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Zone\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -104,9 +98,6 @@ final class Zones extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -114,9 +105,9 @@ final class Zones extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Zones exist for the provided query predicate. Returns a `200 OK` status if any Zones match the query predicate, or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Zones $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -142,9 +133,6 @@ final class Zones extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Zone\\Draft',
             'nullable' => false,
@@ -158,10 +146,10 @@ final class Zones extends \CommercetoolsSDK\Client
      *
      * Creates a Zone in the Project.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Zones $params): \CommercetoolsSDK\DTOs\Zone
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Zone\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\Post $query = null): \CommercetoolsSDK\DTOs\Zone
     {
         /** @var \CommercetoolsSDK\DTOs\Zone $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -186,9 +174,6 @@ final class Zones extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Zone',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -196,10 +181,13 @@ final class Zones extends \CommercetoolsSDK\Client
      *
      * Deletes a Zone in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Zones\ByID $params): \CommercetoolsSDK\DTOs\Zone
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Zone
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Zone $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -261,9 +249,6 @@ final class Zones extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -271,10 +256,10 @@ final class Zones extends \CommercetoolsSDK\Client
      *
      * Retrieves a Zone with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Zones\ByID $params = null): \CommercetoolsSDK\DTOs\Zone
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Zone
     {
         /** @var \CommercetoolsSDK\DTOs\Zone $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -307,7 +292,7 @@ final class Zones extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -339,9 +324,6 @@ final class Zones extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Zone\\Update',
             'nullable' => false,
@@ -353,10 +335,10 @@ final class Zones extends \CommercetoolsSDK\Client
     /**
      * Update Zone by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Zones\ByID $params): \CommercetoolsSDK\DTOs\Zone
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Zones\ByID $identifier, \CommercetoolsSDK\DTOs\Zone\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Zones\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Zone
     {
         /** @var \CommercetoolsSDK\DTOs\Zone $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

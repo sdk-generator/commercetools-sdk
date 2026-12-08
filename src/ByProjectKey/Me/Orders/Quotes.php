@@ -23,8 +23,8 @@ final class Quotes extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * - [CountryNotConfiguredInStore](ctp:api:type:CountryNotConfiguredInStoreError)
      * - [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError)
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromQuoteDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromQuoteDraft $body): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders\Quotes::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Orders\Quotes::class)->post($projectKey, $body);
     }
 }

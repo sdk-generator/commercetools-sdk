@@ -73,10 +73,10 @@ final class Matching extends \CommercetoolsSDK\Client
      *
      * If a Product Discount could not be found that could be applied to the Price of a Product Variant, a [NoMatchingProductDiscountFound](ctp:api:type:NoMatchingProductDiscountFoundError) error is returned.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\DiscountMatchQuery $payload): \CommercetoolsSDK\DTOs\Product\Discount
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\DiscountMatchQuery $body): \CommercetoolsSDK\DTOs\Product\Discount
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Discount $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

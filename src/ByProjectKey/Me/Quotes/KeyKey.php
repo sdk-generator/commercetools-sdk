@@ -12,9 +12,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Quote with the provided `key` for the authenticated Customer.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/me/quotes/key={key} [operationId: head.by.projectKey.me.quotes.key={key}] */
@@ -35,8 +35,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Quote for the authenticated Customer using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Quotes\KeyKey $params): \CommercetoolsSDK\DTOs\Quote
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\QuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Me\Quotes\KeyKey::class)->post($identifier, $body, $query);
     }
 }

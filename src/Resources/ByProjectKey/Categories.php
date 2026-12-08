@@ -64,12 +64,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -77,10 +71,10 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Categories $params = null): \CommercetoolsSDK\DTOs\Category\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\Get $query = null): \CommercetoolsSDK\DTOs\Category\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Category\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -104,9 +98,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -114,9 +105,9 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Categories exist for the provided query predicate. Returns a `200` status if any Categories match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Categories $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -142,9 +133,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Category\\Draft',
             'nullable' => false,
@@ -162,10 +150,10 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * Creating a Category produces the [CategoryCreated](ctp:api:type:CategoryCreatedMessage) Message.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Categories $params): \CommercetoolsSDK\DTOs\Category
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Category\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\Post $query = null): \CommercetoolsSDK\DTOs\Category
     {
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -190,9 +178,6 @@ final class Categories extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Category',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -200,10 +185,13 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * Either the [scope](/api/scopes) `manage_products:{projectKey}` or `manage_categories:{projectKey}` is required.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Categories\ByID $params): \CommercetoolsSDK\DTOs\Category
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Category
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -265,9 +253,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -275,10 +260,10 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Categories\ByID $params = null): \CommercetoolsSDK\DTOs\Category
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Category
     {
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -311,7 +296,7 @@ final class Categories extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -356,9 +341,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Category\\Update',
             'nullable' => false,
@@ -374,10 +356,10 @@ final class Categories extends \CommercetoolsSDK\Client
      *
      * The response status code is `200 OK`, unless the request contains a [Set Stores with Descendants](ctp:api:type:CategorySetStoresWithDescendantsAction), [Add Store with Descendants](ctp:api:type:CategoryAddStoreWithDescendantsAction), or [Remove Store with Descendants](ctp:api:type:CategoryRemoveStoreWithDescendantsAction) update action. In that case, the API responds with `202 Accepted`, and the returned Category contains a `warnings` field with a [StoreSettingOngoing](ctp:api:type:StoreSettingOngoingWarning) Warning.
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Categories\ByID $params): \CommercetoolsSDK\DTOs\Category
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Categories\ByID $identifier, \CommercetoolsSDK\DTOs\Category\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Categories\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Category
     {
         /** @var \CommercetoolsSDK\DTOs\Category $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

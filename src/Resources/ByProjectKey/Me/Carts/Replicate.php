@@ -93,10 +93,10 @@ final class Replicate extends \CommercetoolsSDK\Client
      *     - The referenced Shipping Method is scoped to a Store that differs from the Cart's Store.
      *     - The referenced Shipping Method is scoped to a Store, but the Cart does not belong to a Store.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaMyCartDraft $payload): \CommercetoolsSDK\DTOs\Cart
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\ReplicaMyCartDraft $body): \CommercetoolsSDK\DTOs\Cart
     {
         /** @var \CommercetoolsSDK\DTOs\Cart $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

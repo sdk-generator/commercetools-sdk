@@ -64,21 +64,15 @@ final class ProductTypes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query ProductTypes
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductTypes $params = null): \CommercetoolsSDK\DTOs\Product\TypePagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\Get $query = null): \CommercetoolsSDK\DTOs\Product\TypePagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Product\TypePagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class ProductTypes extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class ProductTypes extends \CommercetoolsSDK\Client
      *
      * Checks if one or more ProductTypes exist for the provided query predicate. Returns a `200` status if any ProductTypes match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\ProductTypes $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -140,9 +131,6 @@ final class ProductTypes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\TypeDraft',
             'nullable' => false,
@@ -154,10 +142,10 @@ final class ProductTypes extends \CommercetoolsSDK\Client
     /**
      * Create ProductType
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\ProductTypes $params): \CommercetoolsSDK\DTOs\Product\Type
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\TypeDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\Post $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -182,18 +170,18 @@ final class ProductTypes extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Product\\Type',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete ProductType by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\ProductTypes\ByID $params): \CommercetoolsSDK\DTOs\Product\Type
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -255,18 +243,15 @@ final class ProductTypes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get ProductType by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\ProductTypes\ByID $params = null): \CommercetoolsSDK\DTOs\Product\Type
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -299,7 +284,7 @@ final class ProductTypes extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -331,9 +316,6 @@ final class ProductTypes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Product\\TypeUpdate',
             'nullable' => false,
@@ -345,10 +327,10 @@ final class ProductTypes extends \CommercetoolsSDK\Client
     /**
      * Update ProductType by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\ProductTypes\ByID $params): \CommercetoolsSDK\DTOs\Product\Type
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\ProductTypes\ByID $identifier, \CommercetoolsSDK\DTOs\Product\TypeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ProductTypes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Product\Type
     {
         /** @var \CommercetoolsSDK\DTOs\Product\Type $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

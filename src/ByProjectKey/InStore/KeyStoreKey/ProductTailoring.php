@@ -12,9 +12,9 @@ final class ProductTailoring extends \CommercetoolsSDK\CommercetoolsComposableCo
      *
      * Queries Product Tailoring in a specific [Store](ctp:api:type:Store).
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $params = null): \CommercetoolsSDK\DTOs\Product\TailoringPagedQuery\Response
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ProductTailoring\Get $query = null): \CommercetoolsSDK\DTOs\Product\TailoringPagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductTailoring::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductTailoring::class)->get($identifier, $query);
     }
 
     /** POST /{projectKey}/in-store/key={storeKey}/product-tailoring [operationId: post.by.projectKey.in-store.key={storeKey}.product-tailoring] */
@@ -26,8 +26,8 @@ final class ProductTailoring extends \CommercetoolsSDK\CommercetoolsComposableCo
      *
      * Generates the [ProductTailoringCreated](ctp:api:type:ProductTailoringCreatedMessage) Message.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $params): \CommercetoolsSDK\DTOs\Product\Tailoring
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\ProductTailoring $identifier, \CommercetoolsSDK\DTOs\Product\TailoringInStoreDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\ProductTailoring\Post $query = null): \CommercetoolsSDK\DTOs\Product\Tailoring
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductTailoring::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\ProductTailoring::class)->post($identifier, $body, $query);
     }
 }

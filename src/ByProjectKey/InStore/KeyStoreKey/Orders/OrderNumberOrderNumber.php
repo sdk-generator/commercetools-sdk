@@ -15,9 +15,9 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      *
      * Deleting an Order produces the [OrderDeleted](ctp:api:type:OrderDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $params): \CommercetoolsSDK\DTOs\Order
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber\Delete $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/in-store/key={storeKey}/orders/order-number={orderNumber} [operationId: get.by.projectKey.in-store.key={storeKey}.orders.order-number={orderNumber}] */
@@ -27,9 +27,9 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      * Retrieves an Order with the provided `orderNumber` in a [Store](ctp:api:type:Store).
      * If the Order exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $params = null): \CommercetoolsSDK\DTOs\Order
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber\Get $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/in-store/key={storeKey}/orders/order-number={orderNumber} [operationId: head.by.projectKey.in-store.key={storeKey}.orders.order-number={orderNumber}] */
@@ -50,8 +50,8 @@ final class OrderNumberOrderNumber extends \CommercetoolsSDK\CommercetoolsCompos
      * Updates an Order in a [Store](ctp:api:type:Store) using one or more [update actions](/api/projects/orders#update-actions).
      * If the Order exists in the Project but does not have a `store` specified, or the `store` field references a different Store, this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $params): \CommercetoolsSDK\DTOs\Order
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber $identifier, \CommercetoolsSDK\DTOs\Order\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber\Post $query = null): \CommercetoolsSDK\DTOs\Order
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Orders\OrderNumberOrderNumber::class)->post($identifier, $body, $query);
     }
 }

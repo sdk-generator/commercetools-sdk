@@ -13,9 +13,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Deletes a PaymentMethod in the Project.
      * This request generates the [PaymentMethodDeleted](ctp:api:type:PaymentMethodDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\PaymentMethods\KeyKey $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/payment-methods/key={key} [operationId: get.by.projectKey.payment-methods.key={key}] */
@@ -24,9 +24,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a PaymentMethod with the provided `key`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\PaymentMethods\KeyKey $params = null): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/payment-methods/key={key} [operationId: head.by.projectKey.payment-methods.key={key}] */
@@ -47,8 +47,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a PaymentMethod in the Project using one or more [update actions](/api/projects/payment-methods#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\PaymentMethods\KeyKey $params): \CommercetoolsSDK\DTOs\Payment\Method
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\PaymentMethods\KeyKey $identifier, \CommercetoolsSDK\DTOs\Payment\MethodUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\PaymentMethods\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Payment\Method
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\PaymentMethods\KeyKey::class)->post($identifier, $body, $query);
     }
 }

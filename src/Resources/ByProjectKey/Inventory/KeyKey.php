@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\InventoryEntry',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Produces the [InventoryEntryDeleted](ctp:api:type:InventoryEntryDeletedMessage) Message.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Inventory\KeyKey $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\InventoryEntry $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get InventoryEntry by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Inventory\KeyKey $params = null): \CommercetoolsSDK\DTOs\InventoryEntry
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
         /** @var \CommercetoolsSDK\DTOs\InventoryEntry $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -143,7 +140,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -174,9 +171,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\InventoryEntry\\Update',
             'nullable' => false,
@@ -188,10 +182,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update InventoryEntry by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Inventory\KeyKey $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\DTOs\InventoryEntry\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
         /** @var \CommercetoolsSDK\DTOs\InventoryEntry $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

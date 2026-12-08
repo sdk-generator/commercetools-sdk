@@ -63,20 +63,15 @@ final class Extensions extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Extensions
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Extensions $params = null): \CommercetoolsSDK\DTOs\Extension\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Extensions\Get $query = null): \CommercetoolsSDK\DTOs\Extension\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Extension\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -136,9 +131,6 @@ final class Extensions extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -146,9 +138,9 @@ final class Extensions extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Extensions exist for the provided query predicate. Returns a `200` status if any Extensions match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Extensions $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Extensions\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -223,10 +215,10 @@ final class Extensions extends \CommercetoolsSDK\Client
     /**
      * Create Extension
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $payload): \CommercetoolsSDK\DTOs\Extension
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $body): \CommercetoolsSDK\DTOs\Extension
     {
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 
@@ -297,10 +289,13 @@ final class Extensions extends \CommercetoolsSDK\Client
     /**
      * Delete Extension by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Extensions\ByID $params): \CommercetoolsSDK\DTOs\Extension
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Extensions\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Extension
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -369,7 +364,7 @@ final class Extensions extends \CommercetoolsSDK\Client
     public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier): \CommercetoolsSDK\DTOs\Extension
     {
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -438,7 +433,7 @@ final class Extensions extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -515,10 +510,10 @@ final class Extensions extends \CommercetoolsSDK\Client
     /**
      * Update Extension by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier, \CommercetoolsSDK\DTOs\Extension\Update $payload): \CommercetoolsSDK\DTOs\Extension
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Extensions\ByID $identifier, \CommercetoolsSDK\DTOs\Extension\Update $body): \CommercetoolsSDK\DTOs\Extension
     {
         /** @var \CommercetoolsSDK\DTOs\Extension $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

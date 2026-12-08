@@ -12,9 +12,9 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes $params = null): \CommercetoolsSDK\DTOs\Discount\CodePagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Get $query = null): \CommercetoolsSDK\DTOs\Discount\CodePagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/discount-codes [operationId: head.by.projectKey.discount-codes] */
@@ -23,9 +23,9 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more DiscountCodes exist for the provided query predicate. Returns a `200` status if any DiscountCodes match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\DiscountCodes $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/discount-codes [operationId: post.by.projectKey.discount-codes] */
@@ -36,9 +36,9 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Discount\CodeDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/discount-codes/{ID} [operationId: delete.by.projectKey.discount-codes.by.ID] */
@@ -49,9 +49,9 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountCodes\ByID $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/discount-codes/{ID} [operationId: get.by.projectKey.discount-codes.by.ID] */
@@ -60,9 +60,9 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes\ByID $params = null): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/discount-codes/{ID} [operationId: head.by.projectKey.discount-codes.by.ID] */
@@ -82,8 +82,8 @@ final class DiscountCodes extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes\ByID $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\ByID $identifier, \CommercetoolsSDK\DTOs\Discount\CodeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes::class)->postByID($identifier, $body, $query);
     }
 }

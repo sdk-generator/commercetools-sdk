@@ -74,9 +74,9 @@ final class Validate extends \CommercetoolsSDK\Client
      * - uniqueness of the `key`
      * - that the Extensions in `dependencies` exist and are triggered by the same resource types and actions, and the depth and cycles of the resulting chain
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $payload): void
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Extension\Draft $body): void
     {
-        $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return;
     }
 }

@@ -10,9 +10,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete MCP Server by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\McpServers\KeyKey $params): \CommercetoolsSDK\DTOs\McpServer
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\McpServer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/mcp-servers/key={key} [operationId: get.by.projectKey.mcp-servers.key={key}] */
@@ -31,8 +31,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * Specific Error Codes:
      * - [InvalidOperation](ctp:api:type:InvalidOperationError)
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $payload): \CommercetoolsSDK\DTOs\McpServer
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\KeyKey $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $body): \CommercetoolsSDK\DTOs\McpServer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\KeyKey::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\KeyKey::class)->post($identifier, $body);
     }
 }

@@ -10,9 +10,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete Subscription by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Subscriptions\KeyKey $params): \CommercetoolsSDK\DTOs\Subscription
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Subscription
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/subscriptions/key={key} [operationId: get.by.projectKey.subscriptions.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update Subscription by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $payload): \CommercetoolsSDK\DTOs\Subscription
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\KeyKey $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $body): \CommercetoolsSDK\DTOs\Subscription
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions\KeyKey::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Subscriptions\KeyKey::class)->post($identifier, $body);
     }
 }

@@ -64,12 +64,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -77,10 +71,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Retrieves all Quotes for the authenticated Customer.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes $params = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\Get $query = null): \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -104,9 +98,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -115,9 +106,9 @@ final class Quotes extends \CommercetoolsSDK\Client
      * Checks if one or more Quotes exist for the provided query predicate for the authenticated Customer.
      * Returns a `200 OK` status if any Quotes match the query predicate, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\Quotes $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -179,9 +170,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -189,10 +177,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Retrieves a Quote with the provided `id` for the authenticated Customer.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes\ByID $params = null): \CommercetoolsSDK\DTOs\Quote
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -226,7 +214,7 @@ final class Quotes extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -258,9 +246,6 @@ final class Quotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\QuoteUpdate',
             'nullable' => false,
@@ -274,10 +259,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      *
      * Updates a Quote for the authenticated Customer using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Quotes\ByID $params): \CommercetoolsSDK\DTOs\Quote
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\ByID $identifier, \CommercetoolsSDK\DTOs\My\QuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

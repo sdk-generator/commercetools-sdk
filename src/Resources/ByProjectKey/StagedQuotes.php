@@ -63,12 +63,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *
      * Retrieves all StagedQuotes in the Project.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\StagedQuotes $params = null): \CommercetoolsSDK\DTOs\StagedQuotePagedQueryResponse
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Get $query = null): \CommercetoolsSDK\DTOs\StagedQuotePagedQueryResponse
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuotePagedQueryResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *
      * Checks if one or more StagedQuotes exist for the provided query predicate. Returns a `200 OK` status if any StagedQuotes match the query predicate or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\StagedQuotes $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -139,9 +130,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StagedQuoteDraft',
             'nullable' => false,
@@ -160,10 +148,10 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *     - The referenced Shipping Method is scoped to a Store that differs from the Store referenced by the [Quote Request](ctp:api:type:QuoteRequest).
      *     - The referenced Shipping Method is scoped to a Store, but the [Quote Request](ctp:api:type:QuoteRequest) does not belong to a Store.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\StagedQuotes $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\StagedQuoteDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\Post $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -187,9 +175,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\StagedQuote',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -197,10 +182,13 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *
      * Deletes a StagedQuote in the Project.
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\StagedQuotes\ByID $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -261,9 +249,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -271,10 +256,10 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *
      * Retrieves a StagedQuote with the provided `id`.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\StagedQuotes\ByID $params = null): \CommercetoolsSDK\DTOs\StagedQuote
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Get $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -306,7 +291,7 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -337,9 +322,6 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\StagedQuoteUpdate',
             'nullable' => false,
@@ -353,10 +335,10 @@ final class StagedQuotes extends \CommercetoolsSDK\Client
      *
      * Updates a StagedQuote in the Project using one or more [update actions](/api/projects/staged-quotes#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\StagedQuotes\ByID $params): \CommercetoolsSDK\DTOs\StagedQuote
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\StagedQuotes\ByID $identifier, \CommercetoolsSDK\DTOs\StagedQuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\StagedQuotes\ByID\Post $query = null): \CommercetoolsSDK\DTOs\StagedQuote
     {
         /** @var \CommercetoolsSDK\DTOs\StagedQuote $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

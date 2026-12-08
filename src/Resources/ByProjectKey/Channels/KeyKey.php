@@ -27,9 +27,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Channel',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -37,10 +34,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * If the Channel is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Channels\KeyKey $params): \CommercetoolsSDK\DTOs\Channel
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Channel
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -102,18 +102,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get Channel by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Channels\KeyKey $params = null): \CommercetoolsSDK\DTOs\Channel
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Channel
     {
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -146,7 +143,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -178,9 +175,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Channel\\Update',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update Channel by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Channels\KeyKey $params): \CommercetoolsSDK\DTOs\Channel
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Channels\KeyKey $identifier, \CommercetoolsSDK\DTOs\Channel\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Channels\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Channel
     {
         /** @var \CommercetoolsSDK\DTOs\Channel $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -19,9 +19,9 @@ final class MatchingCartLocation extends \CommercetoolsSDK\CommercetoolsComposab
      *
      * If a matching ShippingMethod has `isDefault` set to `true`, it is returned as the first item in the array.
      */
-    public static function get(string $projectKey, \CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\MatchingCartLocation $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingCartLocation\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCartLocation::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCartLocation::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/shipping-methods/matching-cart-location [operationId: head.by.projectKey.shipping-methods.matching-cart-location] */
@@ -30,8 +30,8 @@ final class MatchingCartLocation extends \CommercetoolsSDK\CommercetoolsComposab
      *
      * Checks if an active ShippingMethod that can ship to the provided [Location](ctp:api:type:Location) exists for the provided Cart. Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods\MatchingCartLocation $params): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingCartLocation\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCartLocation::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingCartLocation::class)->head($projectKey, $query);
     }
 }

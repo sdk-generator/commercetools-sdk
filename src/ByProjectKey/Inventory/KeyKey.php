@@ -12,18 +12,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Produces the [InventoryEntryDeleted](ctp:api:type:InventoryEntryDeletedMessage) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Inventory\KeyKey $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/inventory/key={key} [operationId: get.by.projectKey.inventory.key={key}] */
     /**
      * Get InventoryEntry by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Inventory\KeyKey $params = null): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/inventory/key={key} [operationId: head.by.projectKey.inventory.key={key}] */
@@ -41,8 +41,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update InventoryEntry by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Inventory\KeyKey $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\KeyKey $identifier, \CommercetoolsSDK\DTOs\InventoryEntry\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory\KeyKey::class)->post($identifier, $body, $query);
     }
 }

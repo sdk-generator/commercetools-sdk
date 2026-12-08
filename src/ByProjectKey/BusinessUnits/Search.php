@@ -24,8 +24,8 @@ final class Search extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * If the initial indexing is in progress or the feature is inactive, A [SearchNotReady](ctp:api:type:SearchNotReadyError) error is returned. If inactive, you can [reactivate](/api/projects/business-unit-search#reactivate) it.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\BusinessUnit\Search\Request $payload): \CommercetoolsSDK\DTOs\BusinessUnit\PagedSearch\Response
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\BusinessUnit\Search\Request $body): \CommercetoolsSDK\DTOs\BusinessUnit\PagedSearch\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\Search::class)->post($projectKey, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\BusinessUnits\Search::class)->post($projectKey, $body);
     }
 }

@@ -72,10 +72,10 @@ final class PasswordToken extends \CommercetoolsSDK\Client
      * Creating a password reset token for the Customer produces the [CustomerPasswordTokenCreated](ctp:api:type:CustomerPasswordTokenCreatedMessage) Message.
      * The Message will include the token's value, if the token's validity is 60 minutes or less.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\CreatePasswordResetToken $payload): \CommercetoolsSDK\DTOs\Customer\Token
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\CreatePasswordResetToken $body): \CommercetoolsSDK\DTOs\Customer\Token
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\Token $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

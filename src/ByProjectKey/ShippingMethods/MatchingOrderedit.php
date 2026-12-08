@@ -18,9 +18,9 @@ final class MatchingOrderedit extends \CommercetoolsSDK\CommercetoolsComposableC
      *
      * If the OrderEdit preview cannot be generated, an [EditPreviewFailed](ctp:api:type:EditPreviewFailedError) error is returned.
      */
-    public static function get(string $projectKey, \CommercetoolsSDK\GetParams\ByProjectKey\ShippingMethods\MatchingOrderedit $params): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingOrderedit\Get $query = null): \CommercetoolsSDK\DTOs\ShippingMethod\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingOrderedit::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingOrderedit::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/shipping-methods/matching-orderedit [operationId: head.by.projectKey.shipping-methods.matching-orderedit] */
@@ -29,8 +29,8 @@ final class MatchingOrderedit extends \CommercetoolsSDK\CommercetoolsComposableC
      *
      * Checks if an active ShippingMethod that can ship to the provided [Location](ctp:api:type:Location) exists for the provided [OrderEdit](ctp:api:type:OrderEdit). Returns a `200 OK` status if the ShippingMethod exists or a [Not Found](/api/errors#404-not-found) error otherwise.
      */
-    public static function head(string $projectKey, \CommercetoolsSDK\HeadParams\ByProjectKey\ShippingMethods\MatchingOrderedit $params): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods\MatchingOrderedit\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingOrderedit::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\ShippingMethods\MatchingOrderedit::class)->head($projectKey, $query);
     }
 }

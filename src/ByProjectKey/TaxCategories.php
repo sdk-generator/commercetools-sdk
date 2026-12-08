@@ -10,9 +10,9 @@ final class TaxCategories extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Query TaxCategories
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\TaxCategories $params = null): \CommercetoolsSDK\DTOs\TaxCategory\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\Get $query = null): \CommercetoolsSDK\DTOs\TaxCategory\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/tax-categories [operationId: head.by.projectKey.tax-categories] */
@@ -21,18 +21,18 @@ final class TaxCategories extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * Checks if one or more Tax Categories exist for the provided query predicate. Returns a `200` status if any TaxCategories match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\TaxCategories $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/tax-categories [operationId: post.by.projectKey.tax-categories] */
     /**
      * Create TaxCategory
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\TaxCategories $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\TaxCategory\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\Post $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/tax-categories/{ID} [operationId: delete.by.projectKey.tax-categories.by.ID] */
@@ -41,18 +41,18 @@ final class TaxCategories extends \CommercetoolsSDK\CommercetoolsComposableComme
      *
      * If the TaxCategory is referenced by a resource, a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\TaxCategories\ByID $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/tax-categories/{ID} [operationId: get.by.projectKey.tax-categories.by.ID] */
     /**
      * Get TaxCategory by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\TaxCategories\ByID $params = null): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\ByID\Get $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/tax-categories/{ID} [operationId: head.by.projectKey.tax-categories.by.ID] */
@@ -70,8 +70,8 @@ final class TaxCategories extends \CommercetoolsSDK\CommercetoolsComposableComme
     /**
      * Update TaxCategory by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\TaxCategories\ByID $params): \CommercetoolsSDK\DTOs\TaxCategory
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\TaxCategories\ByID $identifier, \CommercetoolsSDK\DTOs\TaxCategory\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\TaxCategories\ByID\Post $query = null): \CommercetoolsSDK\DTOs\TaxCategory
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\TaxCategories::class)->postByID($identifier, $body, $query);
     }
 }

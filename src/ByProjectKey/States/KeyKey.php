@@ -10,18 +10,18 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Delete State by Key
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\States\KeyKey $params): \CommercetoolsSDK\DTOs\State
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\State
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/states/key={key} [operationId: get.by.projectKey.states.key={key}] */
     /**
      * Get State by Key
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\States\KeyKey $params = null): \CommercetoolsSDK\DTOs\State
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\State
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/states/key={key} [operationId: head.by.projectKey.states.key={key}] */
@@ -39,8 +39,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
     /**
      * Update State by Key
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\States\KeyKey $params): \CommercetoolsSDK\DTOs\State
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\States\KeyKey $identifier, \CommercetoolsSDK\DTOs\State\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\States\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\State
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\States\KeyKey::class)->post($identifier, $body, $query);
     }
 }

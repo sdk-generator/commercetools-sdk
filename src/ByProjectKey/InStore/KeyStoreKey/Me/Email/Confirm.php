@@ -19,8 +19,8 @@ final class Confirm extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPI
      * - If no Customer exists with the `id` specified in the [customer:{id}](/scopes#internal-oauth) scope.
      * - If the Customer exists but is associated with a different Store than what is specified in the `manage_my_profile:{projectKey}:{storeKey}` scope.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Email\Confirm $identifier, \CommercetoolsSDK\DTOs\My\CustomerEmailVerify $payload): \CommercetoolsSDK\DTOs\Customer
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Me\Email\Confirm $identifier, \CommercetoolsSDK\DTOs\My\CustomerEmailVerify $body): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Email\Confirm::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Me\Email\Confirm::class)->post($identifier, $body);
     }
 }

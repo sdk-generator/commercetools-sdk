@@ -14,9 +14,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\DiscountCodes\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/discount-codes/key={key} [operationId: get.by.projectKey.discount-codes.key={key}] */
@@ -25,9 +25,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\DiscountCodes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/discount-codes/key={key} [operationId: head.by.projectKey.discount-codes.key={key}] */
@@ -47,8 +47,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Deprecated OAuth 2.0 Scope: `manage_orders:{projectKey}`
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\DiscountCodes\KeyKey $params): \CommercetoolsSDK\DTOs\Discount\Code
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\DiscountCodes\KeyKey $identifier, \CommercetoolsSDK\DTOs\Discount\CodeUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\DiscountCodes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Discount\Code
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\DiscountCodes\KeyKey::class)->post($identifier, $body, $query);
     }
 }

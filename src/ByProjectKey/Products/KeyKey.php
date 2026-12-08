@@ -13,9 +13,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      * Produces the [ProductDeleted](/projects/messages/product-catalog-messages#product-deleted) Message.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Products\KeyKey $params): \CommercetoolsSDK\DTOs\Product
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/products/key={key} [operationId: get.by.projectKey.products.key={key}] */
@@ -24,9 +24,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Products\KeyKey $params = null): \CommercetoolsSDK\DTOs\Product
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/products/key={key} [operationId: head.by.projectKey.products.key={key}] */
@@ -46,8 +46,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * A failed response can return a [DuplicatePriceScope](ctp:api:type:DuplicatePriceScopeError), [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError), [DuplicateVariantValues](ctp:api:type:DuplicateVariantValuesError), [DuplicateAttributeValue](ctp:api:type:DuplicateAttributeValueError), or [DuplicateAttributeValues](ctp:api:type:DuplicateAttributeValuesError) error.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Products\KeyKey $params): \CommercetoolsSDK\DTOs\Product
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\Products\KeyKey $identifier, \CommercetoolsSDK\DTOs\Product\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products\KeyKey::class)->post($identifier, $body, $query);
     }
 }

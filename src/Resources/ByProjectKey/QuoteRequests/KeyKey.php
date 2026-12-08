@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Quote\\Request',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a QuoteRequest in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\QuoteRequests\KeyKey $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a QuoteRequest with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\QuoteRequests\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote\Request
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Quote\\RequestUpdate',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a QuoteRequest in the Project using one or more [update actions](/api/projects/quote-requests#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\QuoteRequests\KeyKey $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\QuoteRequests\KeyKey $identifier, \CommercetoolsSDK\DTOs\Quote\RequestUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\QuoteRequests\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

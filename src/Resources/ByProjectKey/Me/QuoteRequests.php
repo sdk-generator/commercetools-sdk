@@ -64,12 +64,6 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -78,10 +72,10 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      * Retrieves all QuoteRequests for the authenticated Customer.
      * Returns a `200 OK` status if successful.
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\QuoteRequests $params = null): \CommercetoolsSDK\DTOs\Quote\RequestPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\Get $query = null): \CommercetoolsSDK\DTOs\Quote\RequestPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\RequestPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -105,9 +99,6 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -116,9 +107,9 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      * Checks if one or more QuoteRequests exist for the provided query predicate for the authenticated Customer.
      * Returns a `200 OK` status if any QuoteRequests match the query predicate, or a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Me\QuoteRequests $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -144,9 +135,6 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\QuoteRequestDraft',
             'nullable' => false,
@@ -160,10 +148,10 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      *
      * Creates a QuoteRequest for the authenticated Customer.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Me\QuoteRequests $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\QuoteRequestDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -225,9 +213,6 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -235,10 +220,10 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      *
      * Retrieves a QuoteRequest with the provided `id` for the authenticated Customer.
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\QuoteRequests\ByID $params = null): \CommercetoolsSDK\DTOs\Quote\Request
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -272,7 +257,7 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -304,9 +289,6 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\QuoteRequestUpdate',
             'nullable' => false,
@@ -320,10 +302,10 @@ final class QuoteRequests extends \CommercetoolsSDK\Client
      *
      * Updates a QuoteRequest for the authenticated Customer using one or more [update actions](/api/projects/quote-requests#update-actions).
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\QuoteRequests\ByID $params): \CommercetoolsSDK\DTOs\Quote\Request
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Me\QuoteRequests\ByID $identifier, \CommercetoolsSDK\DTOs\My\QuoteRequestUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\QuoteRequests\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Quote\Request
     {
         /** @var \CommercetoolsSDK\DTOs\Quote\Request $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

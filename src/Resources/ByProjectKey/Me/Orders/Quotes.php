@@ -84,10 +84,10 @@ final class Quotes extends \CommercetoolsSDK\Client
      * - [CountryNotConfiguredInStore](ctp:api:type:CountryNotConfiguredInStoreError)
      * - [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError)
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromQuoteDraft $payload): \CommercetoolsSDK\DTOs\Order
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\My\OrderFromQuoteDraft $body): \CommercetoolsSDK\DTOs\Order
     {
         /** @var \CommercetoolsSDK\DTOs\Order $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

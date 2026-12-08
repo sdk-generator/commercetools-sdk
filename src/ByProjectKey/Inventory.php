@@ -10,9 +10,9 @@ final class Inventory extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
     /**
      * Query InventoryEntries
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Inventory $params = null): \CommercetoolsSDK\DTOs\InventoryPagedQueryResponse
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\Get $query = null): \CommercetoolsSDK\DTOs\InventoryPagedQueryResponse
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/inventory [operationId: head.by.projectKey.inventory] */
@@ -21,9 +21,9 @@ final class Inventory extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Checks if one or more InventoryEntries exist for the provided query predicate. Returns a `200` status if any Inventory Entries match the Query Predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Inventory $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/inventory [operationId: post.by.projectKey.inventory] */
@@ -36,9 +36,9 @@ final class Inventory extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Produces the [InventoryEntryCreated](ctp:api:type:InventoryEntryCreatedMessage) Message.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Inventory $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\InventoryEntry\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\Post $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/inventory/{ID} [operationId: delete.by.projectKey.inventory.by.ID] */
@@ -47,18 +47,18 @@ final class Inventory extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
      *
      * Produces the [InventoryEntryDeleted](ctp:api:type:InventoryEntryDeletedMessage) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Inventory\ByID $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/inventory/{ID} [operationId: get.by.projectKey.inventory.by.ID] */
     /**
      * Get InventoryEntry by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Inventory\ByID $params = null): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\ByID\Get $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/inventory/{ID} [operationId: head.by.projectKey.inventory.by.ID] */
@@ -76,8 +76,8 @@ final class Inventory extends \CommercetoolsSDK\CommercetoolsComposableCommerceA
     /**
      * Update InventoryEntry by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Inventory\ByID $params): \CommercetoolsSDK\DTOs\InventoryEntry
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Inventory\ByID $identifier, \CommercetoolsSDK\DTOs\InventoryEntry\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Inventory\ByID\Post $query = null): \CommercetoolsSDK\DTOs\InventoryEntry
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Inventory::class)->postByID($identifier, $body, $query);
     }
 }

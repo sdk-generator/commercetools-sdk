@@ -63,20 +63,15 @@ final class Subscriptions extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query Subscriptions
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Subscriptions $params = null): \CommercetoolsSDK\DTOs\Subscription\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\Get $query = null): \CommercetoolsSDK\DTOs\Subscription\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -136,9 +131,6 @@ final class Subscriptions extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -146,9 +138,9 @@ final class Subscriptions extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Subscriptions exist for the provided query predicate. Returns a `200` status if any Subscriptions match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Subscriptions $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -225,10 +217,10 @@ final class Subscriptions extends \CommercetoolsSDK\Client
      *
      * A test notification is sent to ensure the correct configuration of the Destination. If the notification cannot be delivered, the Subscription will not be created. The payload of the test notification is of type [ResourceCreated](/api/projects/subscriptions#resourcecreateddeliverypayload) for the `resourceTypeId` `subscription`.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Subscription\Draft $payload): \CommercetoolsSDK\DTOs\Subscription
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Subscription\Draft $body): \CommercetoolsSDK\DTOs\Subscription
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 
@@ -299,10 +291,13 @@ final class Subscriptions extends \CommercetoolsSDK\Client
     /**
      * Delete Subscription by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Subscriptions\ByID $params): \CommercetoolsSDK\DTOs\Subscription
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Subscription
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -371,7 +366,7 @@ final class Subscriptions extends \CommercetoolsSDK\Client
     public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier): \CommercetoolsSDK\DTOs\Subscription
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -440,7 +435,7 @@ final class Subscriptions extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -517,10 +512,10 @@ final class Subscriptions extends \CommercetoolsSDK\Client
     /**
      * Update Subscription by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $payload): \CommercetoolsSDK\DTOs\Subscription
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Subscriptions\ByID $identifier, \CommercetoolsSDK\DTOs\Subscription\Update $body): \CommercetoolsSDK\DTOs\Subscription
     {
         /** @var \CommercetoolsSDK\DTOs\Subscription $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

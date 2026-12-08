@@ -63,12 +63,6 @@ final class Messages extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -76,10 +70,10 @@ final class Messages extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Messages $params = null): \CommercetoolsSDK\DTOs\Message\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\Get $query = null): \CommercetoolsSDK\DTOs\Message\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Message\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -102,9 +96,6 @@ final class Messages extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -112,9 +103,9 @@ final class Messages extends \CommercetoolsSDK\Client
      *
      * Checks if one or more Messages exist for the provided query predicate. Returns a `200` status if any Messages match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Messages $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -175,9 +166,6 @@ final class Messages extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -185,10 +173,10 @@ final class Messages extends \CommercetoolsSDK\Client
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Messages\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Messages\ByID $params = null): \CommercetoolsSDK\DTOs\Message
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Messages\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Message
     {
         /** @var \CommercetoolsSDK\DTOs\Message $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -220,7 +208,7 @@ final class Messages extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\Messages\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 }

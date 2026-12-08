@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Order\\Edit',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes an OrderEdit in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Orders\Edits\KeyKey $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves an OrderEdit with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Orders\Edits\KeyKey $params = null): \CommercetoolsSDK\DTOs\Order\Edit
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Order\\EditUpdate',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates an OrderEdit in the Project using one or more [update actions](/api/projects/order-edits#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Orders\Edits\KeyKey $params): \CommercetoolsSDK\DTOs\Order\Edit
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Orders\Edits\KeyKey $identifier, \CommercetoolsSDK\DTOs\Order\EditUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Orders\Edits\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Order\Edit
     {
         /** @var \CommercetoolsSDK\DTOs\Order\Edit $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

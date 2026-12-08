@@ -69,10 +69,10 @@ final class Password extends \CommercetoolsSDK\Client
      *
      * Changing the password produces the [CustomerPasswordUpdated](ctp:api:type:CustomerPasswordUpdatedMessage) Message with `reset=false`.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\ChangePassword $payload): \CommercetoolsSDK\DTOs\Customer
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Customer\ChangePassword $body): \CommercetoolsSDK\DTOs\Customer
     {
         /** @var \CommercetoolsSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

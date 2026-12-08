@@ -64,9 +64,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -74,10 +71,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a Quote with the provided `key` for the authenticated Customer.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Me\Quotes\KeyKey $params = null): \CommercetoolsSDK\DTOs\Quote
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -111,7 +108,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -143,9 +140,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\My\\QuoteUpdate',
             'nullable' => false,
@@ -159,10 +153,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a Quote for the authenticated Customer using one or more [update actions](/api/projects/quotes#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Me\Quotes\KeyKey $params): \CommercetoolsSDK\DTOs\Quote
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Me\Quotes\KeyKey $identifier, \CommercetoolsSDK\DTOs\My\QuoteUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Me\Quotes\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Quote
     {
         /** @var \CommercetoolsSDK\DTOs\Quote $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

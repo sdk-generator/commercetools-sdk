@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\AssociateRole',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deleting an AssociateRole generates the [AssociateRoleDeleted](ctp:api:type:AssociateRoleDeletedMessage) Message. An AssociateRole can only be deleted if it is not assigned to any [Associates](ctp:api:type:Associate).
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AssociateRoles\KeyKey $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,18 +100,15 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get AssociateRole by Key
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AssociateRoles\KeyKey $params = null): \CommercetoolsSDK\DTOs\AssociateRole
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -143,7 +140,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -174,9 +171,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\AssociateRole\\Update',
             'nullable' => false,
@@ -188,10 +182,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
     /**
      * Update AssociateRole by Key
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AssociateRoles\KeyKey $params): \CommercetoolsSDK\DTOs\AssociateRole
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\AssociateRoles\KeyKey $identifier, \CommercetoolsSDK\DTOs\AssociateRole\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AssociateRoles\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\AssociateRole
     {
         /** @var \CommercetoolsSDK\DTOs\AssociateRole $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

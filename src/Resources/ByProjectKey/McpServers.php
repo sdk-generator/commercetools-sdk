@@ -64,18 +64,15 @@ final class McpServers extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'sort' => 'multi',
-        ],
     ];
 
     /**
      * Query MCP Servers
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\McpServers $params = null): \CommercetoolsSDK\DTOs\McpServer\PagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\Get $query = null): \CommercetoolsSDK\DTOs\McpServer\PagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer\PagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -148,10 +145,10 @@ final class McpServers extends \CommercetoolsSDK\Client
      * Specific Error Codes:
      * - [DuplicateField](ctp:api:type:DuplicateFieldError)
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\McpServer\Draft $payload): \CommercetoolsSDK\DTOs\McpServer
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\McpServer\Draft $body): \CommercetoolsSDK\DTOs\McpServer
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 
@@ -222,10 +219,13 @@ final class McpServers extends \CommercetoolsSDK\Client
     /**
      * Delete MCP Server by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\McpServers\ByID $params): \CommercetoolsSDK\DTOs\McpServer
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\McpServer
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -295,7 +295,7 @@ final class McpServers extends \CommercetoolsSDK\Client
     public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\ByID $identifier): \CommercetoolsSDK\DTOs\McpServer
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -368,10 +368,10 @@ final class McpServers extends \CommercetoolsSDK\Client
      * Specific Error Codes:
      * - [InvalidOperation](ctp:api:type:InvalidOperationError)
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\ByID $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $payload): \CommercetoolsSDK\DTOs\McpServer
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\McpServers\ByID $identifier, \CommercetoolsSDK\DTOs\McpServer\Update $body): \CommercetoolsSDK\DTOs\McpServer
     {
         /** @var \CommercetoolsSDK\DTOs\McpServer $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

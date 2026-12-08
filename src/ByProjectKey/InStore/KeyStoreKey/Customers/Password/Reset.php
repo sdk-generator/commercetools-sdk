@@ -18,8 +18,8 @@ final class Reset extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * If the Customer exists in the Project but the `stores` field references a different [Store](ctp:api:type:Store), then this method returns a [ResourceNotFound](ctp:api:type:ResourceNotFoundError) error.
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\Password\Reset $identifier, \CommercetoolsSDK\DTOs\Customer\ResetPassword $payload): \CommercetoolsSDK\DTOs\Customer
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\InStore\KeyStoreKey\Customers\Password\Reset $identifier, \CommercetoolsSDK\DTOs\Customer\ResetPassword $body): \CommercetoolsSDK\DTOs\Customer
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Customers\Password\Reset::class)->post($identifier, $payload);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\InStore\KeyStoreKey\Customers\Password\Reset::class)->post($identifier, $body);
     }
 }

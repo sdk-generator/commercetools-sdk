@@ -63,21 +63,15 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'multi',
-            'expand' => 'multi',
-            'sort' => 'multi',
-            'where' => 'multi',
-        ],
     ];
 
     /**
      * Query AttributeGroups
      */
-    public function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\AttributeGroups $params = null): \CommercetoolsSDK\DTOs\Attribute\GroupPagedQuery\Response
+    public function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Get $query = null): \CommercetoolsSDK\DTOs\Attribute\GroupPagedQuery\Response
     {
         /** @var \CommercetoolsSDK\DTOs\Attribute\GroupPagedQuery\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey], query: $query);
         return $result;
     }
 
@@ -100,9 +94,6 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'where' => 'multi',
-        ],
     ];
 
     /**
@@ -110,9 +101,9 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
      *
      * Checks if one or more AttributeGroups exist for the provided query predicate. Returns `200` status if any AttributeGroups match the query predicate, or a `404` status otherwise.
      */
-    public function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\AttributeGroups $params = null): void
+    public function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Head $query = null): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: ['projectKey' => $projectKey], parameters: $params);
+        $this->executeInputs(self::operation(self::HEAD), path: ['projectKey' => $projectKey], query: $query);
         return;
     }
 
@@ -137,9 +128,6 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Attribute\\GroupDraft',
             'nullable' => false,
@@ -151,10 +139,10 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
     /**
      * Create AttributeGroup
      */
-    public function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\AttributeGroups $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Attribute\GroupDraft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\Post $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Attribute\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['projectKey' => $projectKey], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body, query: $query);
         return $result;
     }
 
@@ -178,18 +166,18 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Attribute\\Group',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Delete AttributeGroup by ID
      */
-    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\AttributeGroups\ByID $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Attribute\Group $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -250,18 +238,15 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
      * Get AttributeGroup by ID
      */
-    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\AttributeGroups\ByID $params = null): \CommercetoolsSDK\DTOs\Attribute\Group
+    public function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Attribute\Group $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -293,7 +278,7 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
      */
     public function headByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD_BY_ID), path: $identifier);
         return;
     }
 
@@ -324,9 +309,6 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Attribute\\GroupUpdate',
             'nullable' => false,
@@ -338,10 +320,10 @@ final class AttributeGroups extends \CommercetoolsSDK\Client
     /**
      * Update AttributeGroup by ID
      */
-    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\AttributeGroups\ByID $params): \CommercetoolsSDK\DTOs\Attribute\Group
+    public function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\AttributeGroups\ByID $identifier, \CommercetoolsSDK\DTOs\Attribute\GroupUpdate $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\AttributeGroups\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Attribute\Group
     {
         /** @var \CommercetoolsSDK\DTOs\Attribute\Group $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

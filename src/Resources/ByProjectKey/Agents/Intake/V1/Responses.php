@@ -87,10 +87,10 @@ final class Responses extends \CommercetoolsSDK\Client
      *
      * For a list of possible errors returned by Intake, see [Intake Errors](/api/errors#intake) type.
      */
-    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Agent\Responses\Request $payload): \CommercetoolsSDK\DTOs\Agent\ResponsesSuccess
+    public function post(string $projectKey, \CommercetoolsSDK\DTOs\Agent\Responses\Request $body): \CommercetoolsSDK\DTOs\Agent\ResponsesSuccess
     {
         /** @var \CommercetoolsSDK\DTOs\Agent\ResponsesSuccess $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['projectKey' => $projectKey]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['projectKey' => $projectKey], body: $body);
         return $result;
     }
 }

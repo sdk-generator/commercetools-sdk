@@ -14,9 +14,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * A Recurrence Policy can be deleted only if it is not referenced by any Embedded Price, Standalone Price, or (Custom) Line Item, otherwise a [ReferenceExists](ctp:api:type:ReferenceExistsError) error is returned.
      */
-    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\RecurrencePolicies\KeyKey $params): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public static function delete(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->delete($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->delete($identifier, $query);
     }
 
     /** GET /{projectKey}/recurrence-policies/key={key} [operationId: get.by.projectKey.recurrence-policies.key={key}] */
@@ -25,9 +25,9 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Retrieves a Recurrence Policy with the provided `key`.
      */
-    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\RecurrencePolicies\KeyKey $params = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public static function get(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->get($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->get($identifier, $query);
     }
 
     /** HEAD /{projectKey}/recurrence-policies/key={key} [operationId: head.by.projectKey.recurrence-policies.key={key}] */
@@ -47,8 +47,8 @@ final class KeyKey extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPIS
      *
      * Updates a Recurrence Policy using one or more [update actions](/api/projects/recurrence-policies#update-actions).
      */
-    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\RecurrencePolicies\KeyKey $params): \CommercetoolsSDK\DTOs\RecurrencePolicy
+    public static function post(\CommercetoolsSDK\PathParams\ByProjectKey\RecurrencePolicies\KeyKey $identifier, \CommercetoolsSDK\DTOs\RecurrencePolicy\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\RecurrencePolicies\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\RecurrencePolicy
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->post($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\RecurrencePolicies\KeyKey::class)->post($identifier, $body, $query);
     }
 }

@@ -12,9 +12,9 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Products $params = null): \CommercetoolsSDK\DTOs\Product\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Get $query = null): \CommercetoolsSDK\DTOs\Product\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/products [operationId: head.by.projectKey.products] */
@@ -23,9 +23,9 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Checks if one or more Products exist for the provided query predicate. Returns a `200` status if any Products match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Products $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/products [operationId: post.by.projectKey.products] */
@@ -38,9 +38,9 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * A failed response can return an [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError) error.
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Products $params): \CommercetoolsSDK\DTOs\Product
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Product\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\Post $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/products/{ID} [operationId: delete.by.projectKey.products.by.ID] */
@@ -50,9 +50,9 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      * Produces the [ProductDeleted](/projects/messages/product-catalog-messages#product-deleted) Message.
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Products\ByID $params): \CommercetoolsSDK\DTOs\Product
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/products/{ID} [operationId: get.by.projectKey.products.by.ID] */
@@ -61,9 +61,9 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Products\ByID $params = null): \CommercetoolsSDK\DTOs\Product
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/products/{ID} [operationId: head.by.projectKey.products.by.ID] */
@@ -85,8 +85,8 @@ final class Products extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * A failed response can return a [DuplicatePriceScope](ctp:api:type:DuplicatePriceScopeError), [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError), [DuplicateVariantValues](ctp:api:type:DuplicateVariantValuesError), [DuplicateAttributeValue](ctp:api:type:DuplicateAttributeValueError), or [DuplicateAttributeValues](ctp:api:type:DuplicateAttributeValuesError) error.
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Products\ByID $params): \CommercetoolsSDK\DTOs\Product
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Products\ByID $identifier, \CommercetoolsSDK\DTOs\Product\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Product
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Products::class)->postByID($identifier, $body, $query);
     }
 }

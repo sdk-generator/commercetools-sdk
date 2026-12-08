@@ -12,9 +12,9 @@ final class Messages extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Messages $params = null): \CommercetoolsSDK\DTOs\Message\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\Get $query = null): \CommercetoolsSDK\DTOs\Message\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/messages [operationId: head.by.projectKey.messages] */
@@ -23,9 +23,9 @@ final class Messages extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Checks if one or more Messages exist for the provided query predicate. Returns a `200` status if any Messages match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Messages $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->head($projectKey, $query);
     }
 
     /** GET /{projectKey}/messages/{ID} [operationId: get.by.projectKey.messages.by.ID] */
@@ -34,9 +34,9 @@ final class Messages extends \CommercetoolsSDK\CommercetoolsComposableCommerceAP
      *
      * Deprecated OAuth 2.0 Scope: `view_orders:{projectKey}`
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Messages\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Messages\ByID $params = null): \CommercetoolsSDK\DTOs\Message
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Messages\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Messages\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Message
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Messages::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/messages/{ID} [operationId: head.by.projectKey.messages.by.ID] */

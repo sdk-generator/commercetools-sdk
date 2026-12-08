@@ -26,9 +26,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
             ],
         ],
         'responseType' => '\\CommercetoolsSDK\\DTOs\\Payment',
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -36,10 +33,13 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Deletes a Payment in the Project.
      */
-    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Payments\KeyKey $params): \CommercetoolsSDK\DTOs\Payment
+    public function delete(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\KeyKey\Delete $query = null): \CommercetoolsSDK\DTOs\Payment
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: $identifier, query: $query);
         return $result;
     }
 
@@ -100,9 +100,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
     ];
 
     /**
@@ -110,10 +107,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Retrieves a Payment with the provided `key`.
      */
-    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Payments\KeyKey $params = null): \CommercetoolsSDK\DTOs\Payment
+    public function get(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\KeyKey\Get $query = null): \CommercetoolsSDK\DTOs\Payment
     {
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 
@@ -145,7 +142,7 @@ final class KeyKey extends \CommercetoolsSDK\Client
      */
     public function head(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier): void
     {
-        $this->executeArguments(self::operation(self::HEAD), path: $identifier);
+        $this->executeInputs(self::operation(self::HEAD), path: $identifier);
         return;
     }
 
@@ -176,9 +173,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\CommercetoolsSDK\\DTOs\\Payment\\Update',
             'nullable' => false,
@@ -192,10 +186,10 @@ final class KeyKey extends \CommercetoolsSDK\Client
      *
      * Updates a Payment in the Project using one or more [update actions](/api/projects/payments#update-actions).
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Payments\KeyKey $params): \CommercetoolsSDK\DTOs\Payment
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\Payments\KeyKey $identifier, \CommercetoolsSDK\DTOs\Payment\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Payments\KeyKey\Post $query = null): \CommercetoolsSDK\DTOs\Payment
     {
         /** @var \CommercetoolsSDK\DTOs\Payment $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

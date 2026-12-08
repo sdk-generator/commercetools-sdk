@@ -35,10 +35,10 @@ final class Customers extends \CommercetoolsSDK\Client
      * Associates with the `UpdateAssociates` [Permission](ctp:api:type:Permission) can use this endpoint to create a new Customer and associate it with the Business Unit.
      * If the required [Permission](ctp:api:type:Permission) is missing, an [AssociateMissingPermission](ctp:api:type:AssociateMissingPermissionError) error is returned.
      */
-    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InBusinessUnit\KeyBusinessUnitKey\Me\Customers $identifier, \CommercetoolsSDK\DTOs\My\BusinessUnitAssociateDraft $payload): \CommercetoolsSDK\DTOs\Customer\SignInResult
+    public function post(\CommercetoolsSDK\PathParams\ByProjectKey\InBusinessUnit\KeyBusinessUnitKey\Me\Customers $identifier, \CommercetoolsSDK\DTOs\My\BusinessUnitAssociateDraft $body): \CommercetoolsSDK\DTOs\Customer\SignInResult
     {
         /** @var \CommercetoolsSDK\DTOs\Customer\SignInResult $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

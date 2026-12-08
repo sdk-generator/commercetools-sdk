@@ -10,9 +10,9 @@ final class Types extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
     /**
      * Query Types
      */
-    public static function get(string $projectKey, ?\CommercetoolsSDK\GetParams\ByProjectKey\Types $params = null): \CommercetoolsSDK\DTOs\Type\PagedQuery\Response
+    public static function get(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\Get $query = null): \CommercetoolsSDK\DTOs\Type\PagedQuery\Response
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->get($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->get($projectKey, $query);
     }
 
     /** HEAD /{projectKey}/types [operationId: head.by.projectKey.types] */
@@ -21,36 +21,36 @@ final class Types extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Checks if one or more Types exist for the provided query predicate. Returns a `200` status if any Types match the query predicate, or a `404` status otherwise.
      */
-    public static function head(string $projectKey, ?\CommercetoolsSDK\HeadParams\ByProjectKey\Types $params = null): void
+    public static function head(string $projectKey, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\Head $query = null): void
     {
-        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->head($projectKey, $params);
+        self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->head($projectKey, $query);
     }
 
     /** POST /{projectKey}/types [operationId: post.by.projectKey.types] */
     /**
      * Create Type
      */
-    public static function post(string $projectKey, \CommercetoolsSDK\PostParams\ByProjectKey\Types $params): \CommercetoolsSDK\DTOs\Type
+    public static function post(string $projectKey, \CommercetoolsSDK\DTOs\Type\Draft $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\Post $query = null): \CommercetoolsSDK\DTOs\Type
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->post($projectKey, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->post($projectKey, $body, $query);
     }
 
     /** DELETE /{projectKey}/types/{ID} [operationId: delete.by.projectKey.types.by.ID] */
     /**
      * Delete Type by ID
      */
-    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, \CommercetoolsSDK\DeleteParams\ByProjectKey\Types\ByID $params): \CommercetoolsSDK\DTOs\Type
+    public static function deleteByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\ByID\Delete $query = null): \CommercetoolsSDK\DTOs\Type
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->deleteByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->deleteByID($identifier, $query);
     }
 
     /** GET /{projectKey}/types/{ID} [operationId: get.by.projectKey.types.by.ID] */
     /**
      * Get Type by ID
      */
-    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, ?\CommercetoolsSDK\GetParams\ByProjectKey\Types\ByID $params = null): \CommercetoolsSDK\DTOs\Type
+    public static function getByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\ByID\Get $query = null): \CommercetoolsSDK\DTOs\Type
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->getByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->getByID($identifier, $query);
     }
 
     /** HEAD /{projectKey}/types/{ID} [operationId: head.by.projectKey.types.by.ID] */
@@ -68,8 +68,8 @@ final class Types extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
     /**
      * Update Type by ID
      */
-    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, \CommercetoolsSDK\PostParams\ByProjectKey\Types\ByID $params): \CommercetoolsSDK\DTOs\Type
+    public static function postByID(\CommercetoolsSDK\PathParams\ByProjectKey\Types\ByID $identifier, \CommercetoolsSDK\DTOs\Type\Update $body, ?\CommercetoolsSDK\Params\Query\ByProjectKey\Types\ByID\Post $query = null): \CommercetoolsSDK\DTOs\Type
     {
-        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->postByID($identifier, $params);
+        return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\Types::class)->postByID($identifier, $body, $query);
     }
 }
