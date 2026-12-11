@@ -46,7 +46,7 @@ final class PagedQueryResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Object containing supplementary information about the results.
      */
-    public \CommercetoolsSDK\DTOs\PagedQueryResponse\MetaDTO $meta;
+    public \stdClass $meta;
     /**
      * Number of [elements skipped](/api/general-concepts#offset).
      * Format: int64
@@ -61,7 +61,7 @@ final class PagedQueryResponse extends \SDKGenerator\Runtime\DTO
      * The resources matching the query predicate.
      * Each query endpoint returns resources of its specific type.
      */
-    public \CommercetoolsSDK\Collections\PagedQueryResponse\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Base\ResourceArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).
@@ -78,7 +78,7 @@ final class PagedQueryResponse extends \SDKGenerator\Runtime\DTO
             'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\PagedQueryResponse\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Resource::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Base\ResourceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Resource::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

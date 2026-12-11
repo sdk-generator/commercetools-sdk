@@ -21,5 +21,5 @@ final class RemoveRolesAction extends \CommercetoolsSDK\DTOs\Channel\UpdateActio
      *
      * If all roles from the Channel are removed, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Channel\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\ChannelEnumArray $roles;
 }

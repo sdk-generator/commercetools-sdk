@@ -45,7 +45,7 @@ final class Edit extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Update actions applied to the Order referenced by `resource`.
      */
-    public \CommercetoolsSDK\Collections\Order\Edit\StagedActionsCollection $stagedActions;
+    public \CommercetoolsSDK\Collections\StagedOrder\UpdateActionArray $stagedActions;
 
     protected function assignMember(string $name, mixed $value): void
     {

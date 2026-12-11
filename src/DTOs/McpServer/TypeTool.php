@@ -20,7 +20,7 @@ final class TypeTool extends \SDKGenerator\Runtime\DTO
     /**
      * Group identifiers the tool belongs to, such as `all` or `read_all`. Empty when the tool belongs to no group.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $groups;
+    public \TypedArray\StringArray $groups;
     /**
      * Identifier of the tool, such as `read_products` or `create_orders`. Matches a value of [McpServerTool](ctp:api:type:McpServerTool).
      */
@@ -28,15 +28,15 @@ final class TypeTool extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the tool reads (`read`) or modifies (`write`) data.
      */
-    public \CommercetoolsSDK\Enums\McpServer\TypeTool\OperationTypeEnum $operationType;
+    public \CommercetoolsSDK\Enums\OperationTypeEnum $operationType;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'groups' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->groups = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'groups' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->groups = $list : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'operationType' => is_string($value) ? $this->operationType = \CommercetoolsSDK\Enums\McpServer\TypeTool\OperationTypeEnum::from($value) : parent::assignMember($name, $value),
+            'operationType' => is_string($value) ? $this->operationType = \CommercetoolsSDK\Enums\OperationTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -20,15 +20,6 @@ final class Signup extends \CommercetoolsSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',

@@ -16,12 +16,12 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Errors that the GraphQL query returns.
      */
-    public \CommercetoolsSDK\Collections\GraphQL\Response\ErrorsCollection $errors;
+    public \CommercetoolsSDK\Collections\GraphQL\ErrorArray $errors;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \CommercetoolsSDK\Collections\GraphQL\Response\ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\GraphQL\Error::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \CommercetoolsSDK\Collections\GraphQL\ErrorArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\GraphQL\Error::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -34,7 +34,7 @@ final class AddCustomLineItemAction extends \CommercetoolsSDK\DTOs\Cart\UpdateAc
     }
     public \CommercetoolsSDK\DTOs\Money $money;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
-    public \CommercetoolsSDK\Enums\Custom\LineItemPriceMode $priceMode;
+    public \CommercetoolsSDK\Enums\LineItemPriceModeEnum $priceMode;
     /**
      * Number of Custom Line Items to add to the Cart.
      * Format: int64
@@ -56,7 +56,7 @@ final class AddCustomLineItemAction extends \CommercetoolsSDK\DTOs\Cart\UpdateAc
             'externalTaxRate' => $value instanceof \stdClass ? $this->externalTaxRate = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'money' => $value instanceof \stdClass ? $this->money = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
-            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\Custom\LineItemPriceMode::from($value) : parent::assignMember($name, $value),
+            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\LineItemPriceModeEnum::from($value) : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'recurrenceInfo' => $value instanceof \stdClass ? $this->recurrenceInfo = new \CommercetoolsSDK\DTOs\Custom\LineItemRecurrenceInfoDraft($value) : parent::assignMember($name, $value),
             'shippingDetails' => $value instanceof \stdClass ? $this->shippingDetails = new \CommercetoolsSDK\DTOs\ItemShipping\DetailsDraft($value) : parent::assignMember($name, $value),

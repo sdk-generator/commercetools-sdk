@@ -19,9 +19,6 @@ final class Bulk extends \CommercetoolsSDK\Client
         'success' => [
             207,
         ],
-        'errors' => [
-            400 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => null,

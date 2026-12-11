@@ -22,7 +22,7 @@ final class Type extends \SDKGenerator\Runtime\DTO
     /**
      * Tools available for this MCP Server type and major version.
      */
-    public \CommercetoolsSDK\Collections\McpServer\Type\ToolsCollection $tools;
+    public \CommercetoolsSDK\Collections\McpServer\TypeToolArray $tools;
     /**
      * Identifier of the MCP Server type, such as `CommerceMCP`.
      */
@@ -32,7 +32,7 @@ final class Type extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'majorVersion' => is_string($value) ? $this->majorVersion = $value : parent::assignMember($name, $value),
-            'tools' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tools = new \CommercetoolsSDK\Collections\McpServer\Type\ToolsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\McpServer\TypeTool::class)) : parent::assignMember($name, $value),
+            'tools' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tools = new \CommercetoolsSDK\Collections\McpServer\TypeToolArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\McpServer\TypeTool::class)) : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

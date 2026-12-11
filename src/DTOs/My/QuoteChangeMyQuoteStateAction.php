@@ -14,12 +14,12 @@ final class QuoteChangeMyQuoteStateAction extends \CommercetoolsSDK\DTOs\My\Quot
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\My\QuoteState $quoteState;
+    public \CommercetoolsSDK\Enums\QuoteStateEnum $quoteState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'quoteState' => is_string($value) ? $this->quoteState = \CommercetoolsSDK\Enums\My\QuoteState::from($value) : parent::assignMember($name, $value),
+            'quoteState' => is_string($value) ? $this->quoteState = \CommercetoolsSDK\Enums\QuoteStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

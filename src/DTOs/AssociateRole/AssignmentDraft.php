@@ -14,12 +14,12 @@ final class AssignmentDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines whether the AssociateRoleAssignment can be inherited by child Business Units.
      */
-    public \CommercetoolsSDK\Enums\AssociateRole\AssignmentDraft\InheritanceEnum $inheritance;
+    public \CommercetoolsSDK\Enums\InheritanceModeEnum $inheritance;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'inheritance' => is_string($value) ? $this->inheritance = \CommercetoolsSDK\Enums\AssociateRole\AssignmentDraft\InheritanceEnum::from($value) : parent::assignMember($name, $value),
+            'inheritance' => is_string($value) ? $this->inheritance = \CommercetoolsSDK\Enums\InheritanceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

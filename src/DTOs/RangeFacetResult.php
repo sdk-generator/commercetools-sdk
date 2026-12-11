@@ -17,12 +17,12 @@ final class RangeFacetResult extends \CommercetoolsSDK\DTOs\Facet\Result
     /**
      * Statistical data over values for `date`, `time`, `datetime`, `number`, and `money` type fields.
      */
-    public \CommercetoolsSDK\Collections\RangeFacetResult\RangesCollection $ranges;
+    public \CommercetoolsSDK\Collections\Facet\RangeArray $ranges;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ranges' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ranges = new \CommercetoolsSDK\Collections\RangeFacetResult\RangesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Facet\Range::class)) : parent::assignMember($name, $value),
+            'ranges' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ranges = new \CommercetoolsSDK\Collections\Facet\RangeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Facet\Range::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

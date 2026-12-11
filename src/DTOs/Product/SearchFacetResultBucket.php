@@ -14,12 +14,12 @@ final class SearchFacetResultBucket extends \CommercetoolsSDK\DTOs\Product\Searc
     /**
      * Contains results of the facet.
      */
-    public \CommercetoolsSDK\Collections\Product\SearchFacetResultBucket\BucketsCollection $buckets;
+    public \CommercetoolsSDK\Collections\Product\SearchFacetResultBucketEntryArray $buckets;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'buckets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->buckets = new \CommercetoolsSDK\Collections\Product\SearchFacetResultBucket\BucketsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchFacetResultBucketEntry::class)) : parent::assignMember($name, $value),
+            'buckets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->buckets = new \CommercetoolsSDK\Collections\Product\SearchFacetResultBucketEntryArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchFacetResultBucketEntry::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

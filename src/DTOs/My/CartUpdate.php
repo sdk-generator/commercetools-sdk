@@ -14,7 +14,7 @@ final class CartUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the Cart.
      */
-    public \CommercetoolsSDK\Collections\My\CartUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\My\CartUpdateActionArray $actions;
     /**
      * Expected version of the Cart on which the changes apply.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [TaxCategories](ctp:api:type:TaxCategory) matching the query.
      */
-    public \CommercetoolsSDK\Collections\TaxCategory\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\TaxCategoryArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

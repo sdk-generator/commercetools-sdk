@@ -58,7 +58,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
      * [ProductProjections](ctp:api:type:ProductProjection) where at least one [ProductVariant](ctp:api:type:ProductVariant) matches the search query, provided with the `text.{language}` and/or `filter.query` or `filter` query parameter.
      * If the query parameter `markMatchingVariants=true` was provided with the request, the [matching variants](/api/projects/product-projection-search#matching-variants) are marked as such.
      */
-    public \CommercetoolsSDK\Collections\Product\ProjectionPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Product\ProjectionArray $results;
     /**
      * Total number of results matching the query.
      * Format: int64

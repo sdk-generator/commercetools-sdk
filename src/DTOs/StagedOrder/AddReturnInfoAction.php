@@ -24,7 +24,7 @@ final class AddReturnInfoAction extends \CommercetoolsSDK\DTOs\StagedOrder\Updat
      * Items to be returned.
      * Must not be empty.
      */
-    public \CommercetoolsSDK\Collections\Order\AddReturnInfoAction\ItemsCollection $items {
+    public \CommercetoolsSDK\Collections\ReturnItemDraftArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;
@@ -44,7 +44,7 @@ final class AddReturnInfoAction extends \CommercetoolsSDK\DTOs\StagedOrder\Updat
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Order\AddReturnInfoAction\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ReturnItemDraft::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\ReturnItemDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ReturnItemDraft::class)) : parent::assignMember($name, $value),
             'returnDate' => is_string($value) ? $this->returnDate = $value : parent::assignMember($name, $value),
             'returnTrackingId' => is_string($value) ? $this->returnTrackingId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -11,14 +11,14 @@ final class ShipmentStateChangedMessagePayload extends \CommercetoolsSDK\DTOs\Me
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\ShipmentState $oldShipmentState;
-    public \CommercetoolsSDK\Enums\ShipmentState $shipmentState;
+    public \CommercetoolsSDK\Enums\ShipmentStateEnum $oldShipmentState;
+    public \CommercetoolsSDK\Enums\ShipmentStateEnum $shipmentState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'oldShipmentState' => is_string($value) ? $this->oldShipmentState = \CommercetoolsSDK\Enums\ShipmentState::from($value) : parent::assignMember($name, $value),
-            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ShipmentState::from($value) : parent::assignMember($name, $value),
+            'oldShipmentState' => is_string($value) ? $this->oldShipmentState = \CommercetoolsSDK\Enums\ShipmentStateEnum::from($value) : parent::assignMember($name, $value),
+            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

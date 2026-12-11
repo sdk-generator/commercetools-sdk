@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0] — 2026-12-11
+
+Regenerated from the same RAML revision against `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`. All 829 generated operations remain available.
+
+The categories contract now specifies separate OAuth alternatives where its descriptions accept either scope. A token with `view_categories` for the active project can list or read categories. [Contract patch](contract/SOURCE.md)
+
+Routes with several path values now take generated `PathParams` classes with named arguments. Check imports for renamed enums and collections. For extension validation use `Enums\ResourceTypeIdEnum`, `Enums\ActionEnum`, `Collections\ActionEnumArray` and `Collections\Extension\TriggerArray`. See the [category example](README.md#quick-start) and [runtime migration guide](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md).
+
 ## [0.4.0] — 2026-12-08
 
 Regenerated from the same API contract with sdk-generator 3.0.0 and requires `sdk-generator/sdk-runtime ^2.1.0`. Operations now take separate body, query, header and cookie arguments where the contract declares them. Review signatures and generated input classes when upgrading. The [input migration guide](https://github.com/sdk-generator/sdk-generator/blob/v3.0.0/docs/SEPARATE_INPUTS.md) lists the new locations and examples.

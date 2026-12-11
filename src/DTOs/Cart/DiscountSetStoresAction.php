@@ -29,7 +29,7 @@ final class DiscountSetStoresAction extends \CommercetoolsSDK\DTOs\Cart\Discount
      *
      * If the referenced Stores exceed the [limit](/api/limits#cart-discounts) for Cart Discounts that do not require a Discount Code, a [StoreCartDiscountsLimitReached](ctp:api:type:StoreCartDiscountsLimitReachedError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores {
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores {
         set {
             $this->assigning('stores', $value);
             $this->stores = $value;

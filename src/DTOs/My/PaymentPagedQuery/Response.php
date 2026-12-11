@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [MyPayments](ctp:api:type:MyPayment) matching the query.
      */
-    public \CommercetoolsSDK\Collections\My\PaymentPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\My\PaymentArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).
@@ -71,7 +71,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\My\PaymentPagedQuery\Response\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\My\Payment::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\My\PaymentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\My\Payment::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

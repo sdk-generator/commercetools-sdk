@@ -6,24 +6,8 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Suggest;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            '/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/' => 'SearchKeywordsAZ2AZ2',
-            'fuzzy' => 'fuzzy',
-            'limit' => 'limit',
-            'staged' => 'staged',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         '/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        '/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/' => 'SearchKeywordsAZ2AZ2',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'SearchKeywordsAZ2AZ2' => '/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/',
     ];
 
     protected const array VALIDATION = [
@@ -40,6 +24,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('/searchKeywords\\.[a-z]{2}(-[A-Z]{2})?/')]
     public ?array $SearchKeywordsAZ2AZ2;
     public ?bool $fuzzy;
     public ?int $limit {

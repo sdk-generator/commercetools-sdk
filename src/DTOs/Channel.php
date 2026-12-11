@@ -30,7 +30,7 @@ final class Channel extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Roles of the Channel.
      */
-    public \CommercetoolsSDK\Collections\Channel\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\ChannelEnumArray $roles;
 
     protected function assignMember(string $name, mixed $value): void
     {

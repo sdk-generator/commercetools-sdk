@@ -22,14 +22,14 @@ final class SetReturnShipmentStateAction extends \CommercetoolsSDK\DTOs\Order\Up
      * `key` of the [ReturnItem](ctp:api:type:ReturnItem) to update. Either `returnItemId` or `returnItemKey` is required.
      */
     public string $returnItemKey;
-    public \CommercetoolsSDK\Enums\ReturnShipmentState $shipmentState;
+    public \CommercetoolsSDK\Enums\ReturnShipmentStateEnum $shipmentState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'returnItemId' => is_string($value) ? $this->returnItemId = $value : parent::assignMember($name, $value),
             'returnItemKey' => is_string($value) ? $this->returnItemKey = $value : parent::assignMember($name, $value),
-            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentState::from($value) : parent::assignMember($name, $value),
+            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

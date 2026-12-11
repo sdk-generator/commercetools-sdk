@@ -11,14 +11,14 @@ final class StateChangedMessagePayload extends \CommercetoolsSDK\DTOs\Message\Pa
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\RecurringOrder\State $oldState;
-    public \CommercetoolsSDK\Enums\RecurringOrder\State $state;
+    public \CommercetoolsSDK\Enums\State\RecurringOrderEnum $oldState;
+    public \CommercetoolsSDK\Enums\State\RecurringOrderEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'oldState' => is_string($value) ? $this->oldState = \CommercetoolsSDK\Enums\RecurringOrder\State::from($value) : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\RecurringOrder\State::from($value) : parent::assignMember($name, $value),
+            'oldState' => is_string($value) ? $this->oldState = \CommercetoolsSDK\Enums\State\RecurringOrderEnum::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\State\RecurringOrderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

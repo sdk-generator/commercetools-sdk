@@ -36,14 +36,14 @@ final class State extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Roles the State can fulfill for [Reviews](ctp:api:type:Review) and [Line Items](ctp:api:type:LineItem).
      */
-    public \CommercetoolsSDK\Collections\State\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\StateEnumArray $roles;
     /**
      * - list of States of the same `type` that the current State can be transitioned to. For example, when the current State is the _Initial_ State of [StateType](ctp:api:type:StateTypeEnum) `OrderState` and this list contains the reference to the _Shipped_ `OrderState`, the transition _Initial_ -> _Shipped_ is allowed.
      * - if empty, no transitions are allowed from the current State, defining the current State as final for this workflow.
      * - if not set, the validation is turned off and the current State can be transitioned to any other State of the same `type` as the current State.
      */
-    public \CommercetoolsSDK\Collections\State\TransitionsCollection $transitions;
-    public \CommercetoolsSDK\Enums\State\TypeEnum $type;
+    public \CommercetoolsSDK\Collections\State\ReferenceArray $transitions;
+    public \CommercetoolsSDK\Enums\Type\StateEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -51,7 +51,7 @@ final class State extends \CommercetoolsSDK\DTOs\Base\Resource
             'builtIn' => is_bool($value) ? $this->builtIn = $value : parent::assignMember($name, $value),
             'initial' => is_bool($value) ? $this->initial = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\State\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\StateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

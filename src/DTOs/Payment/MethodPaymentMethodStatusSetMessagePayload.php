@@ -10,14 +10,14 @@ final class MethodPaymentMethodStatusSetMessagePayload extends \CommercetoolsSDK
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\Payment\MethodStatus $oldStatus;
-    public \CommercetoolsSDK\Enums\Payment\MethodStatus $status;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $oldStatus;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'oldStatus' => is_string($value) ? $this->oldStatus = \CommercetoolsSDK\Enums\Payment\MethodStatus::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Payment\MethodStatus::from($value) : parent::assignMember($name, $value),
+            'oldStatus' => is_string($value) ? $this->oldStatus = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

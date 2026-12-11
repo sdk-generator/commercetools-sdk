@@ -29,12 +29,12 @@ class VariantSelection extends \SDKGenerator\Runtime\DTO
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Product\VariantSelectionTypeEnum $type;
+    public \CommercetoolsSDK\Enums\VariantSelectionTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Product\VariantSelectionTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\VariantSelectionTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

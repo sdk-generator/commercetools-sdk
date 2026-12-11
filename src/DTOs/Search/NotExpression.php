@@ -10,5 +10,5 @@ final class NotExpression extends \SDKGenerator\Runtime\DTO
         'not',
     ];
 
-    public \CommercetoolsSDK\Collections\Search\AndExpression\AndCollection $not;
+    public \CommercetoolsSDK\Collections\AndArray $not;
 }

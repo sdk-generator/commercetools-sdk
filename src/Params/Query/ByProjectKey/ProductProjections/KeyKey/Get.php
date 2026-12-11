@@ -6,34 +6,11 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\KeyKey;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-            'filter[attributes]' => 'filterAttributes',
-            'localeProjection' => 'localeProjection',
-            'priceChannel' => 'priceChannel',
-            'priceCountry' => 'priceCountry',
-            'priceCurrency' => 'priceCurrency',
-            'priceCustomerGroup' => 'priceCustomerGroup',
-            'priceCustomerGroupAssignments' => 'priceCustomerGroupAssignments',
-            'priceRecurrencePolicy' => 'priceRecurrencePolicy',
-            'staged' => 'staged',
-            'storeProjection' => 'storeProjection',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         'expand' => 'multi',
         'filter[attributes]' => 'multi',
         'localeProjection' => 'multi',
         'priceCustomerGroupAssignments' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'filter[attributes]' => 'filterAttributes',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'filterAttributes' => 'filter[attributes]',
     ];
 
     protected const array VALIDATION = [
@@ -72,6 +49,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     /** @var list<string>|null */
     public ?array $expand;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('filter[attributes]')]
     public ?array $filterAttributes;
     /** @var list<string>|null */
     public ?array $localeProjection;

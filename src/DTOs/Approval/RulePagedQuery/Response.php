@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Approval Rules matching the query.
      */
-    public \CommercetoolsSDK\Collections\Approval\Flow\RulesCollection $results;
+    public \CommercetoolsSDK\Collections\Approval\RuleArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

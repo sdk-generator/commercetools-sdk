@@ -21,5 +21,5 @@ final class AddRolesAction extends \CommercetoolsSDK\DTOs\State\UpdateAction
      *
      * If a specified role is not applicable to the State's `type`, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\State\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\StateEnumArray $roles;
 }

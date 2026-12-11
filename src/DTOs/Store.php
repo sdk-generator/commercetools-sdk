@@ -39,13 +39,13 @@ final class Store extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Countries defined for the Store.
      */
-    public \CommercetoolsSDK\Collections\Store\CountriesCollection $countries;
+    public \CommercetoolsSDK\Collections\Store\CountryArray $countries;
     public \CommercetoolsSDK\DTOs\CreatedBy $createdBy;
     public \CommercetoolsSDK\DTOs\Custom\Fields $custom;
     /**
      * Product Distribution Channels allowed for the Store.
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $distributionChannels {
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $distributionChannels {
         set {
             $this->assigning('distributionChannels', $value);
             $this->distributionChannels = $value;
@@ -63,7 +63,7 @@ final class Store extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Languages configured for the Store.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $languages;
+    public \TypedArray\StringArray $languages;
     public \CommercetoolsSDK\DTOs\LastModifiedBy $lastModifiedBy;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
     /**
@@ -74,7 +74,7 @@ final class Store extends \CommercetoolsSDK\DTOs\Base\Resource
      * - If all the Product Selections provided are `inactive` and there's at least a Product Selection of mode `Individual`, no Product is available in this Store.
      * - If at least an `active` Product Selection is provided, only `active` Product Selections are considered to compute the availability in this Store.
      */
-    public \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection $productSelections {
+    public \CommercetoolsSDK\Collections\Product\SelectionSettingArray $productSelections {
         set {
             $this->assigning('productSelections', $value);
             $this->productSelections = $value;
@@ -84,7 +84,7 @@ final class Store extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Inventory Supply Channels allowed for the Store.
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $supplyChannels {
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $supplyChannels {
         set {
             $this->assigning('supplyChannels', $value);
             $this->supplyChannels = $value;
@@ -94,11 +94,11 @@ final class Store extends \CommercetoolsSDK\DTOs\Base\Resource
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->countries = new \CommercetoolsSDK\Collections\Store\CountriesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\Country::class)) : parent::assignMember($name, $value),
+            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->countries = new \CommercetoolsSDK\Collections\Store\CountryArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\Country::class)) : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'languages' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->languages = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'productSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->productSelections = new \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
+            'languages' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->languages = $list : parent::assignMember($name, $value),
+            'productSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->productSelections = new \CommercetoolsSDK\Collections\Product\SelectionSettingArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
             'storefront' => $value instanceof \stdClass ? $this->storefront = new \CommercetoolsSDK\DTOs\Storefront($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

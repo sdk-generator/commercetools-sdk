@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [Carts](ctp:api:type:Cart) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Cart\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\CartArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

@@ -52,7 +52,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Search result containing the Customers matching the search query.
      */
-    public \CommercetoolsSDK\Collections\Customer\PagedSearch\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Customer\SearchResultArray $results;
     /**
      * Total number of results matching the query.
      * Format: int64
@@ -69,7 +69,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Customer\PagedSearch\Response\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\SearchResult::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Customer\SearchResultArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\SearchResult::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

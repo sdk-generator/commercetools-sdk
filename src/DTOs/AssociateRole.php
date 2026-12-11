@@ -47,7 +47,7 @@ final class AssociateRole extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * List of Permissions for the AssociateRole.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 
     protected function assignMember(string $name, mixed $value): void
     {

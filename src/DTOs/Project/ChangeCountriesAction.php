@@ -17,12 +17,12 @@ final class ChangeCountriesAction extends \CommercetoolsSDK\DTOs\Project\UpdateA
     /**
      * New value to set. Must not be empty.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $countries;
+    public \CommercetoolsSDK\Collections\StoreCountriesArray $countries;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->countries = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CommercetoolsSDK\Collections\StoreCountriesArray::class, 'string')) !== null ? $this->countries = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

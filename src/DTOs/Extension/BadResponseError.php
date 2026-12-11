@@ -20,11 +20,11 @@ final class BadResponseError extends \CommercetoolsSDK\DTOs\ErrorObject
     /**
      * Additional errors related to the API Extension.
      */
-    public \CommercetoolsSDK\Collections\Extension\BadResponseError\ExtensionErrorsCollection $extensionErrors;
+    public \CommercetoolsSDK\Collections\Extension\ErrorArray $extensionErrors;
     /**
      * Any information that should be returned to the API caller.
      */
-    public \CommercetoolsSDK\DTOs\Extension\BadResponseError\ExtraInfoDTO $extensionExtraInfo;
+    public \stdClass $extensionExtraInfo;
     /**
      * Unique identifier of the Extension.
      */
@@ -43,7 +43,7 @@ final class BadResponseError extends \CommercetoolsSDK\DTOs\ErrorObject
     {
         match ($name) {
             'extensionBody' => is_string($value) ? $this->extensionBody = $value : parent::assignMember($name, $value),
-            'extensionErrors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->extensionErrors = new \CommercetoolsSDK\Collections\Extension\BadResponseError\ExtensionErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Extension\Error::class)) : parent::assignMember($name, $value),
+            'extensionErrors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->extensionErrors = new \CommercetoolsSDK\Collections\Extension\ErrorArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Extension\Error::class)) : parent::assignMember($name, $value),
             'extensionId' => is_string($value) ? $this->extensionId = $value : parent::assignMember($name, $value),
             'extensionKey' => is_string($value) ? $this->extensionKey = $value : parent::assignMember($name, $value),
             'extensionStatusCode' => is_int($value) ? $this->extensionStatusCode = $value : parent::assignMember($name, $value),

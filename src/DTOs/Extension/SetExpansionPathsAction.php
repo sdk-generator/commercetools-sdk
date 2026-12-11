@@ -25,7 +25,7 @@ final class SetExpansionPathsAction extends \CommercetoolsSDK\DTOs\Extension\Upd
      *
      * Be aware of the [limits](/api/limits#api-extensions) of this feature and its [performance impact](/api/performance-tips#api-extensions).
      */
-    public \CommercetoolsSDK\Collections\StringCollection $expansionPaths {
+    public \TypedArray\StringArray $expansionPaths {
         set {
             $this->assigning('expansionPaths', $value);
             $this->expansionPaths = $value;
@@ -35,7 +35,7 @@ final class SetExpansionPathsAction extends \CommercetoolsSDK\DTOs\Extension\Upd
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'expansionPaths' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expansionPaths = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'expansionPaths' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->expansionPaths = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

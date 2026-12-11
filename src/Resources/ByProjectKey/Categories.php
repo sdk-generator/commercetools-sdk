@@ -13,18 +13,13 @@ final class Categories extends \CommercetoolsSDK\Client
             [
                 'oauth_2_0' => [
                     'view_products:{projectKey}',
+                ],
+            ],
+            [
+                'oauth_2_0' => [
                     'view_categories:{projectKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -89,9 +84,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            404 => null,
-        ],
         'errorResponses' => [
             404 => [
                 'type' => null,
@@ -118,6 +110,10 @@ final class Categories extends \CommercetoolsSDK\Client
             [
                 'oauth_2_0' => [
                     'manage_products:{projectKey}',
+                ],
+            ],
+            [
+                'oauth_2_0' => [
                     'manage_categories:{projectKey}',
                 ],
             ],
@@ -164,12 +160,13 @@ final class Categories extends \CommercetoolsSDK\Client
             [
                 'oauth_2_0' => [
                     'manage_products:{projectKey}',
+                ],
+            ],
+            [
+                'oauth_2_0' => [
                     'manage_categories:{projectKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            409 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             409 => [
@@ -202,18 +199,13 @@ final class Categories extends \CommercetoolsSDK\Client
             [
                 'oauth_2_0' => [
                     'view_products:{projectKey}',
+                ],
+            ],
+            [
+                'oauth_2_0' => [
                     'view_categories:{projectKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -278,9 +270,6 @@ final class Categories extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            404 => null,
-        ],
         'errorResponses' => [
             404 => [
                 'type' => null,
@@ -307,6 +296,10 @@ final class Categories extends \CommercetoolsSDK\Client
             [
                 'oauth_2_0' => [
                     'manage_products:{projectKey}',
+                ],
+            ],
+            [
+                'oauth_2_0' => [
                     'manage_categories:{projectKey}',
                 ],
             ],
@@ -314,9 +307,6 @@ final class Categories extends \CommercetoolsSDK\Client
         'success' => [
             200,
             202,
-        ],
-        'errors' => [
-            409 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             409 => [

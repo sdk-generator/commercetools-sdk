@@ -17,13 +17,13 @@ final class Attribution extends \SDKGenerator\Runtime\DTO
      * `id` of the [API Client](ctp:api:type:ApiClient) that created or modified the resource.
      */
     public string $clientId;
-    public \CommercetoolsSDK\Enums\AttributionSource $source;
+    public \CommercetoolsSDK\Enums\AttributionSourceEnum $source;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'clientId' => is_string($value) ? $this->clientId = $value : parent::assignMember($name, $value),
-            'source' => is_string($value) ? $this->source = \CommercetoolsSDK\Enums\AttributionSource::from($value) : parent::assignMember($name, $value),
+            'source' => is_string($value) ? $this->source = \CommercetoolsSDK\Enums\AttributionSourceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

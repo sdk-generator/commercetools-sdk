@@ -6,17 +6,7 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\Products\ByID;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-            'priceChannel' => 'priceChannel',
-            'priceCountry' => 'priceCountry',
-            'priceCurrency' => 'priceCurrency',
-            'priceCustomerGroup' => 'priceCustomerGroup',
-            'priceCustomerGroupAssignments' => 'priceCustomerGroupAssignments',
-            'priceRecurrencePolicy' => 'priceRecurrencePolicy',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

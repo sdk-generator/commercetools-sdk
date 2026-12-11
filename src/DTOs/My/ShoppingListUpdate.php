@@ -14,7 +14,7 @@ final class ShoppingListUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * List of update actions to be performed on the ShoppingList.
      */
-    public \CommercetoolsSDK\Collections\My\ShoppingListUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\My\ShoppingListUpdateActionArray $actions;
     /**
      * Expected version of the ShoppingList on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

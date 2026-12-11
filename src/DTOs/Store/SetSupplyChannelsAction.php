@@ -23,7 +23,7 @@ final class SetSupplyChannelsAction extends \CommercetoolsSDK\DTOs\Store\UpdateA
      * Value to set.
      * If not defined, the Store's `supplyChannels` are unset.
      */
-    public \CommercetoolsSDK\Collections\Store\Draft\DistributionChannelsCollection $supplyChannels {
+    public \CommercetoolsSDK\Collections\Channel\ResourceIdentifierArray $supplyChannels {
         set {
             $this->assigning('supplyChannels', $value);
             $this->supplyChannels = $value;

@@ -17,12 +17,12 @@ final class VariantSelectionExclusion extends \CommercetoolsSDK\DTOs\Product\Var
     /**
      * Non-empty array of SKUs representing Product Variants to be excluded from the Product Selection.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $skus;
+    public \TypedArray\StringArray $skus;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'skus' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->skus = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'skus' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->skus = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

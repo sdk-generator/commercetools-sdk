@@ -6,11 +6,7 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\ShippingMethods;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

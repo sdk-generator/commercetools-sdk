@@ -34,7 +34,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * List of locations that belong to the Zone.
      */
-    public \CommercetoolsSDK\Collections\Zone\LocationsCollection $locations;
+    public \CommercetoolsSDK\Collections\LocationArray $locations;
     /**
      * Name of the Zone.
      */
@@ -45,7 +45,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->locations = new \CommercetoolsSDK\Collections\Zone\LocationsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Location::class)) : parent::assignMember($name, $value),
+            'locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->locations = new \CommercetoolsSDK\Collections\LocationArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Location::class)) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

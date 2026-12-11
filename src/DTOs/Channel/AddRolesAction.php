@@ -19,5 +19,5 @@ final class AddRolesAction extends \CommercetoolsSDK\DTOs\Channel\UpdateAction
      *
      * If the specified roles are already present, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Channel\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\ChannelEnumArray $roles;
 }

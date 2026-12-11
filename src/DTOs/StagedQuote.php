@@ -36,7 +36,7 @@ final class StagedQuote extends \CommercetoolsSDK\DTOs\Base\Resource
      * Message from the [Seller](/api/quotes-overview#seller) included in the offer.
      */
     public string $sellerComment;
-    public \CommercetoolsSDK\Enums\StagedQuoteState $stagedQuoteState;
+    public \CommercetoolsSDK\Enums\StagedQuoteStateEnum $stagedQuoteState;
     public \CommercetoolsSDK\DTOs\State\Reference $state;
     public \CommercetoolsSDK\DTOs\Store\KeyReference $store;
     /**
@@ -53,7 +53,7 @@ final class StagedQuote extends \CommercetoolsSDK\DTOs\Base\Resource
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'purchaseOrderNumber' => is_string($value) ? $this->purchaseOrderNumber = $value : parent::assignMember($name, $value),
             'sellerComment' => is_string($value) ? $this->sellerComment = $value : parent::assignMember($name, $value),
-            'stagedQuoteState' => is_string($value) ? $this->stagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteState::from($value) : parent::assignMember($name, $value),
+            'stagedQuoteState' => is_string($value) ? $this->stagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteStateEnum::from($value) : parent::assignMember($name, $value),
             'store' => $value instanceof \stdClass ? $this->store = new \CommercetoolsSDK\DTOs\Store\KeyReference($value) : parent::assignMember($name, $value),
             'validTo' => is_string($value) ? $this->validTo = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

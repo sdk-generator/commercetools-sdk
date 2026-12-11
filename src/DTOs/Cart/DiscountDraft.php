@@ -63,7 +63,7 @@ final class DiscountDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the application of this discount causes the following discounts to be ignored.
      */
-    public \CommercetoolsSDK\Enums\Cart\DiscountDraft\StackingModeEnum $stackingMode;
+    public \CommercetoolsSDK\Enums\StackingModeEnum $stackingMode;
     /**
      * - If defined, the Cart Discount applies on [Carts](ctp:api:type:Cart) having a [Store](ctp:api:type:Store) matching any Store defined for this field.
      * - If not defined, the Cart Discount applies on all Carts, irrespective of a Store.
@@ -72,7 +72,7 @@ final class DiscountDraft extends \SDKGenerator\Runtime\DTO
      *
      * If the referenced Stores exceed the [limit](/api/limits#cart-discounts) for Cart Discounts that do not require a Discount Code, a [StoreCartDiscountsLimitReached](ctp:api:type:StoreCartDiscountsLimitReachedError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores {
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores {
         set {
             $this->assigning('stores', $value);
             $this->stores = $value;
@@ -101,7 +101,7 @@ final class DiscountDraft extends \SDKGenerator\Runtime\DTO
             'recurringOrderScope' => $value instanceof \stdClass ? $this->recurringOrderScope = new \CommercetoolsSDK\DTOs\RecurringOrder\ScopeDraft($value) : parent::assignMember($name, $value),
             'requiresDiscountCode' => is_bool($value) ? $this->requiresDiscountCode = $value : parent::assignMember($name, $value),
             'sortOrder' => is_string($value) ? $this->sortOrder = $value : parent::assignMember($name, $value),
-            'stackingMode' => is_string($value) ? $this->stackingMode = \CommercetoolsSDK\Enums\Cart\DiscountDraft\StackingModeEnum::from($value) : parent::assignMember($name, $value),
+            'stackingMode' => is_string($value) ? $this->stackingMode = \CommercetoolsSDK\Enums\StackingModeEnum::from($value) : parent::assignMember($name, $value),
             'target' => $value instanceof \stdClass ? $this->target = new \CommercetoolsSDK\DTOs\Cart\DiscountTarget($value) : parent::assignMember($name, $value),
             'validFrom' => is_string($value) ? $this->validFrom = $value : parent::assignMember($name, $value),
             'validUntil' => is_string($value) ? $this->validUntil = $value : parent::assignMember($name, $value),

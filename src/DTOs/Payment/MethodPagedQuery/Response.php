@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [PaymentMethods](ctp:api:type:PaymentMethod) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Payment\MethodPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Payment\MethodArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

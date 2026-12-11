@@ -25,14 +25,14 @@ final class ImportLineItemStateAction extends \CommercetoolsSDK\DTOs\StagedOrder
     /**
      * New status of the Line Items.
      */
-    public \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection $state;
+    public \CommercetoolsSDK\Collections\ItemStateArray $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'lineItemId' => is_string($value) ? $this->lineItemId = $value : parent::assignMember($name, $value),
             'lineItemKey' => is_string($value) ? $this->lineItemKey = $value : parent::assignMember($name, $value),
-            'state' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->state = new \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
+            'state' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->state = new \CommercetoolsSDK\Collections\ItemStateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

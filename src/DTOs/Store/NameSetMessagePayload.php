@@ -14,5 +14,5 @@ final class NameSetMessagePayload extends \CommercetoolsSDK\DTOs\Message\Payload
     /**
      * Names set for the [Store](ctp:api:type:Store) in different locales.
      */
-    public \CommercetoolsSDK\Collections\Store\NameSetMessage\NameLocalesCollection $nameAllLocales;
+    public \CommercetoolsSDK\Collections\LocalizedStringArray $nameAllLocales;
 }

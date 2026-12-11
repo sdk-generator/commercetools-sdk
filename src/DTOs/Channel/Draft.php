@@ -28,7 +28,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      * The Channel must have at least one role. If set to an empty array, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Channel\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\ChannelEnumArray $roles;
 
     protected function assignMember(string $name, mixed $value): void
     {

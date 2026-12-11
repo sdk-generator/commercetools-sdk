@@ -18,15 +18,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
@@ -104,9 +95,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            404 => null,
-        ],
         'errorResponses' => [
             404 => [
                 'type' => null,
@@ -138,15 +126,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                     'view_products:{projectKey}:{storeKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -223,9 +202,6 @@ final class VariantProjections extends \CommercetoolsSDK\Client
                     'view_products:{projectKey}:{storeKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            404 => null,
         ],
         'errorResponses' => [
             404 => [

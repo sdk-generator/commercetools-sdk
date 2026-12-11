@@ -38,7 +38,7 @@ final class FuzzyValue extends \CommercetoolsSDK\DTOs\Search\QueryExpressionValu
             $this->level = $value;
         }
     }
-    public \CommercetoolsSDK\Enums\Search\MatchType $mustMatch;
+    public \CommercetoolsSDK\Enums\SearchMatchTypeEnum $mustMatch;
     /**
      * The search term to find fuzzy matches for. If multiple terms are provided (separated by whitespace), the fuzziness level is applied to each term individually.
      */
@@ -49,7 +49,7 @@ final class FuzzyValue extends \CommercetoolsSDK\DTOs\Search\QueryExpressionValu
         match ($name) {
             'language' => is_string($value) ? $this->language = $value : parent::assignMember($name, $value),
             'level' => is_int($value) ? $this->level = $value : parent::assignMember($name, $value),
-            'mustMatch' => is_string($value) ? $this->mustMatch = \CommercetoolsSDK\Enums\Search\MatchType::from($value) : parent::assignMember($name, $value),
+            'mustMatch' => is_string($value) ? $this->mustMatch = \CommercetoolsSDK\Enums\SearchMatchTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

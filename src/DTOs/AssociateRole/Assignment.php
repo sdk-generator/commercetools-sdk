@@ -15,13 +15,13 @@ final class Assignment extends \SDKGenerator\Runtime\DTO
     /**
      * Determines whether the AssociateRoleAssignment can be inherited by child Business Units.
      */
-    public \CommercetoolsSDK\Enums\AssociateRole\Assignment\InheritanceEnum $inheritance;
+    public \CommercetoolsSDK\Enums\InheritanceModeEnum $inheritance;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'associateRole' => $value instanceof \stdClass ? $this->associateRole = new \CommercetoolsSDK\DTOs\AssociateRole\KeyReference($value) : parent::assignMember($name, $value),
-            'inheritance' => is_string($value) ? $this->inheritance = \CommercetoolsSDK\Enums\AssociateRole\Assignment\InheritanceEnum::from($value) : parent::assignMember($name, $value),
+            'inheritance' => is_string($value) ? $this->inheritance = \CommercetoolsSDK\Enums\InheritanceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

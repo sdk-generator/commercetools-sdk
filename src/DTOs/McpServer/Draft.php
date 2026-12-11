@@ -25,7 +25,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines how AI agents authenticate when connecting to the MCP Server.
      */
-    public \CommercetoolsSDK\Enums\McpServer\Draft\AuthenticationModeEnum $authenticationMode;
+    public \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum $authenticationMode;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
      * User-defined unique identifier for the MCP Server. Must be unique within the Project.
@@ -41,14 +41,14 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * State of the MCP Server.
      */
-    public \CommercetoolsSDK\Enums\McpServer\Draft\StateEnum $state;
+    public \CommercetoolsSDK\Enums\InheritanceModeEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\McpServer\Draft\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum::from($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\McpServer\Draft\StateEnum::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\InheritanceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

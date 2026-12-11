@@ -19,14 +19,14 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Roles assigned to Associates in the Business Unit.
      */
-    public \CommercetoolsSDK\Collections\AssociateRole\PagedQuery\Response\ResultsCollection $associateRoles;
+    public \CommercetoolsSDK\Collections\AssociateRoleArray $associateRoles;
     public \CommercetoolsSDK\DTOs\Customer\Reference $customer;
     /**
      * Roles inherited by Associates from the parent Business Unit.
      */
-    public \CommercetoolsSDK\Collections\AssociateRole\PagedQuery\Response\ResultsCollection $inheritedAssociateRoles;
+    public \CommercetoolsSDK\Collections\AssociateRoleArray $inheritedAssociateRoles;
     /**
      * Permissions the Associate has in the Business Unit.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 }

@@ -19,5 +19,5 @@ final class SetRolesAction extends \CommercetoolsSDK\DTOs\Channel\UpdateAction
      *
      *  If the new value is the same as the current value, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Channel\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\ChannelEnumArray $roles;
 }

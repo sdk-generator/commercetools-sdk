@@ -21,7 +21,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
      * A valid BCP 47 language tag, for example `en-US`.
      */
     public string $locale;
-    public \CommercetoolsSDK\Enums\Agent\ResponsesOutputType $outputType;
+    public \CommercetoolsSDK\Enums\ResponsesOutputTypeEnum $outputType;
     /**
      * Natural-language description of the entity to create, such as the body of an email or a note. Required if `shoppingList` is not set. For a Shopping List, it must state the name of the list.
      */
@@ -33,7 +33,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'locale' => is_string($value) ? $this->locale = $value : parent::assignMember($name, $value),
-            'outputType' => is_string($value) ? $this->outputType = \CommercetoolsSDK\Enums\Agent\ResponsesOutputType::from($value) : parent::assignMember($name, $value),
+            'outputType' => is_string($value) ? $this->outputType = \CommercetoolsSDK\Enums\ResponsesOutputTypeEnum::from($value) : parent::assignMember($name, $value),
             'prompt' => is_string($value) ? $this->prompt = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

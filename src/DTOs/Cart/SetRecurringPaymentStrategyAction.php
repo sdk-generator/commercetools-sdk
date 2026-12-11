@@ -11,12 +11,12 @@ final class SetRecurringPaymentStrategyAction extends \CommercetoolsSDK\DTOs\Car
         'paymentStrategy',
     ];
 
-    public \CommercetoolsSDK\Enums\Payment\Strategy $paymentStrategy;
+    public \CommercetoolsSDK\Enums\StrategyEnum $paymentStrategy;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'paymentStrategy' => is_string($value) ? $this->paymentStrategy = \CommercetoolsSDK\Enums\Payment\Strategy::from($value) : parent::assignMember($name, $value),
+            'paymentStrategy' => is_string($value) ? $this->paymentStrategy = \CommercetoolsSDK\Enums\StrategyEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

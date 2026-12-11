@@ -51,7 +51,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [ProductProjections](ctp:api:type:ProductProjection) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Product\ProjectionPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Product\ProjectionArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

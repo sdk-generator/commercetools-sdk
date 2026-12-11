@@ -19,9 +19,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            409 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             409 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
@@ -60,15 +57,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                     'view_cart_discounts:{projectKey}:{storeKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -133,9 +121,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            404 => null,
-        ],
         'errorResponses' => [
             404 => [
                 'type' => null,
@@ -167,9 +152,6 @@ final class KeyKey extends \CommercetoolsSDK\Client
                     'manage_cart_discounts:{projectKey}:{storeKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            409 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             409 => [

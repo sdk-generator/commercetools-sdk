@@ -9,13 +9,8 @@ final class Head extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'country',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'country' => 'country',
-            'currency' => 'currency',
-            'state' => 'state',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'country' => [

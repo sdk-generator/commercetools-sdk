@@ -37,7 +37,7 @@ final class LineItemDraft extends \SDKGenerator\Runtime\DTO
      * - If `Standard`, Cart Discounts with a matching [CartDiscountCustomLineItemsTarget](ctp:api:type:CartDiscountCustomLineItemsTarget), [MultiBuyCustomLineItemsTarget](ctp:api:type:MultiBuyCustomLineItemsTarget), or [CartDiscountPatternTarget](ctp:api:type:CartDiscountPatternTarget) are applied to the Custom Line Item.
      * - If `External`, Cart Discounts are not considered on the Custom Line Item.
      */
-    public \CommercetoolsSDK\Enums\Custom\LineItemDraft\PriceModeEnum $priceMode;
+    public \CommercetoolsSDK\Enums\LineItemPriceModeEnum $priceMode;
     /**
      * Number of Custom Line Items to add to the Cart.
      * Format: int64
@@ -59,7 +59,7 @@ final class LineItemDraft extends \SDKGenerator\Runtime\DTO
             'externalTaxRate' => $value instanceof \stdClass ? $this->externalTaxRate = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'money' => $value instanceof \stdClass ? $this->money = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
-            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\Custom\LineItemDraft\PriceModeEnum::from($value) : parent::assignMember($name, $value),
+            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\LineItemPriceModeEnum::from($value) : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'recurrenceInfo' => $value instanceof \stdClass ? $this->recurrenceInfo = new \CommercetoolsSDK\DTOs\Custom\LineItemRecurrenceInfoDraft($value) : parent::assignMember($name, $value),
             'shippingDetails' => $value instanceof \stdClass ? $this->shippingDetails = new \CommercetoolsSDK\DTOs\ItemShipping\DetailsDraft($value) : parent::assignMember($name, $value),

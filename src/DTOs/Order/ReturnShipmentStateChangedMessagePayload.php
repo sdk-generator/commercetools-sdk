@@ -16,13 +16,13 @@ final class ReturnShipmentStateChangedMessagePayload extends \CommercetoolsSDK\D
      * Unique identifier of the [ReturnItem](ctp:api:type:ReturnItem).
      */
     public string $returnItemId;
-    public \CommercetoolsSDK\Enums\ReturnShipmentState $returnShipmentState;
+    public \CommercetoolsSDK\Enums\ReturnShipmentStateEnum $returnShipmentState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'returnItemId' => is_string($value) ? $this->returnItemId = $value : parent::assignMember($name, $value),
-            'returnShipmentState' => is_string($value) ? $this->returnShipmentState = \CommercetoolsSDK\Enums\ReturnShipmentState::from($value) : parent::assignMember($name, $value),
+            'returnShipmentState' => is_string($value) ? $this->returnShipmentState = \CommercetoolsSDK\Enums\ReturnShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -13,5 +13,5 @@ final class Info extends \SDKGenerator\Runtime\DTO
     /**
      * [References](ctp:api:type:Reference) to the Payments associated with the Order.
      */
-    public \CommercetoolsSDK\Collections\CheckoutMessageOrderPayloadBaseData\PaymentsCollection $payments;
+    public \CommercetoolsSDK\Collections\Payment\ReferenceArray $payments;
 }

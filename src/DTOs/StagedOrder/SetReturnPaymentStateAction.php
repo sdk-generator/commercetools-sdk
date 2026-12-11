@@ -14,7 +14,7 @@ final class SetReturnPaymentStateAction extends \CommercetoolsSDK\DTOs\StagedOrd
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\ReturnPaymentState $paymentState;
+    public \CommercetoolsSDK\Enums\ReturnPaymentStateEnum $paymentState;
     /**
      * `id` of the [ReturnItem](ctp:api:type:ReturnItem) to update. Either `returnItemId` or `returnItemKey` is required.
      */
@@ -27,7 +27,7 @@ final class SetReturnPaymentStateAction extends \CommercetoolsSDK\DTOs\StagedOrd
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\ReturnPaymentState::from($value) : parent::assignMember($name, $value),
+            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\ReturnPaymentStateEnum::from($value) : parent::assignMember($name, $value),
             'returnItemId' => is_string($value) ? $this->returnItemId = $value : parent::assignMember($name, $value),
             'returnItemKey' => is_string($value) ? $this->returnItemKey = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

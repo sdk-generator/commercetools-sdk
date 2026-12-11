@@ -15,7 +15,7 @@ final class Projection extends \SDKGenerator\Runtime\DTO
         'attributes',
         'categories',
         'createdAt',
-        'default_',
+        'default',
         'id',
         'images',
         'name',
@@ -24,13 +24,6 @@ final class Projection extends \SDKGenerator\Runtime\DTO
         'staged',
         'variantId',
         'version',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
     ];
 
     protected const array VALIDATION = [
@@ -42,15 +35,15 @@ final class Projection extends \SDKGenerator\Runtime\DTO
     /**
      * Assets of the [Variant](ctp:api:type:Variant).
      */
-    public \CommercetoolsSDK\Collections\Category\AssetsCollection $assets;
+    public \CommercetoolsSDK\Collections\AssetArray $assets;
     /**
      * Attributes of the [Variant](ctp:api:type:Variant), including product-level Attributes merged at projection time.
      */
-    public \CommercetoolsSDK\Collections\ValueVariant12Collection $attributes;
+    public \CommercetoolsSDK\Collections\AttributeArray $attributes;
     /**
      * [Categories](ctp:api:type:Category) assigned to the parent [Product](ctp:api:type:Product).
      */
-    public \CommercetoolsSDK\Collections\Category\AncestorsCollection $categories;
+    public \CommercetoolsSDK\Collections\Category\ReferenceArray $categories;
     public \CommercetoolsSDK\DTOs\Category\OrderHints $categoryOrderHints;
     /**
      * Date and time (UTC) the Variant Projection was initially created.
@@ -60,7 +53,7 @@ final class Projection extends \SDKGenerator\Runtime\DTO
     /**
      * Whether this Variant is the default Variant of its [Product](ctp:api:type:Product) (see [Product.defaultVariant](/projects/products#product)).
      */
-    public bool $default_;
+    public bool $default;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
      * Unique identifier of the Variant within its parent Product.
@@ -69,7 +62,7 @@ final class Projection extends \SDKGenerator\Runtime\DTO
     /**
      * Images of the [Variant](ctp:api:type:Variant).
      */
-    public \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection $images;
+    public \CommercetoolsSDK\Collections\ImageArray $images;
     /**
      * User-defined unique identifier of the [Variant](ctp:api:type:Variant).
      */
@@ -105,12 +98,12 @@ final class Projection extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\Category\AssetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset::class)) : parent::assignMember($name, $value),
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\ValueVariant12Collection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
+            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\AssetArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\AttributeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
             'createdAt' => is_string($value) ? $this->createdAt = $value : parent::assignMember($name, $value),
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
+            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\ImageArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'price' => $value instanceof \stdClass ? $this->price = new \CommercetoolsSDK\DTOs\Price($value) : parent::assignMember($name, $value),
             'sku' => is_string($value) ? $this->sku = $value : parent::assignMember($name, $value),

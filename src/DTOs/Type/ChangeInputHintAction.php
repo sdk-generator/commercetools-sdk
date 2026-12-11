@@ -19,13 +19,13 @@ final class ChangeInputHintAction extends \CommercetoolsSDK\DTOs\Type\UpdateActi
      * `name` of the [Field Definition](ctp:api:type:FieldDefinition) to update.
      */
     public string $fieldName;
-    public \CommercetoolsSDK\Enums\Type\TextInputHint $inputHint;
+    public \CommercetoolsSDK\Enums\InputHintEnum $inputHint;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'fieldName' => is_string($value) ? $this->fieldName = $value : parent::assignMember($name, $value),
-            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\Type\TextInputHint::from($value) : parent::assignMember($name, $value),
+            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\InputHintEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -11,12 +11,12 @@ final class ReferenceExistsError extends \CommercetoolsSDK\DTOs\ErrorObject
         'message',
     ];
 
-    public \CommercetoolsSDK\Enums\ReferenceTypeId $referencedBy;
+    public \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum $referencedBy;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'referencedBy' => is_string($value) ? $this->referencedBy = \CommercetoolsSDK\Enums\ReferenceTypeId::from($value) : parent::assignMember($name, $value),
+            'referencedBy' => is_string($value) ? $this->referencedBy = \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

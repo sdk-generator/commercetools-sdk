@@ -9,15 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'country',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'country' => 'country',
-            'currency' => 'currency',
-            'expand' => 'expand',
-            'sort' => 'sort',
-            'state' => 'state',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

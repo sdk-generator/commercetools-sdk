@@ -40,11 +40,11 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * [Custom Line Items](ctp:api:type:CustomLineItems) to add to the Cart.
      */
-    public \CommercetoolsSDK\Collections\Cart\Draft\LineItemsCollection $customLineItems;
+    public \CommercetoolsSDK\Collections\Custom\LineItemDraftArray $customLineItems;
     /**
      * Custom Shipping Methods for a Cart with `Multiple` [ShippingMode](ctp:api:type:ShippingMode).
      */
-    public \CommercetoolsSDK\Collections\Cart\Draft\CustomShippingCollection $customShipping;
+    public \CommercetoolsSDK\Collections\Custom\ShippingDraftArray $customShipping;
     /**
      * Email address of the Customer that the Cart belongs to.
      */
@@ -75,19 +75,19 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * `code` of the existing [DiscountCodes](ctp:api:type:DiscountCode) to add to the Cart.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $discountCodes;
+    public \TypedArray\StringArray $discountCodes;
     public \CommercetoolsSDK\DTOs\External\TaxRateDraft $externalTaxRateForShippingMethod;
     /**
      * Determines how stock quantities are tracked for Line Items in the Cart.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\InventoryModeEnum $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * Multiple shipping addresses of the Cart. Each address must contain a `key` that is unique in this Cart.
      * The keys are used by [LineItems](ctp:api:type:LineItem) to reference these addresses under their `shippingDetails`.
      *
      * For Carts with `Single` [ShippingMode](ctp:api:type:ShippingMode): eligible Shipping Methods or applicable Tax Rates are determined by the address `shippingAddress`, and not `itemShippingAddresses`.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection $itemShippingAddresses;
+    public \CommercetoolsSDK\Collections\Base\AddressArray $itemShippingAddresses;
     /**
      * User-defined unique identifier for the Cart.
      */
@@ -100,7 +100,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * [Line Items](ctp:api:type:LineItems) to add to the Cart.
      */
-    public \CommercetoolsSDK\Collections\Cart\Draft\LineItemsArray\LineItemsCollection $lineItems;
+    public \CommercetoolsSDK\Collections\LineItem\DraftArray $lineItems;
     /**
      * String value specifying linguistic and regional preferences using the [IETF language tag format](https://en.wikipedia.org/wiki/IETF_language_tag), as described in [BCP 47](https://www.rfc-editor.org/info/bcp47/). The format combines language, script, and region using hyphen-separated subtags. For example: `en`, `en-US`, `zh-Hans-SG`.
      */
@@ -108,8 +108,8 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates how the Cart was created.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\OriginEnum $origin;
-    public \CommercetoolsSDK\Enums\RoundingMode $priceRoundingMode;
+    public \CommercetoolsSDK\Enums\OriginEnum $origin;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $priceRoundingMode;
     /**
      * User-defined identifier of a purchase order.
      *
@@ -119,28 +119,28 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Shipping Methods for a Cart with `Multiple` [ShippingMode](ctp:api:type:ShippingMode).
      */
-    public \CommercetoolsSDK\Collections\Cart\Draft\ShippingCollection $shipping;
+    public \CommercetoolsSDK\Collections\ShippingDraftArray $shipping;
     public \CommercetoolsSDK\DTOs\Base\Address $shippingAddress;
     public \CommercetoolsSDK\DTOs\ShippingMethod\ResourceIdentifier $shippingMethod;
     /**
      * - If set to `Single`, only a single Shipping Method can be added to the Cart.
      * - If set to `Multiple`, multiple Shipping Methods can be added to the Cart.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\ShippingModeEnum $shippingMode;
+    public \CommercetoolsSDK\Enums\ShippingModeEnum $shippingMode;
     public \CommercetoolsSDK\DTOs\ShippingRateInputDraft $shippingRateInput;
     public \CommercetoolsSDK\DTOs\Store\ResourceIdentifier $store;
     /**
      * Determines how taxes are calculated for `taxedPrice`.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\CalculationModeEnum $taxCalculationMode;
+    public \CommercetoolsSDK\Enums\TaxCalculationModeEnum $taxCalculationMode;
     /**
      * Determines how Tax Rates are set.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\TaxModeEnum $taxMode;
+    public \CommercetoolsSDK\Enums\TaxModeEnum $taxMode;
     /**
      * Determines how monetary values are rounded when calculating taxes for `taxedPrice`. If not set, the [default value](ctp:api:type:CartsConfiguration) configured in the [Project](ctp:api:type:Project) is used.
      */
-    public \CommercetoolsSDK\Enums\Cart\Draft\RoundingModeEnum $taxRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $taxRoundingMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -150,28 +150,28 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'customLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customLineItems = new \CommercetoolsSDK\Collections\Cart\Draft\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\LineItemDraft::class)) : parent::assignMember($name, $value),
-            'customShipping' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customShipping = new \CommercetoolsSDK\Collections\Cart\Draft\CustomShippingCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\ShippingDraft::class)) : parent::assignMember($name, $value),
+            'customLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customLineItems = new \CommercetoolsSDK\Collections\Custom\LineItemDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\LineItemDraft::class)) : parent::assignMember($name, $value),
+            'customShipping' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customShipping = new \CommercetoolsSDK\Collections\Custom\ShippingDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\ShippingDraft::class)) : parent::assignMember($name, $value),
             'customerEmail' => is_string($value) ? $this->customerEmail = $value : parent::assignMember($name, $value),
             'customerId' => is_string($value) ? $this->customerId = $value : parent::assignMember($name, $value),
             'deleteDaysAfterLastModification' => is_int($value) ? $this->deleteDaysAfterLastModification = $value : parent::assignMember($name, $value),
             'directDiscountsIgnoreCartDiscounts' => is_bool($value) ? $this->directDiscountsIgnoreCartDiscounts = $value : parent::assignMember($name, $value),
-            'discountCodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->discountCodes = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'discountCodes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->discountCodes = $list : parent::assignMember($name, $value),
             'externalTaxRateForShippingMethod' => $value instanceof \stdClass ? $this->externalTaxRateForShippingMethod = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\Cart\Draft\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
-            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
+            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\Base\AddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\Cart\Draft\LineItemsArray\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\LineItem\Draft::class)) : parent::assignMember($name, $value),
+            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\LineItem\DraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\LineItem\Draft::class)) : parent::assignMember($name, $value),
             'locale' => is_string($value) ? $this->locale = $value : parent::assignMember($name, $value),
-            'origin' => is_string($value) ? $this->origin = \CommercetoolsSDK\Enums\Cart\Draft\OriginEnum::from($value) : parent::assignMember($name, $value),
-            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingMode::from($value) : parent::assignMember($name, $value),
+            'origin' => is_string($value) ? $this->origin = \CommercetoolsSDK\Enums\OriginEnum::from($value) : parent::assignMember($name, $value),
+            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             'purchaseOrderNumber' => is_string($value) ? $this->purchaseOrderNumber = $value : parent::assignMember($name, $value),
-            'shipping' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping = new \CommercetoolsSDK\Collections\Cart\Draft\ShippingCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ShippingDraft::class)) : parent::assignMember($name, $value),
+            'shipping' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping = new \CommercetoolsSDK\Collections\ShippingDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ShippingDraft::class)) : parent::assignMember($name, $value),
             'shippingAddress' => $value instanceof \stdClass ? $this->shippingAddress = new \CommercetoolsSDK\DTOs\Base\Address($value) : parent::assignMember($name, $value),
-            'shippingMode' => is_string($value) ? $this->shippingMode = \CommercetoolsSDK\Enums\Cart\Draft\ShippingModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxCalculationMode' => is_string($value) ? $this->taxCalculationMode = \CommercetoolsSDK\Enums\Cart\Draft\CalculationModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\Cart\Draft\TaxModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\Cart\Draft\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
+            'shippingMode' => is_string($value) ? $this->shippingMode = \CommercetoolsSDK\Enums\ShippingModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxCalculationMode' => is_string($value) ? $this->taxCalculationMode = \CommercetoolsSDK\Enums\TaxCalculationModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\TaxModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

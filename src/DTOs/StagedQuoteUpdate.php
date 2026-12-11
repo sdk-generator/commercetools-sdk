@@ -14,7 +14,7 @@ final class StagedQuoteUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the [StagedQuote](ctp:api:type:StagedQuote).
      */
-    public \CommercetoolsSDK\Collections\StagedQuoteUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\StagedQuoteUpdateActionArray $actions;
     /**
      * Expected version of the [StagedQuote](ctp:api:type:StagedQuote) to which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

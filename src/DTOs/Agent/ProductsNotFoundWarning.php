@@ -24,7 +24,7 @@ final class ProductsNotFoundWarning extends \CommercetoolsSDK\DTOs\WarningObject
     /**
      * Identifiers of the Products that could not be matched to the catalog or are unavailable in the bound Store, as they appeared in the input.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $products {
+    public \TypedArray\StringArray $products {
         set {
             $this->assigning('products', $value);
             $this->products = $value;
@@ -34,7 +34,7 @@ final class ProductsNotFoundWarning extends \CommercetoolsSDK\DTOs\WarningObject
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'products' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->products = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'products' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->products = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -14,7 +14,7 @@ final class QuoteUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the [Quote](ctp:api:type:Quote).
      */
-    public \CommercetoolsSDK\Collections\My\QuoteUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\My\QuoteUpdateActionArray $actions;
     /**
      * Expected version of the [Quote](ctp:api:type:Quote) to which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

@@ -6,11 +6,7 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\McpServers\Types\ByMcpServe
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'majorVersion' => 'majorVersion',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $majorVersion;
 

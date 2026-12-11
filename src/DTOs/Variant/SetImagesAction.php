@@ -14,7 +14,7 @@ final class SetImagesAction extends \CommercetoolsSDK\DTOs\Variant\UpdateAction
     /**
      * Images to set for the Variant.
      */
-    public \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection $images;
+    public \CommercetoolsSDK\Collections\ImageArray $images;
     /**
      * Whether only the staged images are updated. If `false`, both the current and staged images are updated.
      */
@@ -23,7 +23,7 @@ final class SetImagesAction extends \CommercetoolsSDK\DTOs\Variant\UpdateAction
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
+            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\ImageArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

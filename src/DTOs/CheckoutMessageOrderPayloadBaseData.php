@@ -20,11 +20,11 @@ final class CheckoutMessageOrderPayloadBaseData extends \SDKGenerator\Runtime\DT
     /**
      * Errors associated with the order event.
      */
-    public \CommercetoolsSDK\Collections\Agent\ResponsesError\Response\ErrorsCollection $errors;
+    public \CommercetoolsSDK\Collections\ErrorObjectArray $errors;
     /**
      * The [Payments](ctp:api:type:Payment) on which the change or action was performed.
      */
-    public \CommercetoolsSDK\Collections\CheckoutMessageOrderPayloadBaseData\PaymentsCollection $payments;
+    public \CommercetoolsSDK\Collections\Payment\ReferenceArray $payments;
     /**
      * `key` of the [Project](ctp:api:type:Project) where the order would belong to.
      */
@@ -33,7 +33,7 @@ final class CheckoutMessageOrderPayloadBaseData extends \SDKGenerator\Runtime\DT
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \CommercetoolsSDK\Collections\Agent\ResponsesError\Response\ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ErrorObject::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \CommercetoolsSDK\Collections\ErrorObjectArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ErrorObject::class)) : parent::assignMember($name, $value),
             'projectKey' => is_string($value) ? $this->projectKey = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

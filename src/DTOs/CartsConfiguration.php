@@ -39,20 +39,20 @@ final class CartsConfiguration extends \SDKGenerator\Runtime\DTO
      * Default value for the `priceRoundingMode` parameter of the [CartDraft](ctp:api:type:CartDraft).
      * Indicates how the total prices on [LineItems](ctp:api:type:LineItem) and [CustomLineItems](ctp:api:type:CustomLineItem) are rounded when calculated.
      */
-    public \CommercetoolsSDK\Enums\CartsConfiguration\RoundingModeEnum $priceRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $priceRoundingMode;
     /**
      * Default value for the `taxRoundingMode` parameter of the [CartDraft](ctp:api:type:CartDraft).
      * Indicates how monetary values are rounded when calculating taxes for `taxedPrice`.
      */
-    public \CommercetoolsSDK\Enums\CartsConfiguration\TaxRoundingMode\RoundingModeEnum $taxRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $taxRoundingMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'countryTaxRateFallbackEnabled' => is_bool($value) ? $this->countryTaxRateFallbackEnabled = $value : parent::assignMember($name, $value),
             'deleteDaysAfterLastModification' => is_int($value) ? $this->deleteDaysAfterLastModification = $value : parent::assignMember($name, $value),
-            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\CartsConfiguration\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\CartsConfiguration\TaxRoundingMode\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
+            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

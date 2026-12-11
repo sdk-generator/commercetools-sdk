@@ -54,7 +54,7 @@ final class StagedQuotePagedQueryResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Staged Quotes matching the query.
      */
-    public \CommercetoolsSDK\Collections\StagedQuotePagedQueryResponse\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\StagedQuoteArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

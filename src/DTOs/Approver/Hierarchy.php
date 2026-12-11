@@ -23,7 +23,7 @@ final class Hierarchy extends \SDKGenerator\Runtime\DTO
     /**
      * All of the nested conjunctions must be approved in order for the hierarchy to be considered approved.
      */
-    public \CommercetoolsSDK\Collections\Approver\Hierarchy\TiersCollection $tiers {
+    public \CommercetoolsSDK\Collections\Approver\ConjunctionArray $tiers {
         set {
             $this->assigning('tiers', $value);
             $this->tiers = $value;
@@ -33,7 +33,7 @@ final class Hierarchy extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Approver\Hierarchy\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Approver\Conjunction::class)) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Approver\ConjunctionArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Approver\Conjunction::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

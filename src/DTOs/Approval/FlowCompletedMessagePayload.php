@@ -13,12 +13,12 @@ final class FlowCompletedMessagePayload extends \CommercetoolsSDK\DTOs\Message\P
     ];
 
     public \CommercetoolsSDK\DTOs\Order\Reference $order;
-    public \CommercetoolsSDK\Enums\Approval\FlowStatus $status;
+    public \CommercetoolsSDK\Enums\FlowStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Approval\FlowStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\FlowStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -38,7 +38,7 @@ final class Reservation extends \CommercetoolsSDK\DTOs\Base\Resource
      * Format: int64
      */
     public int $quantity;
-    public \CommercetoolsSDK\Enums\ReservationState $state;
+    public \CommercetoolsSDK\Enums\ReservationStateEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -46,7 +46,7 @@ final class Reservation extends \CommercetoolsSDK\DTOs\Base\Resource
             'expiresAt' => is_string($value) ? $this->expiresAt = $value : parent::assignMember($name, $value),
             'lineItemId' => is_string($value) ? $this->lineItemId = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\ReservationState::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\ReservationStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

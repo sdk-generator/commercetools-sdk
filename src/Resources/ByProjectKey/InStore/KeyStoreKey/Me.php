@@ -18,9 +18,6 @@ final class Me extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            409 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             409 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',

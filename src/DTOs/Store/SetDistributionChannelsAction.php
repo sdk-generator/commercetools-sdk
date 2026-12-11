@@ -23,7 +23,7 @@ final class SetDistributionChannelsAction extends \CommercetoolsSDK\DTOs\Store\U
      * Value to set.
      * If not defined, the Store's `distributionChannels` are unset.
      */
-    public \CommercetoolsSDK\Collections\Store\Draft\DistributionChannelsCollection $distributionChannels {
+    public \CommercetoolsSDK\Collections\Channel\ResourceIdentifierArray $distributionChannels {
         set {
             $this->assigning('distributionChannels', $value);
             $this->distributionChannels = $value;

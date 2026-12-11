@@ -13,9 +13,9 @@ final class SupplyChannelsChangedMessagePayload extends \CommercetoolsSDK\DTOs\M
     /**
      * Inventory supply Channels that have been added to the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $addedSupplyChannels;
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $addedSupplyChannels;
     /**
      * Inventory supply Channels that have been removed from the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $removedSupplyChannels;
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $removedSupplyChannels;
 }

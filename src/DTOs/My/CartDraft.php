@@ -54,22 +54,22 @@ final class CartDraft extends \SDKGenerator\Runtime\DTO
     /**
      * `code` of the existing [DiscountCodes](ctp:api:type:DiscountCode) to add to the Cart.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $discountCodes;
+    public \TypedArray\StringArray $discountCodes;
     /**
      * Determines how stock quantities are tracked for Line Items in the Cart.
      */
-    public \CommercetoolsSDK\Enums\My\CartDraft\InventoryModeEnum $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * Multiple shipping addresses of the Cart. Each address must contain a `key` that is unique in this Cart.
      * The keys are used by [LineItems](ctp:api:type:LineItem) to reference these addresses under their `shippingDetails`.
      *
      * Eligible Shipping Methods or applicable Tax Rates are determined by the [Cart](ctp:api:type:Cart) `shippingAddress`, and not `itemShippingAddresses`.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection $itemShippingAddresses;
+    public \CommercetoolsSDK\Collections\Base\AddressArray $itemShippingAddresses;
     /**
      * [Line Items](ctp:api:type:LineItems) to add to the Cart.
      */
-    public \CommercetoolsSDK\Collections\My\CartDraft\LineItemsCollection $lineItems;
+    public \CommercetoolsSDK\Collections\My\LineItemDraftArray $lineItems;
     /**
      * String value specifying linguistic and regional preferences using the [IETF language tag format](https://en.wikipedia.org/wiki/IETF_language_tag), as described in [BCP 47](https://www.rfc-editor.org/info/bcp47/). The format combines language, script, and region using hyphen-separated subtags. For example: `en`, `en-US`, `zh-Hans-SG`.
      */
@@ -80,12 +80,12 @@ final class CartDraft extends \SDKGenerator\Runtime\DTO
      * - If set to `Single`, only a single Shipping Method can be added to the Cart.
      * - If set to `Multiple`, multiple Shipping Methods can be added to the Cart.
      */
-    public \CommercetoolsSDK\Enums\My\CartDraft\ShippingModeEnum $shippingMode;
+    public \CommercetoolsSDK\Enums\ShippingModeEnum $shippingMode;
     public \CommercetoolsSDK\DTOs\Store\ResourceIdentifier $store;
     /**
      * Determines how Tax Rates are set. The `Disabled` TaxMode **cannot** be set.
      */
-    public \CommercetoolsSDK\Enums\My\CartDraft\TaxModeEnum $taxMode;
+    public \CommercetoolsSDK\Enums\TaxModeEnum $taxMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -96,14 +96,14 @@ final class CartDraft extends \SDKGenerator\Runtime\DTO
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'customerEmail' => is_string($value) ? $this->customerEmail = $value : parent::assignMember($name, $value),
             'deleteDaysAfterLastModification' => is_int($value) ? $this->deleteDaysAfterLastModification = $value : parent::assignMember($name, $value),
-            'discountCodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->discountCodes = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\My\CartDraft\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
-            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
-            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\My\CartDraft\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\My\LineItemDraft::class)) : parent::assignMember($name, $value),
+            'discountCodes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->discountCodes = $list : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
+            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\Base\AddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
+            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\My\LineItemDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\My\LineItemDraft::class)) : parent::assignMember($name, $value),
             'locale' => is_string($value) ? $this->locale = $value : parent::assignMember($name, $value),
             'shippingAddress' => $value instanceof \stdClass ? $this->shippingAddress = new \CommercetoolsSDK\DTOs\Base\Address($value) : parent::assignMember($name, $value),
-            'shippingMode' => is_string($value) ? $this->shippingMode = \CommercetoolsSDK\Enums\My\CartDraft\ShippingModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\My\CartDraft\TaxModeEnum::from($value) : parent::assignMember($name, $value),
+            'shippingMode' => is_string($value) ? $this->shippingMode = \CommercetoolsSDK\Enums\ShippingModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\TaxModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

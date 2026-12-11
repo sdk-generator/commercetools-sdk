@@ -14,7 +14,7 @@ final class GroupUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the DiscountGroup.
      */
-    public \CommercetoolsSDK\Collections\Discount\GroupUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Discount\GroupUpdateActionArray $actions;
     /**
      * Expected version of the DiscountGroup on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

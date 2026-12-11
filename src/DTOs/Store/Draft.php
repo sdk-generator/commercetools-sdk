@@ -30,14 +30,14 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Countries defined for the Store.
      */
-    public \CommercetoolsSDK\Collections\Store\CountriesCollection $countries;
+    public \CommercetoolsSDK\Collections\Store\CountryArray $countries;
     public \CommercetoolsSDK\DTOs\Custom\FieldsDraft $custom;
     /**
      * ResourceIdentifier of a Channel with `ProductDistribution` [ChannelRoleEnum](ctp:api:type:ChannelRoleEnum).
      *
      * If the referenced Channel does not have this role, a [MissingRoleOnChannel](ctp:api:type:MissingRoleOnChannelError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Store\Draft\DistributionChannelsCollection $distributionChannels {
+    public \CommercetoolsSDK\Collections\Channel\ResourceIdentifierArray $distributionChannels {
         set {
             $this->assigning('distributionChannels', $value);
             $this->distributionChannels = $value;
@@ -58,7 +58,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      * If a language is not configured for the Project, a [ProjectNotConfiguredForLanguages](ctp:api:type:ProjectNotConfiguredForLanguagesError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $languages;
+    public \TypedArray\StringArray $languages;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
     /**
      * Controls availability of Products for this Store via active/inactive Product Selections:
@@ -68,7 +68,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      * - If all the Product Selections provided are `inactive` and there's at least a Product Selection of mode `Individual`, no Product is available in this Store.
      * - If at least an `active` Product Selection is provided, only `active` Product Selections are considered to compute the availability in this Store.
      */
-    public \CommercetoolsSDK\Collections\Store\Draft\ProductSelectionsCollection $productSelections {
+    public \CommercetoolsSDK\Collections\Product\SelectionSettingDraftArray $productSelections {
         set {
             $this->assigning('productSelections', $value);
             $this->productSelections = $value;
@@ -80,7 +80,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      * If the referenced Channel does not have this role, a [MissingRoleOnChannel](ctp:api:type:MissingRoleOnChannelError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Store\Draft\DistributionChannelsCollection $supplyChannels {
+    public \CommercetoolsSDK\Collections\Channel\ResourceIdentifierArray $supplyChannels {
         set {
             $this->assigning('supplyChannels', $value);
             $this->supplyChannels = $value;
@@ -90,11 +90,11 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->countries = new \CommercetoolsSDK\Collections\Store\CountriesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\Country::class)) : parent::assignMember($name, $value),
+            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->countries = new \CommercetoolsSDK\Collections\Store\CountryArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\Country::class)) : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'languages' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->languages = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'productSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->productSelections = new \CommercetoolsSDK\Collections\Store\Draft\ProductSelectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSettingDraft::class)) : parent::assignMember($name, $value),
+            'languages' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->languages = $list : parent::assignMember($name, $value),
+            'productSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->productSelections = new \CommercetoolsSDK\Collections\Product\SelectionSettingDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSettingDraft::class)) : parent::assignMember($name, $value),
             'storefront' => $value instanceof \stdClass ? $this->storefront = new \CommercetoolsSDK\DTOs\Storefront($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

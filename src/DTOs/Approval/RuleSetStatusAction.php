@@ -14,12 +14,12 @@ final class RuleSetStatusAction extends \CommercetoolsSDK\DTOs\Approval\RuleUpda
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Approval\RuleStatus $status;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Approval\RuleStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

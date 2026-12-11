@@ -35,13 +35,13 @@ final class TypeChangePlainEnumValueOrderAction extends \CommercetoolsSDK\DTOs\P
     /**
      * Values must be equal to the values of the Attribute enum values (except for the order). If not, an [EnumValuesMustMatch](ctp:api:type:EnumValuesMustMatchError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\Attribute\EnumType\ValuesCollection $values;
+    public \CommercetoolsSDK\Collections\Attribute\PlainEnumValueArray $values;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'attributeName' => is_string($value) ? $this->attributeName = $value : parent::assignMember($name, $value),
-            'values' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->values = new \CommercetoolsSDK\Collections\Attribute\EnumType\ValuesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\PlainEnumValue::class)) : parent::assignMember($name, $value),
+            'values' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->values = new \CommercetoolsSDK\Collections\Attribute\PlainEnumValueArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\PlainEnumValue::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

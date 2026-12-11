@@ -14,7 +14,7 @@ final class CustomerUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the Customer.
      */
-    public \CommercetoolsSDK\Collections\My\CustomerUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\My\CustomerUpdateActionArray $actions;
     /**
      * Expected version of the Customer on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

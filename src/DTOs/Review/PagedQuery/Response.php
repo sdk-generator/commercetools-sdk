@@ -51,7 +51,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [Reviews](ctp:api:type:Review) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Review\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\ReviewArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

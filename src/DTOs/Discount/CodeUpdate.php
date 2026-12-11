@@ -14,7 +14,7 @@ final class CodeUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the DiscountCode.
      */
-    public \CommercetoolsSDK\Collections\Discount\CodeUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Discount\CodeUpdateActionArray $actions;
     /**
      * Expected version of the DiscountCode on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

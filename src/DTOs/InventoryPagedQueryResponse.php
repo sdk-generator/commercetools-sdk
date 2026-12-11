@@ -51,7 +51,7 @@ final class InventoryPagedQueryResponse extends \SDKGenerator\Runtime\DTO
     /**
      * [Inventory entries](ctp:api:type:InventoryEntry) matching the query.
      */
-    public \CommercetoolsSDK\Collections\InventoryPagedQueryResponse\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\InventoryEntryArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

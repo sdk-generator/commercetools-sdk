@@ -24,7 +24,7 @@ final class CodeChangeCartDiscountsAction extends \CommercetoolsSDK\DTOs\Discoun
     /**
      * New value to set.
      */
-    public \CommercetoolsSDK\Collections\Discount\CodeChangeCartDiscountsAction\CartDiscountsCollection $cartDiscounts {
+    public \CommercetoolsSDK\Collections\Cart\DiscountResourceIdentifierArray $cartDiscounts {
         set {
             $this->assigning('cartDiscounts', $value);
             $this->cartDiscounts = $value;

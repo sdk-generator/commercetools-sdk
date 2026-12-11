@@ -19,5 +19,5 @@ final class SetStoresAction extends \CommercetoolsSDK\DTOs\Category\UpdateAction
      *
      * If the `stores` field contains a Store that you do not have permission for, an [InvalidInput](ctp:api:type:InvalidInputError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
 }

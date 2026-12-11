@@ -16,7 +16,7 @@ final class PricesSetMessagePayload extends \CommercetoolsSDK\DTOs\Message\Paylo
     /**
      * The [Embedded Prices](ctp:api:type:Price) that were set on the [ProductVariant](ctp:api:type:ProductVariant).
      */
-    public \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection $prices;
+    public \CommercetoolsSDK\Collections\PriceArray $prices;
     /**
      * Whether the update was only applied to the staged [Product Projection](ctp:api:type:ProductProjection).
      */
@@ -30,7 +30,7 @@ final class PricesSetMessagePayload extends \CommercetoolsSDK\DTOs\Message\Paylo
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
+            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\PriceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             'variantId' => is_int($value) ? $this->variantId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

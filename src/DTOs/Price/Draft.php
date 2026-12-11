@@ -46,7 +46,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      * If `discounted` is set, the tiered Price is ignored for a Product Variant.
      */
-    public \CommercetoolsSDK\Collections\Price\Draft\TiersCollection $tiers;
+    public \CommercetoolsSDK\Collections\Price\TierDraftArray $tiers;
     /**
      * Set this field if this Price is only valid from the specified date and time. Must be at least 1 ms earlier than `validUntil`.
      * Format: date-time
@@ -66,7 +66,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'discounted' => $value instanceof \stdClass ? $this->discounted = new \CommercetoolsSDK\DTOs\Discounted\PriceDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Price\Draft\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\TierDraft::class)) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Price\TierDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\TierDraft::class)) : parent::assignMember($name, $value),
             'validFrom' => is_string($value) ? $this->validFrom = $value : parent::assignMember($name, $value),
             'validUntil' => is_string($value) ? $this->validUntil = $value : parent::assignMember($name, $value),
             'value' => $value instanceof \stdClass ? $this->value = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),

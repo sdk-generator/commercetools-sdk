@@ -6,32 +6,6 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\ProductProjections\Search;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            '/text\\.[a-z]{2}(-[A-Z]{2})?/' => 'TextAZ2AZ2',
-            'expand' => 'expand',
-            'facet' => 'facet',
-            'filter' => 'filter',
-            'filter.facets' => 'filterFacets',
-            'filter.query' => 'filterQuery',
-            'fuzzy' => 'fuzzy',
-            'fuzzyLevel' => 'fuzzyLevel',
-            'limit' => 'limit',
-            'localeProjection' => 'localeProjection',
-            'markMatchingVariants' => 'markMatchingVariants',
-            'offset' => 'offset',
-            'priceChannel' => 'priceChannel',
-            'priceCountry' => 'priceCountry',
-            'priceCurrency' => 'priceCurrency',
-            'priceCustomerGroup' => 'priceCustomerGroup',
-            'priceCustomerGroupAssignments' => 'priceCustomerGroupAssignments',
-            'priceRecurrencePolicy' => 'priceRecurrencePolicy',
-            'sort' => 'sort',
-            'staged' => 'staged',
-            'storeProjection' => 'storeProjection',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         '/text\\.[a-z]{2}(-[A-Z]{2})?/' => 'multi',
         'expand' => 'multi',
@@ -42,17 +16,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'localeProjection' => 'multi',
         'priceCustomerGroupAssignments' => 'multi',
         'sort' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        '/text\\.[a-z]{2}(-[A-Z]{2})?/' => 'TextAZ2AZ2',
-        'filter.facets' => 'filterFacets',
-        'filter.query' => 'filterQuery',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'TextAZ2AZ2' => '/text\\.[a-z]{2}(-[A-Z]{2})?/',
-        'filterFacets' => 'filter.facets',
-        'filterQuery' => 'filter.query',
     ];
 
     protected const array VALIDATION = [
@@ -134,6 +97,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('/text\\.[a-z]{2}(-[A-Z]{2})?/')]
     public ?array $TextAZ2AZ2;
     /** @var list<string>|null */
     public ?array $expand;
@@ -142,8 +106,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     /** @var list<string>|null */
     public ?array $filter;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('filter.facets')]
     public ?array $filterFacets;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('filter.query')]
     public ?array $filterQuery;
     public ?bool $fuzzy;
     public ?int $fuzzyLevel {

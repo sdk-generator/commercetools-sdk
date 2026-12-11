@@ -18,15 +18,6 @@ final class Types extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
@@ -57,7 +48,7 @@ final class Types extends \CommercetoolsSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\CommercetoolsSDK\\Collections\\ByProjectKey\\McpServers\\Types\\Get\\McpServersTypesCollection',
+        'responseType' => '\\CommercetoolsSDK\\Collections\\McpServer\\TypeArray',
         'responseHeaders' => [
             200 => [
                 'X-DEPRECATION-NOTICE' => [
@@ -72,9 +63,9 @@ final class Types extends \CommercetoolsSDK\Client
      *
      * Returns the catalog of available [MCP Server types](ctp:api:type:McpServerType), each with its major versions and the tools you can enable for them.
      */
-    public function get(string $projectKey): \CommercetoolsSDK\Collections\ByProjectKey\McpServers\Types\Get\McpServersTypesCollection
+    public function get(string $projectKey): \CommercetoolsSDK\Collections\McpServer\TypeArray
     {
-        /** @var \CommercetoolsSDK\Collections\ByProjectKey\McpServers\Types\Get\McpServersTypesCollection $result */
+        /** @var \CommercetoolsSDK\Collections\McpServer\TypeArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: ['projectKey' => $projectKey]);
         return $result;
     }
@@ -90,15 +81,6 @@ final class Types extends \CommercetoolsSDK\Client
                     'view_mcp_servers:{projectKey}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

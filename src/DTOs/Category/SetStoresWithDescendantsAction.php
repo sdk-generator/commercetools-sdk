@@ -23,5 +23,5 @@ final class SetStoresWithDescendantsAction extends \CommercetoolsSDK\DTOs\Catego
      *
      * If the Category has a parent Category that is assigned to Stores and `stores` is empty, an [InvalidInput](ctp:api:type:InvalidInputError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
 }

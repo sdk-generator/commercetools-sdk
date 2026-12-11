@@ -11,12 +11,12 @@ final class ReferenceType extends \CommercetoolsSDK\DTOs\Attribute\Type
         'referenceTypeId',
     ];
 
-    public \CommercetoolsSDK\Enums\Attribute\ReferenceTypeId $referenceTypeId;
+    public \CommercetoolsSDK\Enums\ReferenceTypeId\AttributeEnum $referenceTypeId;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'referenceTypeId' => is_string($value) ? $this->referenceTypeId = \CommercetoolsSDK\Enums\Attribute\ReferenceTypeId::from($value) : parent::assignMember($name, $value),
+            'referenceTypeId' => is_string($value) ? $this->referenceTypeId = \CommercetoolsSDK\Enums\ReferenceTypeId\AttributeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

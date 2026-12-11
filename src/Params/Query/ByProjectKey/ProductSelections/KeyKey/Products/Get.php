@@ -6,16 +6,7 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\ProductSelections\KeyKey\Pr
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'sort' => 'sort',
-            'where' => 'where',
-            'withTotal' => 'withTotal',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

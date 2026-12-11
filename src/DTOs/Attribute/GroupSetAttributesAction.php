@@ -17,12 +17,12 @@ final class GroupSetAttributesAction extends \CommercetoolsSDK\DTOs\Attribute\Gr
     /**
      * New unique values to set.
      */
-    public \CommercetoolsSDK\Collections\Attribute\Group\AttributesCollection $attributes;
+    public \CommercetoolsSDK\Collections\Attribute\ReferenceArray $attributes;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Attribute\Group\AttributesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\Reference::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Attribute\ReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\Reference::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

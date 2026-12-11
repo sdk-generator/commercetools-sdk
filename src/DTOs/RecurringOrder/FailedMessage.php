@@ -31,7 +31,7 @@ final class FailedMessage extends \CommercetoolsSDK\DTOs\Message
     /**
      * Errors due to which the Order creation failed.
      */
-    public \CommercetoolsSDK\Collections\RecurringOrder\FailedMessage\ErrorsCollection $errors;
+    public \CommercetoolsSDK\Collections\RecurringOrder\FailureErrorArray $errors;
     /**
      * Date and time (UTC) when the Order creation attempt failed.
      * Format: date-time

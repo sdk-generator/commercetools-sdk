@@ -61,7 +61,7 @@ final class RecurringOrder extends \CommercetoolsSDK\DTOs\Base\Resource
      */
     public string $nextOrderAt;
     public \CommercetoolsSDK\DTOs\Order\Reference $originOrder;
-    public \CommercetoolsSDK\Enums\RecurringOrder\State $recurringOrderState;
+    public \CommercetoolsSDK\Enums\State\RecurringOrderEnum $recurringOrderState;
     /**
      * Date and time (UTC) when the RecurringOrder resumes creating Orders after being unpaused.
      * Format: date-time
@@ -87,7 +87,7 @@ final class RecurringOrder extends \CommercetoolsSDK\DTOs\Base\Resource
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'lastOrderAt' => is_string($value) ? $this->lastOrderAt = $value : parent::assignMember($name, $value),
             'nextOrderAt' => is_string($value) ? $this->nextOrderAt = $value : parent::assignMember($name, $value),
-            'recurringOrderState' => is_string($value) ? $this->recurringOrderState = \CommercetoolsSDK\Enums\RecurringOrder\State::from($value) : parent::assignMember($name, $value),
+            'recurringOrderState' => is_string($value) ? $this->recurringOrderState = \CommercetoolsSDK\Enums\State\RecurringOrderEnum::from($value) : parent::assignMember($name, $value),
             'resumesAt' => is_string($value) ? $this->resumesAt = $value : parent::assignMember($name, $value),
             'startsAt' => is_string($value) ? $this->startsAt = $value : parent::assignMember($name, $value),
             'store' => $value instanceof \stdClass ? $this->store = new \CommercetoolsSDK\DTOs\Store\KeyReference($value) : parent::assignMember($name, $value),

@@ -30,7 +30,7 @@ final class Type extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Defines Custom Fields.
      */
-    public \CommercetoolsSDK\Collections\Type\FieldDefinitionsCollection $fieldDefinitions;
+    public \CommercetoolsSDK\Collections\Field\DefinitionArray $fieldDefinitions;
     /**
      * User-defined unique identifier of the Type.
      */
@@ -45,12 +45,12 @@ final class Type extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Resources and/or data types for which the Type is defined.
      */
-    public \CommercetoolsSDK\Collections\Type\TypeIdsCollection $resourceTypeIds;
+    public \CommercetoolsSDK\Collections\TypeIdEnumArray $resourceTypeIds;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'fieldDefinitions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->fieldDefinitions = new \CommercetoolsSDK\Collections\Type\FieldDefinitionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Field\Definition::class)) : parent::assignMember($name, $value),
+            'fieldDefinitions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->fieldDefinitions = new \CommercetoolsSDK\Collections\Field\DefinitionArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Field\Definition::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

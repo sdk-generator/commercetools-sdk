@@ -20,7 +20,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      * Line Items or Custom Line Items to deliver.
      * It can also be specified individually for each [Parcel](ctp:api:type:Parcel).
      */
-    public \CommercetoolsSDK\Collections\Delivery\ItemsCollection $items;
+    public \CommercetoolsSDK\Collections\Delivery\ItemArray $items;
     /**
      * User-defined identifier of the Delivery. Must be unique among Deliveries in the Order.
      */
@@ -33,15 +33,15 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Information regarding the appearance, content, and shipment of a parcel.
      */
-    public \CommercetoolsSDK\Collections\Delivery\Draft\ParcelsCollection $parcels;
+    public \CommercetoolsSDK\Collections\Parcel\DraftArray $parcels;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'parcels' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->parcels = new \CommercetoolsSDK\Collections\Delivery\Draft\ParcelsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Parcel\Draft::class)) : parent::assignMember($name, $value),
+            'parcels' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->parcels = new \CommercetoolsSDK\Collections\Parcel\DraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Parcel\Draft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

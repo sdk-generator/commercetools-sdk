@@ -14,12 +14,12 @@ final class ChangePriceRoundingModeAction extends \CommercetoolsSDK\DTOs\Project
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\RoundingMode $priceRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $priceRoundingMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingMode::from($value) : parent::assignMember($name, $value),
+            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -19,14 +19,14 @@ final class ChangeCustomLineItemPriceModeAction extends \CommercetoolsSDK\DTOs\C
      * `key` of the [CustomLineItem](ctp:api:type:CustomLineItem) to update. Either `customLineItemId` or `customLineItemKey` is required.
      */
     public string $customLineItemKey;
-    public \CommercetoolsSDK\Enums\Custom\LineItemPriceMode $mode;
+    public \CommercetoolsSDK\Enums\LineItemPriceModeEnum $mode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'customLineItemId' => is_string($value) ? $this->customLineItemId = $value : parent::assignMember($name, $value),
             'customLineItemKey' => is_string($value) ? $this->customLineItemKey = $value : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\Custom\LineItemPriceMode::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\LineItemPriceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

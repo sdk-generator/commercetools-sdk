@@ -6,11 +6,7 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\Extensions;
 
 final class Head extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'where' => 'where',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'where' => 'multi',

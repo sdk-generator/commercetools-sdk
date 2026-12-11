@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\PathParams\ByProjectKey\Zones;
 
-final class ByID extends \SDKGenerator\Runtime\DTO
+final class ByID extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'ID',
         'projectKey',
     ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'ID' => 'ID',
-            'projectKey' => 'projectKey',
-        ],
-        'query' => [],
-        'header' => [],
-    ];
 
     public string $ID;
     public string $projectKey;
+
+    public function __construct(string $ID, string $projectKey)
+    {
+        $this->ID = $ID;
+        $this->projectKey = $projectKey;
+        $this->validateLevel('request');
+    }
 }

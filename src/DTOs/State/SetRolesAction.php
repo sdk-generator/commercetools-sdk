@@ -21,5 +21,5 @@ final class SetRolesAction extends \CommercetoolsSDK\DTOs\State\UpdateAction
      *
      * Set to an empty array to remove any existing value.
      */
-    public \CommercetoolsSDK\Collections\State\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\StateEnumArray $roles;
 }

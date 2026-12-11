@@ -31,11 +31,11 @@ final class ItemsUpdatedMessage extends \CommercetoolsSDK\DTOs\Message
     /**
      * [Delivery Items](ctp:api:type:DeliveryItem) after the [Set Parcel Items](ctp:api:type:OrderSetParcelItemsAction) update action.
      */
-    public \CommercetoolsSDK\Collections\Delivery\ItemsCollection $items;
+    public \CommercetoolsSDK\Collections\Delivery\ItemArray $items;
     /**
      * [Delivery Items](ctp:api:type:DeliveryItem) before the [Set Parcel Items](ctp:api:type:OrderSetParcelItemsAction) update action.
      */
-    public \CommercetoolsSDK\Collections\Delivery\ItemsCollection $oldItems;
+    public \CommercetoolsSDK\Collections\Delivery\ItemArray $oldItems;
     /**
      * Unique identifier of the [Parcel](ctp:api:type:Parcel).
      */
@@ -49,8 +49,8 @@ final class ItemsUpdatedMessage extends \CommercetoolsSDK\DTOs\Message
     {
         match ($name) {
             'deliveryId' => is_string($value) ? $this->deliveryId = $value : parent::assignMember($name, $value),
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
-            'oldItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->oldItems = new \CommercetoolsSDK\Collections\Delivery\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
+            'oldItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->oldItems = new \CommercetoolsSDK\Collections\Delivery\ItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
             'parcelId' => is_string($value) ? $this->parcelId = $value : parent::assignMember($name, $value),
             'shippingKey' => is_string($value) ? $this->shippingKey = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

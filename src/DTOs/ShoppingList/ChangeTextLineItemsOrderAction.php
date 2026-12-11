@@ -17,12 +17,12 @@ final class ChangeTextLineItemsOrderAction extends \CommercetoolsSDK\DTOs\Shoppi
     /**
      * Must contain all existing [TextLineItem](ctp:api:type:TextLineItem) `id`s in the desired new order.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $textLineItemOrder;
+    public \TypedArray\StringArray $textLineItemOrder;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'textLineItemOrder' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->textLineItemOrder = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'textLineItemOrder' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->textLineItemOrder = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

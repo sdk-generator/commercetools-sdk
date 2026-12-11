@@ -42,7 +42,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Tax rates and subrates of states and countries.
      */
-    public \CommercetoolsSDK\Collections\TaxCategory\Draft\RatesCollection $rates;
+    public \CommercetoolsSDK\Collections\TaxRateDraftArray $rates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -50,7 +50,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->rates = new \CommercetoolsSDK\Collections\TaxCategory\Draft\RatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxRateDraft::class)) : parent::assignMember($name, $value),
+            'rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->rates = new \CommercetoolsSDK\Collections\TaxRateDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxRateDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

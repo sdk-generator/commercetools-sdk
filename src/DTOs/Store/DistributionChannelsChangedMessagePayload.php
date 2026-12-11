@@ -13,9 +13,9 @@ final class DistributionChannelsChangedMessagePayload extends \CommercetoolsSDK\
     /**
      * Product distribution Channels that have been added to the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $addedDistributionChannels;
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $addedDistributionChannels;
     /**
      * Product distribution Channels that have been removed from the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\DistributionChannelsCollection $removedDistributionChannels;
+    public \CommercetoolsSDK\Collections\Channel\ReferenceArray $removedDistributionChannels;
 }

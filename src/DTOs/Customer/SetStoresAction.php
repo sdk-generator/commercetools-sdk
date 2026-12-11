@@ -17,5 +17,5 @@ final class SetStoresAction extends \CommercetoolsSDK\DTOs\Customer\UpdateAction
     /**
      * ResourceIdentifier of the Stores to set.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
 }

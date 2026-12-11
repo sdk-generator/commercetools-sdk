@@ -20,15 +20,15 @@ final class ToolCustomization extends \SDKGenerator\Runtime\DTO
     /**
      * Overrides applied to individual parameters of the tool's input schema.
      */
-    public \CommercetoolsSDK\Collections\ToolCustomization\ParametersCollection $parameters;
-    public \CommercetoolsSDK\Enums\McpServer\Tool $tool;
+    public \CommercetoolsSDK\Collections\ParameterOverrideArray $parameters;
+    public \CommercetoolsSDK\Enums\ToolEnum $tool;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'parameters' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->parameters = new \CommercetoolsSDK\Collections\ToolCustomization\ParametersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ParameterOverride::class)) : parent::assignMember($name, $value),
-            'tool' => is_string($value) ? $this->tool = \CommercetoolsSDK\Enums\McpServer\Tool::from($value) : parent::assignMember($name, $value),
+            'parameters' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->parameters = new \CommercetoolsSDK\Collections\ParameterOverrideArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ParameterOverride::class)) : parent::assignMember($name, $value),
+            'tool' => is_string($value) ? $this->tool = \CommercetoolsSDK\Enums\ToolEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

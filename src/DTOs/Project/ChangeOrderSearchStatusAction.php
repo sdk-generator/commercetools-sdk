@@ -14,12 +14,12 @@ final class ChangeOrderSearchStatusAction extends \CommercetoolsSDK\DTOs\Project
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Order\SearchStatus $status;
+    public \CommercetoolsSDK\Enums\SearchStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Order\SearchStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\SearchStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

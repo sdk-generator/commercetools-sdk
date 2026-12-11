@@ -10,13 +10,8 @@ final class Head extends \SDKGenerator\Runtime\QueryParams
         'cartId',
         'country',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cartId' => 'cartId',
-            'country' => 'country',
-            'state' => 'state',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'country' => [

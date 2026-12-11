@@ -19,15 +19,6 @@ final class ActiveCart extends \CommercetoolsSDK\Client
                 ],
             ],
         ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            403 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            404 => null,
-            500 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Error\\Response',
@@ -100,15 +91,6 @@ final class ActiveCart extends \CommercetoolsSDK\Client
                     'anonymous_id:{id}',
                 ],
             ],
-        ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            404 => null,
-            500 => null,
-            502 => null,
-            503 => null,
         ],
         'errorResponses' => [
             400 => [

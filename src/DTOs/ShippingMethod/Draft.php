@@ -66,7 +66,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      * If the number of referenced Stores exceeds the [Stores per Shipping Method limit](/api/limits#shipping-methods), an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores {
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores {
         set {
             $this->assigning('stores', $value);
             $this->stores = $value;
@@ -76,7 +76,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Defines [ShippingRates](ctp:api:type:ShippingRate) (prices) for specific zones.
      */
-    public \CommercetoolsSDK\Collections\ShippingMethod\Draft\ZoneRatesCollection $zoneRates;
+    public \CommercetoolsSDK\Collections\Zone\RateDraftArray $zoneRates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -90,7 +90,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'predicate' => is_string($value) ? $this->predicate = $value : parent::assignMember($name, $value),
             'taxCategory' => $value instanceof \stdClass ? $this->taxCategory = new \CommercetoolsSDK\DTOs\TaxCategory\ResourceIdentifier($value) : parent::assignMember($name, $value),
-            'zoneRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->zoneRates = new \CommercetoolsSDK\Collections\ShippingMethod\Draft\ZoneRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Zone\RateDraft::class)) : parent::assignMember($name, $value),
+            'zoneRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->zoneRates = new \CommercetoolsSDK\Collections\Zone\RateDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Zone\RateDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

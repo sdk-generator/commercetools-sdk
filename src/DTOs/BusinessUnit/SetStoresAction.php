@@ -17,5 +17,5 @@ final class SetStoresAction extends \CommercetoolsSDK\DTOs\BusinessUnit\UpdateAc
     /**
      * [Stores](ctp:api:type:Store) to set. Overrides the current list of Stores.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
 }

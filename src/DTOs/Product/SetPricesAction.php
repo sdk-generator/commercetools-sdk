@@ -26,7 +26,7 @@ final class SetPricesAction extends \CommercetoolsSDK\DTOs\Product\UpdateAction
      *
      * If any two Embedded Prices in this array have overlapping validity periods within the same price scope, an [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError) error is returned. An Embedded Price without validity period does not conflict with an Embedded Price defined for a time period.
      */
-    public \CommercetoolsSDK\Collections\Product\AddVariantAction\PricesCollection $prices {
+    public \CommercetoolsSDK\Collections\Price\DraftArray $prices {
         set {
             $this->assigning('prices', $value);
             $this->prices = $value;
@@ -49,7 +49,7 @@ final class SetPricesAction extends \CommercetoolsSDK\DTOs\Product\UpdateAction
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\Product\AddVariantAction\PricesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\Draft::class)) : parent::assignMember($name, $value),
+            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\Price\DraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\Draft::class)) : parent::assignMember($name, $value),
             'sku' => is_string($value) ? $this->sku = $value : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             'variantId' => is_int($value) ? $this->variantId = $value : parent::assignMember($name, $value),

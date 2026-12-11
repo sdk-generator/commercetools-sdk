@@ -24,7 +24,7 @@ final class TermFacetResult extends \CommercetoolsSDK\DTOs\Facet\Result
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\TermFacetResultType $dataType;
+    public \CommercetoolsSDK\Enums\TermFacetResultTypeEnum $dataType;
     /**
      * Number of [ProductVariants](ctp:api:type:ProductVariant) that have no value for the specified [term facet expression](/api/projects/product-projection-search#term-facet-expression).
      * Format: int64
@@ -42,7 +42,7 @@ final class TermFacetResult extends \CommercetoolsSDK\DTOs\Facet\Result
      *
      * If the term facet expression specifies to count [Products](ctp:api:type:Product) through the `counting products` [extension](/projects/product-projection-search#counting-products), then facet terms are returned in a descending order of their `productCount`.
      */
-    public \CommercetoolsSDK\Collections\TermFacetResult\TermsCollection $terms {
+    public \CommercetoolsSDK\Collections\Facet\TermArray $terms {
         set {
             $this->assigning('terms', $value);
             $this->terms = $value;
@@ -60,10 +60,10 @@ final class TermFacetResult extends \CommercetoolsSDK\DTOs\Facet\Result
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'dataType' => is_string($value) ? $this->dataType = \CommercetoolsSDK\Enums\TermFacetResultType::from($value) : parent::assignMember($name, $value),
+            'dataType' => is_string($value) ? $this->dataType = \CommercetoolsSDK\Enums\TermFacetResultTypeEnum::from($value) : parent::assignMember($name, $value),
             'missing' => is_int($value) ? $this->missing = $value : parent::assignMember($name, $value),
             'other' => is_int($value) ? $this->other = $value : parent::assignMember($name, $value),
-            'terms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->terms = new \CommercetoolsSDK\Collections\TermFacetResult\TermsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Facet\Term::class)) : parent::assignMember($name, $value),
+            'terms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->terms = new \CommercetoolsSDK\Collections\Facet\TermArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Facet\Term::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

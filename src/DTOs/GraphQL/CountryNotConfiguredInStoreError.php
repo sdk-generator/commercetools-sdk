@@ -19,13 +19,13 @@ final class CountryNotConfiguredInStoreError extends \CommercetoolsSDK\DTOs\Grap
     /**
      * Countries configured for the Store.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $storeCountries;
+    public \CommercetoolsSDK\Collections\StoreCountriesArray $storeCountries;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'storeCountries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->storeCountries = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'storeCountries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CommercetoolsSDK\Collections\StoreCountriesArray::class, 'string')) !== null ? $this->storeCountries = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -11,12 +11,12 @@ final class ChangeTaxRoundingModeAction extends \CommercetoolsSDK\DTOs\Cart\Upda
         'taxRoundingMode',
     ];
 
-    public \CommercetoolsSDK\Enums\RoundingMode $taxRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $taxRoundingMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\RoundingMode::from($value) : parent::assignMember($name, $value),
+            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

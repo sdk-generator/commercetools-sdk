@@ -14,12 +14,12 @@ final class SetProductCatalogModelAction extends \CommercetoolsSDK\DTOs\Project\
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Product\CatalogModel $productCatalogModel;
+    public \CommercetoolsSDK\Enums\CatalogModelEnum $productCatalogModel;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'productCatalogModel' => is_string($value) ? $this->productCatalogModel = \CommercetoolsSDK\Enums\Product\CatalogModel::from($value) : parent::assignMember($name, $value),
+            'productCatalogModel' => is_string($value) ? $this->productCatalogModel = \CommercetoolsSDK\Enums\CatalogModelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

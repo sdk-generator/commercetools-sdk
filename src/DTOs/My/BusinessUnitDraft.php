@@ -23,12 +23,12 @@ class BusinessUnitDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Addresses used by the Business Unit.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection $addresses;
+    public \CommercetoolsSDK\Collections\Base\AddressArray $addresses;
     /**
      * Indexes of entries in `addresses` to set as billing addresses.
      * The `billingAddressIds` of the [Customer](ctp:api:type:Customer) will be replaced by these addresses.
      */
-    public \CommercetoolsSDK\Collections\IntegerCollection $billingAddresses;
+    public \TypedArray\IntegerArray $billingAddresses;
     /**
      * Email address of the Business Unit.
      */
@@ -59,22 +59,22 @@ class BusinessUnitDraft extends \SDKGenerator\Runtime\DTO
      * Indexes of entries in `addresses` to set as shipping addresses.
      * The `shippingAddressIds` of the [Customer](ctp:api:type:Customer) will be replaced by these addresses.
      */
-    public \CommercetoolsSDK\Collections\IntegerCollection $shippingAddresses;
-    public \CommercetoolsSDK\Enums\BusinessUnit\Type $unitType;
+    public \TypedArray\IntegerArray $shippingAddresses;
+    public \CommercetoolsSDK\Enums\Type\BusinessUnitEnum $unitType;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addresses = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
-            'billingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->billingAddresses = new \CommercetoolsSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addresses = new \CommercetoolsSDK\Collections\Base\AddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
+            'billingAddresses' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->billingAddresses = $list : parent::assignMember($name, $value),
             'contactEmail' => is_string($value) ? $this->contactEmail = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'defaultBillingAddress' => is_int($value) ? $this->defaultBillingAddress = $value : parent::assignMember($name, $value),
             'defaultShippingAddress' => is_int($value) ? $this->defaultShippingAddress = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'shippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->shippingAddresses = new \CommercetoolsSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
-            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\BusinessUnit\Type::from($value) : parent::assignMember($name, $value),
+            'shippingAddresses' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->shippingAddresses = $list : parent::assignMember($name, $value),
+            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\Type\BusinessUnitEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

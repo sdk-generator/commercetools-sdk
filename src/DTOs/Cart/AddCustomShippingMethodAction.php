@@ -18,7 +18,7 @@ final class AddCustomShippingMethodAction extends \CommercetoolsSDK\DTOs\Cart\Up
     /**
      * Deliveries to be shipped with the custom Shipping Method.
      */
-    public \CommercetoolsSDK\Collections\Cart\AddCustomShippingMethodAction\DeliveriesCollection $deliveries;
+    public \CommercetoolsSDK\Collections\Delivery\DraftArray $deliveries;
     public \CommercetoolsSDK\DTOs\External\TaxRateDraft $externalTaxRate;
     public \CommercetoolsSDK\DTOs\Base\Address $shippingAddress;
     /**
@@ -37,7 +37,7 @@ final class AddCustomShippingMethodAction extends \CommercetoolsSDK\DTOs\Cart\Up
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'deliveries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->deliveries = new \CommercetoolsSDK\Collections\Cart\AddCustomShippingMethodAction\DeliveriesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Draft::class)) : parent::assignMember($name, $value),
+            'deliveries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->deliveries = new \CommercetoolsSDK\Collections\Delivery\DraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Draft::class)) : parent::assignMember($name, $value),
             'externalTaxRate' => $value instanceof \stdClass ? $this->externalTaxRate = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
             'shippingAddress' => $value instanceof \stdClass ? $this->shippingAddress = new \CommercetoolsSDK\DTOs\Base\Address($value) : parent::assignMember($name, $value),
             'shippingKey' => is_string($value) ? $this->shippingKey = $value : parent::assignMember($name, $value),

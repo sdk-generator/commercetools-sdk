@@ -13,11 +13,11 @@ final class SearchProjectionParams extends \SDKGenerator\Runtime\DTO
      * Expands a `value` of type [Reference](ctp:api:type:Reference) in a [ProductProjection](ctp:api:type:ProductProjection).
      * In case the referenced object does not exist, the API returns the non-expanded reference.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $expand;
+    public \TypedArray\StringArray $expand;
     /**
      * Used for [locale-based projection](/api/projects/productProjections#locales).
      */
-    public \CommercetoolsSDK\Collections\StringCollection $localeProjection;
+    public \TypedArray\StringArray $localeProjection;
     /**
      * `id` of an existing [Channel](ctp:api:type:Channel) used for [Product price selection](/api/projects/productProjections#product-price-selection). It can be used only *in conjunction with* the `priceCurrency` parameter.
      */
@@ -37,7 +37,7 @@ final class SearchProjectionParams extends \SDKGenerator\Runtime\DTO
     /**
      * IDs of existing [CustomerGroups](ctp:api:type:CustomerGroup) used for [Product price selection](/api/projects/productProjections#product-price-selection), when using [multiple Customer Groups](/api/customers-apis-overview#customer-group-assignments). It can be used only *in conjunction with* the `priceCurrency` parameter.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $priceCustomerGroupAssignments;
+    public \TypedArray\StringArray $priceCustomerGroupAssignments;
     /**
      * Whether to retrieve the [staged](/api/projects/productProjections#current--staged) Product Projection
      */
@@ -57,13 +57,13 @@ final class SearchProjectionParams extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'localeProjection' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->localeProjection = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'expand' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->expand = $list : parent::assignMember($name, $value),
+            'localeProjection' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->localeProjection = $list : parent::assignMember($name, $value),
             'priceChannel' => is_string($value) ? $this->priceChannel = $value : parent::assignMember($name, $value),
             'priceCountry' => is_string($value) ? $this->priceCountry = $value : parent::assignMember($name, $value),
             'priceCurrency' => is_string($value) ? $this->priceCurrency = $value : parent::assignMember($name, $value),
             'priceCustomerGroup' => is_string($value) ? $this->priceCustomerGroup = $value : parent::assignMember($name, $value),
-            'priceCustomerGroupAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->priceCustomerGroupAssignments = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'priceCustomerGroupAssignments' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->priceCustomerGroupAssignments = $list : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             'storeProjection' => is_string($value) ? $this->storeProjection = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

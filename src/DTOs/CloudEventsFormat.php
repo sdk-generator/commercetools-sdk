@@ -11,12 +11,12 @@ final class CloudEventsFormat extends \CommercetoolsSDK\DTOs\Delivery\Format
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\CloudEventsFormat\EventsVersionEnum $cloudEventsVersion;
+    public \CommercetoolsSDK\Enums\CloudEventsVersionEnum $cloudEventsVersion;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'cloudEventsVersion' => is_string($value) ? $this->cloudEventsVersion = \CommercetoolsSDK\Enums\CloudEventsFormat\EventsVersionEnum::from($value) : parent::assignMember($name, $value),
+            'cloudEventsVersion' => is_string($value) ? $this->cloudEventsVersion = \CommercetoolsSDK\Enums\CloudEventsVersionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -17,12 +17,12 @@ final class ChangeAssetOrderAction extends \CommercetoolsSDK\DTOs\Category\Updat
     /**
      * New value to set. Must contain all Asset `id`s.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $assetOrder;
+    public \TypedArray\StringArray $assetOrder;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'assetOrder' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->assetOrder = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'assetOrder' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->assetOrder = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

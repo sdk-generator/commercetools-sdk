@@ -12,13 +12,13 @@ final class IndexingConfigurationValues extends \SDKGenerator\Runtime\DTO
      */
     public string $lastModifiedAt;
     public \CommercetoolsSDK\DTOs\LastModifiedBy $lastModifiedBy;
-    public \CommercetoolsSDK\Enums\Search\IndexingConfigurationStatus $status;
+    public \CommercetoolsSDK\Enums\IndexingConfigurationStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'lastModifiedAt' => is_string($value) ? $this->lastModifiedAt = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Search\IndexingConfigurationStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\IndexingConfigurationStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

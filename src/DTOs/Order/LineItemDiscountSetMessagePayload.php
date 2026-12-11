@@ -17,7 +17,7 @@ final class LineItemDiscountSetMessagePayload extends \CommercetoolsSDK\DTOs\Mes
     /**
      * Array of [DiscountedLineItemPriceForQuantity](ctp:api:type:DiscountedLineItemPriceForQuantity) after the Discount recalculation.
      */
-    public \CommercetoolsSDK\Collections\Custom\LineItem\PerQuantityCollection $discountedPricePerQuantity;
+    public \CommercetoolsSDK\Collections\Discounted\LineItemPriceForQuantityArray $discountedPricePerQuantity;
     /**
      * Unique identifier for the [Line Item](ctp:api:type:LineItem).
      */
@@ -31,17 +31,17 @@ final class LineItemDiscountSetMessagePayload extends \CommercetoolsSDK\DTOs\Mes
      * Total taxed prices based on the quantity of Line Item assigned to each [Shipping Method](ctp:api:type:ShippingMethod). Only applicable for Carts with `Multiple` [ShippingMode](ctp:api:type:ShippingMode).
      * Automatically set after `perMethodTaxRate` is set.
      */
-    public \CommercetoolsSDK\Collections\Custom\LineItem\PricePortionsCollection $taxedPricePortions;
+    public \CommercetoolsSDK\Collections\Method\TaxedPriceArray $taxedPricePortions;
     public \CommercetoolsSDK\DTOs\CentPrecisionMoney $totalPrice;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'discountedPricePerQuantity' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->discountedPricePerQuantity = new \CommercetoolsSDK\Collections\Custom\LineItem\PerQuantityCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Discounted\LineItemPriceForQuantity::class)) : parent::assignMember($name, $value),
+            'discountedPricePerQuantity' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->discountedPricePerQuantity = new \CommercetoolsSDK\Collections\Discounted\LineItemPriceForQuantityArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Discounted\LineItemPriceForQuantity::class)) : parent::assignMember($name, $value),
             'lineItemId' => is_string($value) ? $this->lineItemId = $value : parent::assignMember($name, $value),
             'lineItemKey' => is_string($value) ? $this->lineItemKey = $value : parent::assignMember($name, $value),
             'taxedPrice' => $value instanceof \stdClass ? $this->taxedPrice = new \CommercetoolsSDK\DTOs\Taxed\ItemPrice($value) : parent::assignMember($name, $value),
-            'taxedPricePortions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxedPricePortions = new \CommercetoolsSDK\Collections\Custom\LineItem\PricePortionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Method\TaxedPrice::class)) : parent::assignMember($name, $value),
+            'taxedPricePortions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxedPricePortions = new \CommercetoolsSDK\Collections\Method\TaxedPriceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Method\TaxedPrice::class)) : parent::assignMember($name, $value),
             'totalPrice' => $value instanceof \stdClass ? $this->totalPrice = new \CommercetoolsSDK\DTOs\CentPrecisionMoney($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

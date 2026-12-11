@@ -12,12 +12,12 @@ final class CodeInfo extends \SDKGenerator\Runtime\DTO
     ];
 
     public \CommercetoolsSDK\DTOs\Discount\CodeReference $discountCode;
-    public \CommercetoolsSDK\Enums\Discount\CodeState $state;
+    public \CommercetoolsSDK\Enums\CodeStateEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\Discount\CodeState::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\CodeStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -8,18 +8,11 @@ final class ChangeParentAction extends \CommercetoolsSDK\DTOs\Category\UpdateAct
 {
     public const array REQUIRED_FIELDS = [
         'action',
-        'parent_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'parent' => 'parent_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'parent_' => 'parent',
+        'parent',
     ];
 
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\DTOs\Category\ResourceIdentifier $parent_;
+    public \CommercetoolsSDK\DTOs\Category\ResourceIdentifier $parent;
 }

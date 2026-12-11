@@ -14,7 +14,7 @@ final class GroupUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the AttributeGroup.
      */
-    public \CommercetoolsSDK\Collections\Attribute\GroupUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Attribute\GroupUpdateActionArray $actions;
     /**
      * Expected version of the AttributeGroup on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

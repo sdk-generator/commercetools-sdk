@@ -33,7 +33,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Results for [facets](/api/projects/product-search#facets) when requested.
      */
-    public \CommercetoolsSDK\Collections\Product\PagedSearch\Response\FacetsCollection $facets;
+    public \CommercetoolsSDK\Collections\Product\SearchFacetResultArray $facets;
     /**
      * Number of [results requested](/api/general-concepts#limit).
      * Format: int32
@@ -57,7 +57,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Search result containing the Products matching the search query.
      */
-    public \CommercetoolsSDK\Collections\Product\PagedSearch\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Product\SearchResultArray $results;
     /**
      * Total number of results matching the query.
      * Format: int64
@@ -72,10 +72,10 @@ final class Response extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'facets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->facets = new \CommercetoolsSDK\Collections\Product\PagedSearch\Response\FacetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchFacetResult::class)) : parent::assignMember($name, $value),
+            'facets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->facets = new \CommercetoolsSDK\Collections\Product\SearchFacetResultArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchFacetResult::class)) : parent::assignMember($name, $value),
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Product\PagedSearch\Response\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchResult::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Product\SearchResultArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchResult::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

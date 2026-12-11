@@ -54,11 +54,11 @@ final class TaxRateDraft extends \SDKGenerator\Runtime\DTO
      * Used when the total tax is a combination of multiple taxes (for example, local, state/provincial, and/or federal taxes). The total of all subrates must equal the TaxRate `amount`.
      * These subrates are used to calculate the `taxPortions` field of a [Cart](ctp:api:type:Cart) or [Order](ctp:api:type:Order) and the `taxedPrice` field of [LineItems](ctp:api:type:LineItem), [CustomLineItems](ctp:api:type:CustomLineItem), and [ShippingInfos](ctp:api:type:ShippingInfo).
      */
-    public \CommercetoolsSDK\Collections\External\TaxRateDraft\SubRatesCollection $subRates;
+    public \CommercetoolsSDK\Collections\SubRateArray $subRates;
     /**
      * Determines whether the `taxRoundingMode` of the Cart or Order is applied to the net price or the tax amount when `includedInPrice` is `true`. The field is ignored if `includedInPrice` is `false`.
      */
-    public \CommercetoolsSDK\Enums\External\TaxRateDraft\RoundingTargetEnum $taxRoundingTarget;
+    public \CommercetoolsSDK\Enums\TaxRoundingTargetEnum $taxRoundingTarget;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -68,8 +68,8 @@ final class TaxRateDraft extends \SDKGenerator\Runtime\DTO
             'includedInPrice' => is_bool($value) ? $this->includedInPrice = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'subRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subRates = new \CommercetoolsSDK\Collections\External\TaxRateDraft\SubRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\SubRate::class)) : parent::assignMember($name, $value),
-            'taxRoundingTarget' => is_string($value) ? $this->taxRoundingTarget = \CommercetoolsSDK\Enums\External\TaxRateDraft\RoundingTargetEnum::from($value) : parent::assignMember($name, $value),
+            'subRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subRates = new \CommercetoolsSDK\Collections\SubRateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\SubRate::class)) : parent::assignMember($name, $value),
+            'taxRoundingTarget' => is_string($value) ? $this->taxRoundingTarget = \CommercetoolsSDK\Enums\TaxRoundingTargetEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

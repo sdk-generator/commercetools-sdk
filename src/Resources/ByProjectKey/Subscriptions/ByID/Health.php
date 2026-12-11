@@ -14,10 +14,6 @@ final class Health extends \CommercetoolsSDK\Client
                 'oauth_2_0' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            503 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => null,

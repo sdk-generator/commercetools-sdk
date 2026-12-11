@@ -11,12 +11,12 @@ final class MaxResourceLimitExceededError extends \CommercetoolsSDK\DTOs\GraphQL
         'exceededResource',
     ];
 
-    public \CommercetoolsSDK\Enums\ReferenceTypeId $exceededResource;
+    public \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum $exceededResource;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'exceededResource' => is_string($value) ? $this->exceededResource = \CommercetoolsSDK\Enums\ReferenceTypeId::from($value) : parent::assignMember($name, $value),
+            'exceededResource' => is_string($value) ? $this->exceededResource = \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

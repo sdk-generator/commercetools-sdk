@@ -17,12 +17,12 @@ final class ChangeCurrenciesAction extends \CommercetoolsSDK\DTOs\Project\Update
     /**
      * New value to set. Must not be empty.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $currencies;
+    public \CommercetoolsSDK\Collections\CurrenciesArray $currencies;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'currencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->currencies = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CommercetoolsSDK\Collections\CurrenciesArray::class, 'string')) !== null ? $this->currencies = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

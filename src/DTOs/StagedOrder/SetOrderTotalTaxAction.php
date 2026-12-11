@@ -17,13 +17,13 @@ final class SetOrderTotalTaxAction extends \CommercetoolsSDK\DTOs\StagedOrder\Up
     /**
      * Value to set.
      */
-    public \CommercetoolsSDK\Collections\Cart\SetCartTotalTaxAction\TaxPortionsCollection $externalTaxPortions;
+    public \CommercetoolsSDK\Collections\TaxPortionDraftArray $externalTaxPortions;
     public \CommercetoolsSDK\DTOs\Money $externalTotalGross;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'externalTaxPortions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->externalTaxPortions = new \CommercetoolsSDK\Collections\Cart\SetCartTotalTaxAction\TaxPortionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxPortionDraft::class)) : parent::assignMember($name, $value),
+            'externalTaxPortions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->externalTaxPortions = new \CommercetoolsSDK\Collections\TaxPortionDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxPortionDraft::class)) : parent::assignMember($name, $value),
             'externalTotalGross' => $value instanceof \stdClass ? $this->externalTotalGross = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

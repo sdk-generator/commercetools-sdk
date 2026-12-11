@@ -8,14 +8,7 @@ final class PriceFunction extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'currencyCode',
-        'function_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'function' => 'function_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'function_' => 'function',
+        'function',
     ];
 
     /**
@@ -27,13 +20,13 @@ final class PriceFunction extends \SDKGenerator\Runtime\DTO
      *
      * For example, to charge $1.99 for a score of `1`, $3.99 for a score of `2`, \$5.99 for a score of `3` and onwards, the function is: `(200 * x) - 1)`. To charge $4.50, $6.00, and \$7.50 for express shipping, the function is: `(150 * x) + 300`.
      */
-    public string $function_;
+    public string $function;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'currencyCode' => is_string($value) ? $this->currencyCode = $value : parent::assignMember($name, $value),
-            'function' => is_string($value) ? $this->function_ = $value : parent::assignMember($name, $value),
+            'function' => is_string($value) ? $this->function = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

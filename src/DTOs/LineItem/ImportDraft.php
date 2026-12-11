@@ -26,7 +26,7 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
 
     public \CommercetoolsSDK\DTOs\Custom\FieldsDraft $custom;
     public \CommercetoolsSDK\DTOs\Channel\ResourceIdentifier $distributionChannel;
-    public \CommercetoolsSDK\Enums\InventoryMode $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * User-defined identifier of the Line Item. Must be unique among Line Items in the Order.
      */
@@ -53,7 +53,7 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
     /**
      * States of the Line Item.
      */
-    public \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection $state;
+    public \CommercetoolsSDK\Collections\ItemStateArray $state;
     public \CommercetoolsSDK\DTOs\Channel\ResourceIdentifier $supplyChannel;
     public \CommercetoolsSDK\DTOs\TaxRate $taxRate;
     public \CommercetoolsSDK\DTOs\Taxed\PriceDraft $taxedPrice;
@@ -63,13 +63,13 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryMode::from($value) : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'price' => $value instanceof \stdClass ? $this->price = new \CommercetoolsSDK\DTOs\Price\Draft($value) : parent::assignMember($name, $value),
             'productId' => is_string($value) ? $this->productId = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'shippingDetails' => $value instanceof \stdClass ? $this->shippingDetails = new \CommercetoolsSDK\DTOs\ItemShipping\DetailsDraft($value) : parent::assignMember($name, $value),
-            'state' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->state = new \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
+            'state' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->state = new \CommercetoolsSDK\Collections\ItemStateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
             'taxRate' => $value instanceof \stdClass ? $this->taxRate = new \CommercetoolsSDK\DTOs\TaxRate($value) : parent::assignMember($name, $value),
             'taxedPrice' => $value instanceof \stdClass ? $this->taxedPrice = new \CommercetoolsSDK\DTOs\Taxed\PriceDraft($value) : parent::assignMember($name, $value),
             'variant' => $value instanceof \stdClass ? $this->variant = new \CommercetoolsSDK\DTOs\Product\VariantImportDraft($value) : parent::assignMember($name, $value),

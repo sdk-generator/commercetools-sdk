@@ -27,7 +27,7 @@ final class TransactionDraft extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $timestamp;
-    public \CommercetoolsSDK\Enums\Transaction\Type $type;
+    public \CommercetoolsSDK\Enums\Type\TransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -37,7 +37,7 @@ final class TransactionDraft extends \SDKGenerator\Runtime\DTO
             'interactionId' => is_string($value) ? $this->interactionId = $value : parent::assignMember($name, $value),
             'interfaceId' => is_string($value) ? $this->interfaceId = $value : parent::assignMember($name, $value),
             'timestamp' => is_string($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Transaction\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\TransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

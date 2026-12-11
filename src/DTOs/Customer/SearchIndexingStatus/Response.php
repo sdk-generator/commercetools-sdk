@@ -37,7 +37,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
      */
     public string $startedAt;
     public \CommercetoolsSDK\DTOs\Customer\IndexingProgress $states;
-    public \CommercetoolsSDK\Enums\Customer\IndexingStatus $status;
+    public \CommercetoolsSDK\Enums\IndexingStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -46,7 +46,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'retryCount' => is_int($value) ? $this->retryCount = $value : parent::assignMember($name, $value),
             'startedAt' => is_string($value) ? $this->startedAt = $value : parent::assignMember($name, $value),
             'states' => $value instanceof \stdClass ? $this->states = new \CommercetoolsSDK\DTOs\Customer\IndexingProgress($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Customer\IndexingStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\IndexingStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -24,5 +24,5 @@ final class PermissionsSetMessage extends \CommercetoolsSDK\DTOs\Message
     /**
      * Permission assigned to the AssociateRole.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 }

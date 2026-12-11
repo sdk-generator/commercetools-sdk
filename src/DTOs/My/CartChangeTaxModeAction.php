@@ -14,12 +14,12 @@ final class CartChangeTaxModeAction extends \CommercetoolsSDK\DTOs\My\CartUpdate
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\TaxMode $taxMode;
+    public \CommercetoolsSDK\Enums\TaxModeEnum $taxMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\TaxMode::from($value) : parent::assignMember($name, $value),
+            'taxMode' => is_string($value) ? $this->taxMode = \CommercetoolsSDK\Enums\TaxModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

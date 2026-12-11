@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [ProductTailoring](ctp:api:type:ProductTailoring) list matching the query.
      */
-    public \CommercetoolsSDK\Collections\Product\TailoringPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Product\TailoringArray $results;
     /**
      * Total number of results matching the query.
      * Present only when the `withTotal` query parameter is set to `true`.

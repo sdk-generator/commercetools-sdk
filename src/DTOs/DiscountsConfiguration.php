@@ -13,12 +13,12 @@ final class DiscountsConfiguration extends \SDKGenerator\Runtime\DTO
         'discountCombinationMode',
     ];
 
-    public \CommercetoolsSDK\Enums\Discount\CombinationMode $discountCombinationMode;
+    public \CommercetoolsSDK\Enums\CombinationModeEnum $discountCombinationMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'discountCombinationMode' => is_string($value) ? $this->discountCombinationMode = \CommercetoolsSDK\Enums\Discount\CombinationMode::from($value) : parent::assignMember($name, $value),
+            'discountCombinationMode' => is_string($value) ? $this->discountCombinationMode = \CommercetoolsSDK\Enums\CombinationModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }
