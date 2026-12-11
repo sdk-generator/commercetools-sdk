@@ -7,15 +7,8 @@ namespace CommercetoolsSDK\DTOs\Search;
 final class AndExpression extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
-        'and_',
+        'and',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'and' => 'and_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'and_' => 'and',
-    ];
-
-    public \CommercetoolsSDK\Collections\Search\AndExpression\AndCollection $and_;
+    public \CommercetoolsSDK\Collections\AndArray $and;
 }

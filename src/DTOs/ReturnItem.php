@@ -62,13 +62,13 @@ class ReturnItem extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $lastModifiedAt;
-    public \CommercetoolsSDK\Enums\ReturnPaymentState $paymentState;
+    public \CommercetoolsSDK\Enums\ReturnPaymentStateEnum $paymentState;
     /**
      * Quantity of Line Items or Custom Line Items returned.
      * Format: int64
      */
     public int $quantity;
-    public \CommercetoolsSDK\Enums\ReturnShipmentState $shipmentState;
+    public \CommercetoolsSDK\Enums\ReturnShipmentStateEnum $shipmentState;
     public string $type;
 
     protected function assignMember(string $name, mixed $value): void
@@ -80,9 +80,9 @@ class ReturnItem extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'lastModifiedAt' => is_string($value) ? $this->lastModifiedAt = $value : parent::assignMember($name, $value),
-            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\ReturnPaymentState::from($value) : parent::assignMember($name, $value),
+            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\ReturnPaymentStateEnum::from($value) : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentState::from($value) : parent::assignMember($name, $value),
+            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -29,7 +29,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
     /**
      * Financial transactions of the Payment. Each Transaction has a [TransactionType](ctp:api:type:TransactionType) and a [TransactionState](ctp:api:type:TransactionState).
      */
-    public \CommercetoolsSDK\Collections\My\Payment\TransactionsCollection $transactions;
+    public \CommercetoolsSDK\Collections\TransactionArray $transactions;
     /**
      * Current version of the Payment.
      * Format: int64
@@ -44,7 +44,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'paymentMethodInfo' => $value instanceof \stdClass ? $this->paymentMethodInfo = new \CommercetoolsSDK\DTOs\Payment\MethodInfo($value) : parent::assignMember($name, $value),
-            'transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->transactions = new \CommercetoolsSDK\Collections\My\Payment\TransactionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Transaction::class)) : parent::assignMember($name, $value),
+            'transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->transactions = new \CommercetoolsSDK\Collections\TransactionArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Transaction::class)) : parent::assignMember($name, $value),
             'version' => is_int($value) ? $this->version = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

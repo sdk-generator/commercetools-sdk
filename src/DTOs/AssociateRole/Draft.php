@@ -39,7 +39,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * List of Permissions for the AssociateRole.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 
     protected function assignMember(string $name, mixed $value): void
     {

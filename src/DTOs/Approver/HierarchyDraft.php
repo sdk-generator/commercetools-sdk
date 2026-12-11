@@ -23,7 +23,7 @@ final class HierarchyDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Nested conjunctions representing tiers of approvers in a hierarchy.
      */
-    public \CommercetoolsSDK\Collections\Approver\HierarchyDraft\TiersCollection $tiers {
+    public \CommercetoolsSDK\Collections\Approver\ConjunctionDraftArray $tiers {
         set {
             $this->assigning('tiers', $value);
             $this->tiers = $value;
@@ -33,7 +33,7 @@ final class HierarchyDraft extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Approver\HierarchyDraft\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Approver\ConjunctionDraft::class)) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Approver\ConjunctionDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Approver\ConjunctionDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,7 +21,7 @@ final class ApplicableRecurrencePolicies extends \CommercetoolsSDK\DTOs\Recurrin
     /**
      * Recurrence Policies for which the Cart Discount is valid.
      */
-    public \CommercetoolsSDK\Collections\ApplicableRecurrencePolicies\RecurrencePoliciesCollection $recurrencePolicies {
+    public \CommercetoolsSDK\Collections\RecurrencePolicy\ReferenceArray $recurrencePolicies {
         set {
             $this->assigning('recurrencePolicies', $value);
             $this->recurrencePolicies = $value;

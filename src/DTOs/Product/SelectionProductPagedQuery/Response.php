@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * References to Products that are assigned to the ProductSelection.
      */
-    public \CommercetoolsSDK\Collections\Product\SelectionProductPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\AssignedProduct\ReferenceArray $results;
     /**
      * Total number of results matching the query.
      * Present only when the `withTotal` query parameter is set to `true`.
@@ -70,7 +70,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Product\SelectionProductPagedQuery\Response\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssignedProduct\Reference::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\AssignedProduct\ReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssignedProduct\Reference::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

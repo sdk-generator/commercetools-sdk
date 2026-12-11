@@ -16,22 +16,22 @@ final class JsonOutputFilteringMatcher extends \SDKGenerator\Runtime\DTO
     /**
      * Substrings to match against field names at any depth, for example `secret`. Matched case-insensitively.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $fieldNameContains;
+    public \TypedArray\StringArray $fieldNameContains;
     /**
      * Exact field names to match at any depth, for example `password`. Matched case-sensitively.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $fieldNames;
+    public \TypedArray\StringArray $fieldNames;
     /**
      * Exact dotted paths to match, for example `customer.password`. Matched case-sensitively.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $fieldPaths;
+    public \TypedArray\StringArray $fieldPaths;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'fieldNameContains' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->fieldNameContains = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'fieldNames' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->fieldNames = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'fieldPaths' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->fieldPaths = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'fieldNameContains' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->fieldNameContains = $list : parent::assignMember($name, $value),
+            'fieldNames' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->fieldNames = $list : parent::assignMember($name, $value),
+            'fieldPaths' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->fieldPaths = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -25,7 +25,7 @@ final class SetAssetTagsAction extends \CommercetoolsSDK\DTOs\Variant\UpdateActi
     /**
      * Keywords for categorizing and organizing Assets.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $tags;
+    public \TypedArray\StringArray $tags;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -33,7 +33,7 @@ final class SetAssetTagsAction extends \CommercetoolsSDK\DTOs\Variant\UpdateActi
             'assetId' => is_string($value) ? $this->assetId = $value : parent::assignMember($name, $value),
             'assetKey' => is_string($value) ? $this->assetKey = $value : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
-            'tags' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->tags = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'tags' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->tags = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

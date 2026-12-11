@@ -11,14 +11,14 @@ final class Input extends \SDKGenerator\Runtime\DTO
         'resource',
     ];
 
-    public \CommercetoolsSDK\Enums\Extension\Action $action;
+    public \CommercetoolsSDK\Enums\ActionEnum $action;
     public \CommercetoolsSDK\DTOs\Reference $oldResource;
     public \CommercetoolsSDK\DTOs\Reference $resource;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'action' => is_string($value) ? $this->action = \CommercetoolsSDK\Enums\Extension\Action::from($value) : parent::assignMember($name, $value),
+            'action' => is_string($value) ? $this->action = \CommercetoolsSDK\Enums\ActionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

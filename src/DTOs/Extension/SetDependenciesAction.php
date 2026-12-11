@@ -23,7 +23,7 @@ final class SetDependenciesAction extends \CommercetoolsSDK\DTOs\Extension\Updat
     /**
      * Extensions this Extension depends on, identified by `id` or `key`. Set to an empty array to remove all dependencies. Maximum 5 entries.
      */
-    public \CommercetoolsSDK\Collections\Extension\Draft\DependenciesCollection $dependencies {
+    public \CommercetoolsSDK\Collections\Extension\ResourceIdentifierArray $dependencies {
         set {
             $this->assigning('dependencies', $value);
             $this->dependencies = $value;

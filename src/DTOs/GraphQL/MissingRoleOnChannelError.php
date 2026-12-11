@@ -12,12 +12,12 @@ final class MissingRoleOnChannelError extends \CommercetoolsSDK\DTOs\GraphQL\Err
     ];
 
     public \CommercetoolsSDK\DTOs\Channel\ResourceIdentifier $channel;
-    public \CommercetoolsSDK\Enums\Channel\RoleEnum $missingRole;
+    public \CommercetoolsSDK\Enums\Role\ChannelEnum $missingRole;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'missingRole' => is_string($value) ? $this->missingRole = \CommercetoolsSDK\Enums\Channel\RoleEnum::from($value) : parent::assignMember($name, $value),
+            'missingRole' => is_string($value) ? $this->missingRole = \CommercetoolsSDK\Enums\Role\ChannelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

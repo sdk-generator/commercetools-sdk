@@ -14,12 +14,12 @@ final class ChangeApprovalRuleModeAction extends \CommercetoolsSDK\DTOs\Business
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode $approvalRuleMode;
+    public \CommercetoolsSDK\Enums\ApprovalRuleModeEnum $approvalRuleMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode::from($value) : parent::assignMember($name, $value),
+            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\ApprovalRuleModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

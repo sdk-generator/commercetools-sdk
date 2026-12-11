@@ -28,11 +28,11 @@ final class DefinitionDraft extends \SDKGenerator\Runtime\DTO
      * Specifies how an Attribute or a combination of Attributes should be validated across all variants of a Product.
      * If the Attribute is defined at Product level, then `attributeConstraint` must be `None`. Otherwise, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\AttributeConstraintEnum $attributeConstraint;
+    public \CommercetoolsSDK\Enums\ConstraintEnum $attributeConstraint;
     /**
      * Provides a visual representation directive for values of this Attribute (only relevant for [AttributeTextType](ctp:api:type:AttributeTextType) and [AttributeLocalizableTextType](ctp:api:type:AttributeLocalizableTextType)).
      */
-    public \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\InputHintEnum $inputHint;
+    public \CommercetoolsSDK\Enums\InputHintEnum $inputHint;
     public \CommercetoolsSDK\DTOs\LocalizedString $inputTip;
     /**
      * Whether the Attribute is required to have a value on a [ProductVariant](ctp:api:type:ProductVariant).
@@ -54,7 +54,7 @@ final class DefinitionDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the Attribute is defined at the Product or Variant level.
      */
-    public \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\LevelEnum $level;
+    public \CommercetoolsSDK\Enums\LevelEnum $level;
     /**
      * User-defined name of the Attribute that must be unique within the ProductType.
      *
@@ -79,11 +79,11 @@ final class DefinitionDraft extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributeConstraint' => is_string($value) ? $this->attributeConstraint = \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\AttributeConstraintEnum::from($value) : parent::assignMember($name, $value),
-            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\InputHintEnum::from($value) : parent::assignMember($name, $value),
+            'attributeConstraint' => is_string($value) ? $this->attributeConstraint = \CommercetoolsSDK\Enums\ConstraintEnum::from($value) : parent::assignMember($name, $value),
+            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\InputHintEnum::from($value) : parent::assignMember($name, $value),
             'isRequired' => is_bool($value) ? $this->isRequired = $value : parent::assignMember($name, $value),
             'isSearchable' => is_bool($value) ? $this->isSearchable = $value : parent::assignMember($name, $value),
-            'level' => is_string($value) ? $this->level = \CommercetoolsSDK\Enums\Attribute\DefinitionDraft\LevelEnum::from($value) : parent::assignMember($name, $value),
+            'level' => is_string($value) ? $this->level = \CommercetoolsSDK\Enums\LevelEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'savedToLineItem' => is_bool($value) ? $this->savedToLineItem = $value : parent::assignMember($name, $value),
             'type' => $value instanceof \stdClass ? $this->type = new \CommercetoolsSDK\DTOs\Attribute\Type($value) : parent::assignMember($name, $value),

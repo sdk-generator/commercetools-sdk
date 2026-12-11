@@ -6,15 +6,11 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\Variants\Bulk;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'versionControl' => 'versionControl',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
-    public ?\CommercetoolsSDK\Enums\ByProjectKey\Variants\Bulk\Post\Query\VersionControlEnum $versionControl;
+    public ?\CommercetoolsSDK\Enums\VersionControlEnum $versionControl;
 
-    public function __construct(\CommercetoolsSDK\Enums\ByProjectKey\Variants\Bulk\Post\Query\VersionControlEnum|null|\SDKGenerator\Runtime\Omitted $versionControl = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\CommercetoolsSDK\Enums\VersionControlEnum|null|\SDKGenerator\Runtime\Omitted $versionControl = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($versionControl !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->versionControl = $versionControl;

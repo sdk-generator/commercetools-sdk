@@ -52,14 +52,14 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Line Items (containing Products) to add to the ShoppingList.
      */
-    public \CommercetoolsSDK\Collections\My\ShoppingListDraft\LineItemsCollection $lineItems;
+    public \CommercetoolsSDK\Collections\ShoppingList\LineItemDraftArray $lineItems;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
     public \CommercetoolsSDK\DTOs\LocalizedString $slug;
     public \CommercetoolsSDK\DTOs\Store\ResourceIdentifier $store;
     /**
      * Line Items (containing text values) to add to the ShoppingList.
      */
-    public \CommercetoolsSDK\Collections\My\ShoppingListDraft\TextLineItemsArray\LineItemsCollection $textLineItems;
+    public \CommercetoolsSDK\Collections\Text\LineItemDraftArray $textLineItems;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -68,8 +68,8 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'deleteDaysAfterLastModification' => is_int($value) ? $this->deleteDaysAfterLastModification = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\My\ShoppingListDraft\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ShoppingList\LineItemDraft::class)) : parent::assignMember($name, $value),
-            'textLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->textLineItems = new \CommercetoolsSDK\Collections\My\ShoppingListDraft\TextLineItemsArray\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Text\LineItemDraft::class)) : parent::assignMember($name, $value),
+            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\ShoppingList\LineItemDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ShoppingList\LineItemDraft::class)) : parent::assignMember($name, $value),
+            'textLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->textLineItems = new \CommercetoolsSDK\Collections\Text\LineItemDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Text\LineItemDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

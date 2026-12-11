@@ -21,7 +21,7 @@ final class AssociateDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Roles assigned to the Associate within a Business Unit.
      */
-    public \CommercetoolsSDK\Collections\AssociateDraft\RoleAssignmentsCollection $associateRoleAssignments {
+    public \CommercetoolsSDK\Collections\AssociateRole\AssignmentDraftArray $associateRoleAssignments {
         set {
             $this->assigning('associateRoleAssignments', $value);
             $this->associateRoleAssignments = $value;
@@ -31,12 +31,12 @@ final class AssociateDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Deprecated type. Use `associateRoleAssignments` instead.
      */
-    public \CommercetoolsSDK\Collections\Associate\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\DeprecatedEnumArray $roles;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'associateRoleAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associateRoleAssignments = new \CommercetoolsSDK\Collections\AssociateDraft\RoleAssignmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssociateRole\AssignmentDraft::class)) : parent::assignMember($name, $value),
+            'associateRoleAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associateRoleAssignments = new \CommercetoolsSDK\Collections\AssociateRole\AssignmentDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssociateRole\AssignmentDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

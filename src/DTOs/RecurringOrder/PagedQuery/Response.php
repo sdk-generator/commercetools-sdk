@@ -55,7 +55,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [RecurringOrders](ctp:api:type:RecurringOrder) matching the query.
      */
-    public \CommercetoolsSDK\Collections\RecurringOrder\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\RecurringOrderArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

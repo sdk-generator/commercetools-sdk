@@ -40,7 +40,7 @@ class ResponsesSuccess extends \SDKGenerator\Runtime\DTO
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Agent\ResponsesOutputType $entityType;
+    public \CommercetoolsSDK\Enums\ResponsesOutputTypeEnum $entityType;
     /**
      * Identifier of the workflow run that produced this response.
      */
@@ -48,7 +48,7 @@ class ResponsesSuccess extends \SDKGenerator\Runtime\DTO
     /**
      * Non-fatal issues encountered while processing the request. Present only when at least one warning is returned.
      */
-    public \CommercetoolsSDK\Collections\Agent\ResponsesSuccess\WarningsCollection $warnings {
+    public \CommercetoolsSDK\Collections\WarningObjectArray $warnings {
         set {
             $this->assigning('warnings', $value);
             $this->warnings = $value;
@@ -58,7 +58,7 @@ class ResponsesSuccess extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'entityType' => is_string($value) ? $this->entityType = \CommercetoolsSDK\Enums\Agent\ResponsesOutputType::from($value) : parent::assignMember($name, $value),
+            'entityType' => is_string($value) ? $this->entityType = \CommercetoolsSDK\Enums\ResponsesOutputTypeEnum::from($value) : parent::assignMember($name, $value),
             'threadId' => is_string($value) ? $this->threadId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

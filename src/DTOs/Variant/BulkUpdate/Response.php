@@ -37,7 +37,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Results for each Variant in the request, in the same order as the `items` in the request body.
      */
-    public \CommercetoolsSDK\Collections\Variant\BulkUpdate\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Variant\BulkUpdateResultArray $results;
     /**
      * Number of Variants that were successfully updated.
      * Format: int32

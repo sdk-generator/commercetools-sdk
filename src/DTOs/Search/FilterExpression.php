@@ -10,5 +10,5 @@ final class FilterExpression extends \SDKGenerator\Runtime\DTO
         'filter',
     ];
 
-    public \CommercetoolsSDK\Collections\Search\AndExpression\AndCollection $filter;
+    public \CommercetoolsSDK\Collections\AndArray $filter;
 }

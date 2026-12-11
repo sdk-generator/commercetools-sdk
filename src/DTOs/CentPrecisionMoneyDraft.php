@@ -42,7 +42,7 @@ final class CentPrecisionMoneyDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines the type of money used.
      */
-    public \CommercetoolsSDK\Enums\CentPrecisionMoneyDraft\TypeEnum $type;
+    public \CommercetoolsSDK\Enums\MoneyTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -50,7 +50,7 @@ final class CentPrecisionMoneyDraft extends \SDKGenerator\Runtime\DTO
             'centAmount' => is_int($value) ? $this->centAmount = $value : parent::assignMember($name, $value),
             'currencyCode' => is_string($value) ? $this->currencyCode = $value : parent::assignMember($name, $value),
             'fractionDigits' => is_int($value) ? $this->fractionDigits = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\CentPrecisionMoneyDraft\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\MoneyTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

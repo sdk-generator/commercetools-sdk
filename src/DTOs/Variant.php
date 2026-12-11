@@ -51,7 +51,7 @@ final class Variant extends \CommercetoolsSDK\DTOs\Base\Resource
      * Warnings about processing of a request.
      * Appears in response to requests with response status code `202 Accepted`.
      */
-    public \CommercetoolsSDK\Collections\Agent\ResponsesSuccess\WarningsCollection $warnings;
+    public \CommercetoolsSDK\Collections\WarningObjectArray $warnings;
 
     protected function assignMember(string $name, mixed $value): void
     {

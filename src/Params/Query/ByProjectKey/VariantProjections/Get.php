@@ -6,27 +6,6 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\VariantProjections;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
-            'expand' => 'expand',
-            'filter[attributes]' => 'filterAttributes',
-            'limit' => 'limit',
-            'localeProjection' => 'localeProjection',
-            'offset' => 'offset',
-            'priceChannel' => 'priceChannel',
-            'priceCountry' => 'priceCountry',
-            'priceCurrency' => 'priceCurrency',
-            'priceCustomerGroup' => 'priceCustomerGroup',
-            'priceCustomerGroupAssignments' => 'priceCustomerGroupAssignments',
-            'priceRecurrencePolicy' => 'priceRecurrencePolicy',
-            'sort' => 'sort',
-            'staged' => 'staged',
-            'where' => 'where',
-            'withTotal' => 'withTotal',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         '/^var[.][a-zA-Z0-9]+$/' => 'multi',
         'expand' => 'multi',
@@ -35,15 +14,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'priceCustomerGroupAssignments' => 'multi',
         'sort' => 'multi',
         'where' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
-        'filter[attributes]' => 'filterAttributes',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'VarAZAZ09' => '/^var[.][a-zA-Z0-9]+$/',
-        'filterAttributes' => 'filter[attributes]',
     ];
 
     protected const array VALIDATION = [
@@ -107,10 +77,12 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('/^var[.][a-zA-Z0-9]+$/')]
     public ?array $VarAZAZ09;
     /** @var list<string>|null */
     public ?array $expand;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('filter[attributes]')]
     public ?array $filterAttributes;
     public ?int $limit {
         set {

@@ -11,7 +11,7 @@ final class SelectionUpdate extends \SDKGenerator\Runtime\DTO
         'version',
     ];
 
-    public \CommercetoolsSDK\Collections\Product\SelectionUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Product\SelectionUpdateActionArray $actions;
     /**
      * Format: int64
      */

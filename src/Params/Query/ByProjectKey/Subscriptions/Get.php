@@ -6,28 +6,10 @@ namespace CommercetoolsSDK\Params\Query\ByProjectKey\Subscriptions;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'sort' => 'sort',
-            'where' => 'where',
-            'withTotal' => 'withTotal',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         '/^var[.][a-zA-Z0-9]+$/' => 'multi',
         'sort' => 'multi',
         'where' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        '/^var[.][a-zA-Z0-9]+$/' => 'VarAZAZ09',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'VarAZAZ09' => '/^var[.][a-zA-Z0-9]+$/',
     ];
 
     protected const array VALIDATION = [
@@ -61,6 +43,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('/^var[.][a-zA-Z0-9]+$/')]
     public ?array $VarAZAZ09;
     public ?int $limit {
         set {

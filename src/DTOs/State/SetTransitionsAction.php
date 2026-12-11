@@ -27,5 +27,5 @@ final class SetTransitionsAction extends \CommercetoolsSDK\DTOs\State\UpdateActi
      *
      * If the new value is the same as the current value, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\State\Draft\TransitionsCollection $transitions;
+    public \CommercetoolsSDK\Collections\State\ResourceIdentifierArray $transitions;
 }

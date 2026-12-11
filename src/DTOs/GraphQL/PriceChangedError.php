@@ -15,7 +15,7 @@ final class PriceChangedError extends \CommercetoolsSDK\DTOs\GraphQL\ErrorObject
     /**
      * Unique identifiers of the Line Items for which the Price or [TaxRate](ctp:api:type:TaxRate) has changed.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $lineItems;
+    public \TypedArray\StringArray $lineItems;
     /**
      * Whether the [ShippingRate](ctp:api:type:ShippingRate) has changed.
      */
@@ -24,7 +24,7 @@ final class PriceChangedError extends \CommercetoolsSDK\DTOs\GraphQL\ErrorObject
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->lineItems = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'lineItems' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->lineItems = $list : parent::assignMember($name, $value),
             'shipping' => is_bool($value) ? $this->shipping = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -32,7 +32,7 @@ final class TailoringSetAssetSourcesAction extends \CommercetoolsSDK\DTOs\Produc
     /**
      * Value to set.
      */
-    public \CommercetoolsSDK\Collections\Asset\SourcesCollection $sources {
+    public \CommercetoolsSDK\Collections\Asset\SourceArray $sources {
         set {
             $this->assigning('sources', $value);
             $this->sources = $value;
@@ -54,7 +54,7 @@ final class TailoringSetAssetSourcesAction extends \CommercetoolsSDK\DTOs\Produc
             'assetId' => is_string($value) ? $this->assetId = $value : parent::assignMember($name, $value),
             'assetKey' => is_string($value) ? $this->assetKey = $value : parent::assignMember($name, $value),
             'sku' => is_string($value) ? $this->sku = $value : parent::assignMember($name, $value),
-            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourcesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
+            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             'variantId' => is_int($value) ? $this->variantId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

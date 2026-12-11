@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\PathParams\ByProjectKey\AsAssociate\ByAssociateId\InBusinessUnit\KeyBusinessUnitKey\Quotes;
 
-final class KeyKey extends \SDKGenerator\Runtime\DTO
+final class KeyKey extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'associateId',
@@ -12,19 +12,18 @@ final class KeyKey extends \SDKGenerator\Runtime\DTO
         'key',
         'projectKey',
     ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'associateId' => 'associateId',
-            'businessUnitKey' => 'businessUnitKey',
-            'key' => 'key',
-            'projectKey' => 'projectKey',
-        ],
-        'query' => [],
-        'header' => [],
-    ];
 
     public string $associateId;
     public string $businessUnitKey;
     public string $key;
     public string $projectKey;
+
+    public function __construct(string $associateId, string $businessUnitKey, string $key, string $projectKey)
+    {
+        $this->associateId = $associateId;
+        $this->businessUnitKey = $businessUnitKey;
+        $this->key = $key;
+        $this->projectKey = $projectKey;
+        $this->validateLevel('request');
+    }
 }

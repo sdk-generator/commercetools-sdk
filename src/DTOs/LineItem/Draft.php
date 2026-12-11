@@ -31,7 +31,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     public \CommercetoolsSDK\DTOs\Money $externalPrice;
     public \CommercetoolsSDK\DTOs\External\TaxRateDraft $externalTaxRate;
     public \CommercetoolsSDK\DTOs\External\LineItemTotalPrice $externalTotalPrice;
-    public \CommercetoolsSDK\Enums\InventoryMode $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * User-defined identifier of the LineItem. Must be unique among LineItems in the Cart.
      */
@@ -44,7 +44,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Sets the external Tax Rates for individual Shipping Methods, if the Cart has the `External` [TaxMode](ctp:api:type:TaxMode) and `Multiple` [ShippingMode](ctp:api:type:ShippingMode).
      */
-    public \CommercetoolsSDK\Collections\Cart\AddLineItemAction\TaxRateCollection $perMethodExternalTaxRate;
+    public \CommercetoolsSDK\Collections\Method\ExternalTaxRateDraftArray $perMethodExternalTaxRate;
     /**
      * `id` of a published [Product](ctp:api:type:Product).
      */
@@ -76,9 +76,9 @@ final class Draft extends \SDKGenerator\Runtime\DTO
             'externalPrice' => $value instanceof \stdClass ? $this->externalPrice = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
             'externalTaxRate' => $value instanceof \stdClass ? $this->externalTaxRate = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
             'externalTotalPrice' => $value instanceof \stdClass ? $this->externalTotalPrice = new \CommercetoolsSDK\DTOs\External\LineItemTotalPrice($value) : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryMode::from($value) : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'perMethodExternalTaxRate' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->perMethodExternalTaxRate = new \CommercetoolsSDK\Collections\Cart\AddLineItemAction\TaxRateCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Method\ExternalTaxRateDraft::class)) : parent::assignMember($name, $value),
+            'perMethodExternalTaxRate' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->perMethodExternalTaxRate = new \CommercetoolsSDK\Collections\Method\ExternalTaxRateDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Method\ExternalTaxRateDraft::class)) : parent::assignMember($name, $value),
             'productId' => is_string($value) ? $this->productId = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'recurrenceInfo' => $value instanceof \stdClass ? $this->recurrenceInfo = new \CommercetoolsSDK\DTOs\LineItem\RecurrenceInfoDraft($value) : parent::assignMember($name, $value),

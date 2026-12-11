@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Approval Flows matching the query.
      */
-    public \CommercetoolsSDK\Collections\Approval\FlowPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Approval\FlowArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

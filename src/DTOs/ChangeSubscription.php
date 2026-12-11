@@ -15,12 +15,12 @@ final class ChangeSubscription extends \SDKGenerator\Runtime\DTO
         'resourceTypeId',
     ];
 
-    public \CommercetoolsSDK\Enums\ChangeSubscriptionResourceTypeId $resourceTypeId;
+    public \CommercetoolsSDK\Enums\ChangeSubscriptionResourceTypeIdEnum $resourceTypeId;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\ChangeSubscriptionResourceTypeId::from($value) : parent::assignMember($name, $value),
+            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\ChangeSubscriptionResourceTypeIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

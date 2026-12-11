@@ -14,7 +14,7 @@ final class Update extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the [ShippingMethod](ctp:api:type:ShippingMethod).
      */
-    public \CommercetoolsSDK\Collections\ShippingMethod\Update\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\ShippingMethod\UpdateActionArray $actions;
     /**
      * Expected version of the ShippingMethod on which the changes should be applied. If the expected version does not match the actual version, a 409 Conflict will be returned.
      * Format: int64

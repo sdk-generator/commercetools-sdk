@@ -17,12 +17,12 @@ final class TypeChangeAttributeOrderByNameAction extends \CommercetoolsSDK\DTOs\
     /**
      * Names of Attributes to reorder. This array must include all Attributes currently present on a ProductType in a different order.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $attributeNames;
+    public \TypedArray\StringArray $attributeNames;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributeNames' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->attributeNames = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'attributeNames' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attributeNames = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

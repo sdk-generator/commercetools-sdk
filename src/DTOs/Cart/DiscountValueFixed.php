@@ -19,16 +19,16 @@ final class DiscountValueFixed extends \CommercetoolsSDK\DTOs\Cart\DiscountValue
      *
      * For [CartDiscountPatternTarget](ctp:api:type:CartDiscountPatternTarget), the mode can also be `ProportionateDistribution` or `EvenDistribution`.
      */
-    public \CommercetoolsSDK\Enums\Cart\DiscountValueFixed\ApplicationModeEnum $applicationMode;
+    public \CommercetoolsSDK\Enums\ApplicationModeEnum $applicationMode;
     /**
      * Money values in [cent precision](ctp:api:type:CentPrecisionMoney) or [high precision](ctp:api:type:HighPrecisionMoney) of different currencies.
      */
-    public \CommercetoolsSDK\Collections\Cart\DiscountValueFixed\MoneyCollection $money;
+    public \CommercetoolsSDK\Collections\TypedMoneyArray $money;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'applicationMode' => is_string($value) ? $this->applicationMode = \CommercetoolsSDK\Enums\Cart\DiscountValueFixed\ApplicationModeEnum::from($value) : parent::assignMember($name, $value),
+            'applicationMode' => is_string($value) ? $this->applicationMode = \CommercetoolsSDK\Enums\ApplicationModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

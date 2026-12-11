@@ -14,12 +14,12 @@ final class ChangeOrderStateAction extends \CommercetoolsSDK\DTOs\StagedOrder\Up
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Order\State $orderState;
+    public \CommercetoolsSDK\Enums\State\OrderEnum $orderState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'orderState' => is_string($value) ? $this->orderState = \CommercetoolsSDK\Enums\Order\State::from($value) : parent::assignMember($name, $value),
+            'orderState' => is_string($value) ? $this->orderState = \CommercetoolsSDK\Enums\State\OrderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

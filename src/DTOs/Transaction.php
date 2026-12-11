@@ -31,13 +31,13 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
      * Identifier used by the payment service that processes the Payment (for example, a PSP) in the current transaction.
      */
     public string $interfaceId;
-    public \CommercetoolsSDK\Enums\Transaction\State $state;
+    public \CommercetoolsSDK\Enums\State\TransactionEnum $state;
     /**
      * Date and time (UTC) the Transaction took place.
      * Format: date-time
      */
     public string $timestamp;
-    public \CommercetoolsSDK\Enums\Transaction\Type $type;
+    public \CommercetoolsSDK\Enums\Type\TransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -47,9 +47,9 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'interactionId' => is_string($value) ? $this->interactionId = $value : parent::assignMember($name, $value),
             'interfaceId' => is_string($value) ? $this->interfaceId = $value : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\Transaction\State::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\State\TransactionEnum::from($value) : parent::assignMember($name, $value),
             'timestamp' => is_string($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Transaction\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\TransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

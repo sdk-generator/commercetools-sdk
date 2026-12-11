@@ -32,13 +32,13 @@ final class TypeChangeAttributeConstraintAction extends \CommercetoolsSDK\DTOs\P
             $this->attributeName = $value;
         }
     }
-    public \CommercetoolsSDK\Enums\Attribute\ConstraintEnumDraft $newValue;
+    public \CommercetoolsSDK\Enums\ConstraintEnumDraftEnum $newValue;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'attributeName' => is_string($value) ? $this->attributeName = $value : parent::assignMember($name, $value),
-            'newValue' => is_string($value) ? $this->newValue = \CommercetoolsSDK\Enums\Attribute\ConstraintEnumDraft::from($value) : parent::assignMember($name, $value),
+            'newValue' => is_string($value) ? $this->newValue = \CommercetoolsSDK\Enums\ConstraintEnumDraftEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -50,7 +50,7 @@ final class ReturnItemDraft extends \SDKGenerator\Runtime\DTO
      * Format: int64
      */
     public int $quantity;
-    public \CommercetoolsSDK\Enums\ReturnShipmentState $shipmentState;
+    public \CommercetoolsSDK\Enums\ReturnShipmentStateEnum $shipmentState;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -61,7 +61,7 @@ final class ReturnItemDraft extends \SDKGenerator\Runtime\DTO
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'lineItemId' => is_string($value) ? $this->lineItemId = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentState::from($value) : parent::assignMember($name, $value),
+            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ReturnShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

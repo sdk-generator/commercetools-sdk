@@ -23,7 +23,7 @@ final class SetAssociatesAction extends \CommercetoolsSDK\DTOs\BusinessUnit\Upda
     /**
      * The new list of Associates. Set to an empty array to remove all existing values.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AssociatesCollection $associates {
+    public \CommercetoolsSDK\Collections\AssociateDraftArray $associates {
         set {
             $this->assigning('associates', $value);
             $this->associates = $value;
@@ -33,7 +33,7 @@ final class SetAssociatesAction extends \CommercetoolsSDK\DTOs\BusinessUnit\Upda
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'associates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associates = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AssociatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssociateDraft::class)) : parent::assignMember($name, $value),
+            'associates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associates = new \CommercetoolsSDK\Collections\AssociateDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssociateDraft::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

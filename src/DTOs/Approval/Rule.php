@@ -60,13 +60,13 @@ final class Rule extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * The [Associate Roles](ctp:api:type:AssociateRole) customers must hold for their Order to require approval.
      */
-    public \CommercetoolsSDK\Collections\Approval\Rule\RequestersCollection $requesters {
+    public \CommercetoolsSDK\Collections\Rule\RequesterArray $requesters {
         set {
             $this->assigning('requesters', $value);
             $this->requesters = $value;
         }
     }
-    public \CommercetoolsSDK\Enums\Approval\RuleStatus $status;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -78,8 +78,8 @@ final class Rule extends \CommercetoolsSDK\DTOs\Base\Resource
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'predicate' => is_string($value) ? $this->predicate = $value : parent::assignMember($name, $value),
-            'requesters' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->requesters = new \CommercetoolsSDK\Collections\Approval\Rule\RequestersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Rule\Requester::class)) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Approval\RuleStatus::from($value) : parent::assignMember($name, $value),
+            'requesters' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->requesters = new \CommercetoolsSDK\Collections\Rule\RequesterArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Rule\Requester::class)) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

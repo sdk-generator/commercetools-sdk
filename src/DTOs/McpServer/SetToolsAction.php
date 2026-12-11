@@ -18,5 +18,5 @@ final class SetToolsAction extends \CommercetoolsSDK\DTOs\McpServer\UpdateAction
      * New list of tools to set. Replaces the existing `tools` list entirely.
      * Use `all` to enable all available tools, or specify individual tool names such as `read_products` or `create_orders`.
      */
-    public \CommercetoolsSDK\Collections\CommerceMcpServerConfig\ToolsCollection $tools;
+    public \CommercetoolsSDK\Collections\ToolEnumArray $tools;
 }

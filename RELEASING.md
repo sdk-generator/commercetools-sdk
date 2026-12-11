@@ -6,18 +6,20 @@
 - Default branch: `master` (to be protected, with the required checks `test` and `validate`)
 - PHP: `>=8.4`
 - License: MIT for the SDK's own code, with third-party notices in `NOTICE.md`
-- Source description: see `contract/SOURCE.md` for where it comes from and what was corrected
+- [Pinned source and coverage](contract/SOURCE.md)
 - Automated tests do not call the live service.
 
 ## Requirements
 
-- Generate `src/` from the API contract with `sdk-generator 3.0.0`. The SDK requires `sdk-generator/sdk-runtime ^2.1.0` (namespace `SDKGenerator\Runtime`).
+- Generate `src/` with sdk-generator 4.0.0 from the pinned RAML revision. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.
 
 ## Regenerating
 
 ```bash
 git clone https://github.com/commercetools/commercetools-api-reference ct && git -C ct checkout d77630ebeffc5fce15e4629c72deb3fbe6f80803
-git clone --branch v3.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
+git -C ct apply --check "$PWD/contract/categories-oauth-alternatives.patch"
+git -C ct apply "$PWD/contract/categories-oauth-alternatives.patch"
+git clone --branch v4.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
 php -d memory_limit=-1 sdk-generator/bin/generate-sdk.php --skip-unsupported ct/api-specs/api/api.raml build CommercetoolsSDK sdk-generator/commercetools-sdk
 # Review the generated diff, preserving custom files and checking for unintended removals.
 ```

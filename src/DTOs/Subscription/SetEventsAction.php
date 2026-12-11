@@ -16,12 +16,12 @@ final class SetEventsAction extends \CommercetoolsSDK\DTOs\Subscription\UpdateAc
     /**
      * Value to set. Can only be unset if either `messages` or `changes` is set.
      */
-    public \CommercetoolsSDK\Collections\Subscription\EventsCollection $events;
+    public \CommercetoolsSDK\Collections\Event\SubscriptionArray $events;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'events' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->events = new \CommercetoolsSDK\Collections\Subscription\EventsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Event\Subscription::class)) : parent::assignMember($name, $value),
+            'events' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->events = new \CommercetoolsSDK\Collections\Event\SubscriptionArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Event\Subscription::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

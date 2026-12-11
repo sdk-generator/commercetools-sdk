@@ -14,13 +14,13 @@ final class InheritedAssociate extends \SDKGenerator\Runtime\DTO
     /**
      * Inherited roles of the Associate within a Business Unit.
      */
-    public \CommercetoolsSDK\Collections\InheritedAssociate\RoleAssignmentsCollection $associateRoleAssignments;
+    public \CommercetoolsSDK\Collections\InheritedAssociateRoleAssignmentArray $associateRoleAssignments;
     public \CommercetoolsSDK\DTOs\Customer\Reference $customer;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'associateRoleAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associateRoleAssignments = new \CommercetoolsSDK\Collections\InheritedAssociate\RoleAssignmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\InheritedAssociateRoleAssignment::class)) : parent::assignMember($name, $value),
+            'associateRoleAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associateRoleAssignments = new \CommercetoolsSDK\Collections\InheritedAssociateRoleAssignmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\InheritedAssociateRoleAssignment::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

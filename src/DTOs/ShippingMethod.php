@@ -74,7 +74,7 @@ final class ShippingMethod extends \CommercetoolsSDK\DTOs\Base\Resource
      * - If a value exists, the Shipping Method applies to [Carts](ctp:api:type:Cart) with a [Store](ctp:api:type:Store) that matches any Store in this field.
      * - If empty, the Shipping Method applies to all [Carts](ctp:api:type:Cart), irrespective of a Store.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection $stores {
+    public \CommercetoolsSDK\Collections\Store\KeyReferenceArray $stores {
         set {
             $this->assigning('stores', $value);
             $this->stores = $value;
@@ -84,7 +84,7 @@ final class ShippingMethod extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Defines [ShippingRates](ctp:api:type:ShippingRate) (prices) for specific Zones.
      */
-    public \CommercetoolsSDK\Collections\ShippingMethod\ZoneRatesCollection $zoneRates;
+    public \CommercetoolsSDK\Collections\Zone\RateArray $zoneRates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -97,8 +97,8 @@ final class ShippingMethod extends \CommercetoolsSDK\DTOs\Base\Resource
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'predicate' => is_string($value) ? $this->predicate = $value : parent::assignMember($name, $value),
-            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
-            'zoneRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->zoneRates = new \CommercetoolsSDK\Collections\ShippingMethod\ZoneRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Zone\Rate::class)) : parent::assignMember($name, $value),
+            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\Store\KeyReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
+            'zoneRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->zoneRates = new \CommercetoolsSDK\Collections\Zone\RateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Zone\Rate::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

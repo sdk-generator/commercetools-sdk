@@ -21,12 +21,12 @@ final class PriceModeSetMessage extends \CommercetoolsSDK\DTOs\Message
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Product\PriceModeEnum $to;
+    public \CommercetoolsSDK\Enums\PriceMode\ProductEnum $to;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'to' => is_string($value) ? $this->to = \CommercetoolsSDK\Enums\Product\PriceModeEnum::from($value) : parent::assignMember($name, $value),
+            'to' => is_string($value) ? $this->to = \CommercetoolsSDK\Enums\PriceMode\ProductEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -52,7 +52,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [Shipping Methods](ctp:api:type:ShippingMethod) matching the query.
      */
-    public \CommercetoolsSDK\Collections\ShippingMethod\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\ShippingMethodArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

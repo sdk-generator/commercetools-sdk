@@ -23,11 +23,11 @@ final class Projection extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Attributes according to the respective [AttributeDefinition](ctp:api:type:AttributeDefinitionDraft).
      */
-    public \CommercetoolsSDK\Collections\ValueVariant12Collection $attributes;
+    public \CommercetoolsSDK\Collections\AttributeArray $attributes;
     /**
      * [Categories](ctp:api:type:Category) assigned to the [Product](ctp:api:type:Product).
      */
-    public \CommercetoolsSDK\Collections\Category\AncestorsCollection $categories;
+    public \CommercetoolsSDK\Collections\Category\ReferenceArray $categories;
     public \CommercetoolsSDK\DTOs\Category\OrderHints $categoryOrderHints;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
@@ -43,7 +43,7 @@ final class Projection extends \CommercetoolsSDK\DTOs\Base\Resource
     public \CommercetoolsSDK\DTOs\LocalizedString $metaKeywords;
     public \CommercetoolsSDK\DTOs\LocalizedString $metaTitle;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
-    public \CommercetoolsSDK\Enums\Product\PriceModeEnum $priceMode;
+    public \CommercetoolsSDK\Enums\PriceMode\ProductEnum $priceMode;
     public \CommercetoolsSDK\DTOs\Product\TypeReference $productType;
     /**
      * Whether the [Product](ctp:api:type:Product) is [published](ctp:api:type:CurrentStaged).
@@ -59,19 +59,19 @@ final class Projection extends \CommercetoolsSDK\DTOs\Base\Resource
      *
      * Empty when the Project has the [ProductCatalogModel](ctp:api:type:ProductCatalogModel) `Modular`. Use the [Variant Projections API](/projects/variant-projections) instead.
      */
-    public \CommercetoolsSDK\Collections\Product\Data\VariantsCollection $variants;
+    public \CommercetoolsSDK\Collections\Product\VariantArray $variants;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\ValueVariant12Collection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\AttributeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
             'hasStagedChanges' => is_bool($value) ? $this->hasStagedChanges = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'masterVariant' => $value instanceof \stdClass ? $this->masterVariant = new \CommercetoolsSDK\DTOs\Product\Variant($value) : parent::assignMember($name, $value),
-            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\Product\PriceModeEnum::from($value) : parent::assignMember($name, $value),
+            'priceMode' => is_string($value) ? $this->priceMode = \CommercetoolsSDK\Enums\PriceMode\ProductEnum::from($value) : parent::assignMember($name, $value),
             'published' => is_bool($value) ? $this->published = $value : parent::assignMember($name, $value),
             'reviewRatingStatistics' => $value instanceof \stdClass ? $this->reviewRatingStatistics = new \CommercetoolsSDK\DTOs\Review\RatingStatistics($value) : parent::assignMember($name, $value),
-            'variants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->variants = new \CommercetoolsSDK\Collections\Product\Data\VariantsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\Variant::class)) : parent::assignMember($name, $value),
+            'variants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->variants = new \CommercetoolsSDK\Collections\Product\VariantArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\Variant::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

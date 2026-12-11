@@ -9,11 +9,8 @@ final class Head extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'cartId',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cartId' => 'cartId',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $cartId;
 

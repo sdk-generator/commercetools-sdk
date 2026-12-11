@@ -51,7 +51,7 @@ final class HighPrecisionMoneyDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines the type of money used.
      */
-    public \CommercetoolsSDK\Enums\HighPrecisionMoneyDraft\TypeEnum $type;
+    public \CommercetoolsSDK\Enums\MoneyTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -60,7 +60,7 @@ final class HighPrecisionMoneyDraft extends \SDKGenerator\Runtime\DTO
             'currencyCode' => is_string($value) ? $this->currencyCode = $value : parent::assignMember($name, $value),
             'fractionDigits' => is_int($value) ? $this->fractionDigits = $value : parent::assignMember($name, $value),
             'preciseAmount' => is_int($value) ? $this->preciseAmount = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\HighPrecisionMoneyDraft\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\MoneyTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

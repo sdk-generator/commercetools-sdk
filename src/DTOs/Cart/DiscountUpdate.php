@@ -14,7 +14,7 @@ final class DiscountUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the CartDiscount.
      */
-    public \CommercetoolsSDK\Collections\Cart\DiscountUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Cart\DiscountUpdateActionArray $actions;
     /**
      * Expected version of the CartDiscount on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

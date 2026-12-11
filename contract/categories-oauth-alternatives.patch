@@ -1,0 +1,150 @@
+--- a/api-specs/api/resources/categories.raml
++++ b/api-specs/api/resources/categories.raml
+@@ -15,11 +15,8 @@
+     Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
+   securedBy:
+-    [
+-      oauth_2_0:
+-        {
+-          scopes:
+-            ['view_products:{projectKey}', 'view_categories:{projectKey}'],
+-        },
+-    ]
++    - oauth_2_0:
++        scopes: ['view_products:{projectKey}']
++    - oauth_2_0:
++        scopes: ['view_categories:{projectKey}']
+   responses:
+     200:
+@@ -59,11 +56,8 @@
+     Creating a Category produces the [CategoryCreated](ctp:api:type:CategoryCreatedMessage) Message.
+   securedBy:
+-    [
+-      oauth_2_0:
+-        {
+-          scopes:
+-            ['manage_products:{projectKey}', 'manage_categories:{projectKey}'],
+-        },
+-    ]
++    - oauth_2_0:
++        scopes: ['manage_products:{projectKey}']
++    - oauth_2_0:
++        scopes: ['manage_categories:{projectKey}']
+   body:
+     application/json:
+@@ -86,11 +80,8 @@
+       Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              ['view_products:{projectKey}', 'view_categories:{projectKey}'],
+-          },
+-      ]
++      - oauth_2_0:
++          scopes: ['view_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['view_categories:{projectKey}']
+     responses:
+       200:
+@@ -116,14 +107,8 @@
+       The response status code is `200 OK`, unless the request contains a [Set Stores with Descendants](ctp:api:type:CategorySetStoresWithDescendantsAction), [Add Store with Descendants](ctp:api:type:CategoryAddStoreWithDescendantsAction), or [Remove Store with Descendants](ctp:api:type:CategoryRemoveStoreWithDescendantsAction) update action. In that case, the API responds with `202 Accepted`, and the returned Category contains a `warnings` field with a [StoreSettingOngoing](ctp:api:type:StoreSettingOngoingWarning) Warning.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              [
+-                'manage_products:{projectKey}',
+-                'manage_categories:{projectKey}',
+-              ],
+-          },
+-      ]
++      - oauth_2_0:
++          scopes: ['manage_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['manage_categories:{projectKey}']
+     body:
+       application/json:
+@@ -144,14 +129,8 @@
+       Either the [scope](/api/scopes) `manage_products:{projectKey}` or `manage_categories:{projectKey}` is required.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              [
+-                'manage_products:{projectKey}',
+-                'manage_categories:{projectKey}',
+-              ],
+-          },
+-      ]
++      - oauth_2_0:
++          scopes: ['manage_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['manage_categories:{projectKey}']
+     responses:
+       200:
+@@ -171,11 +150,8 @@
+       Either the [scope](/api/scopes) `view_products:{projectKey}` or `view_categories:{projectKey}` is required.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              ['view_products:{projectKey}', 'view_categories:{projectKey}'],
+-          },
+-      ]
++      - oauth_2_0:
++          scopes: ['view_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['view_categories:{projectKey}']
+     responses:
+       200:
+@@ -201,14 +177,8 @@
+       The response status code is `200 OK`, unless the request contains a [Set Stores with Descendants](ctp:api:type:CategorySetStoresWithDescendantsAction), [Add Store with Descendants](ctp:api:type:CategoryAddStoreWithDescendantsAction), or [Remove Store with Descendants](ctp:api:type:CategoryRemoveStoreWithDescendantsAction) update action. In that case, the API responds with `202 Accepted`, and the returned Category contains a `warnings` field with a [StoreSettingOngoing](ctp:api:type:StoreSettingOngoingWarning) Warning.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              [
+-                'manage_products:{projectKey}',
+-                'manage_categories:{projectKey}',
+-              ],
+-          },
+-      ]
++      - oauth_2_0:
++          scopes: ['manage_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['manage_categories:{projectKey}']
+     body:
+       application/json:
+@@ -229,17 +199,11 @@
+       Either the [scope](/api/scopes) `manage_products:{projectKey}` or `manage_categories:{projectKey}` is required.
+     securedBy:
+-      [
+-        oauth_2_0:
+-          {
+-            scopes:
+-              [
+-                'manage_products:{projectKey}',
+-                'manage_categories:{projectKey}',
+-              ],
+-          },
+-      ]
+-    responses:
+-      200:
+-        body:
+-          application/json:
+-            example: !include ../examples/category.example.json
++      - oauth_2_0:
++          scopes: ['manage_products:{projectKey}']
++      - oauth_2_0:
++          scopes: ['manage_categories:{projectKey}']
++    responses:
++      200:
++        body:
++          application/json:
++            example: !include ../examples/category.example.json

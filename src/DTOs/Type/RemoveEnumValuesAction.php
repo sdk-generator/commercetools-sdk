@@ -22,13 +22,13 @@ final class RemoveEnumValuesAction extends \CommercetoolsSDK\DTOs\Type\UpdateAct
     /**
      * Keys of the [EnumValues](ctp:api:type:CustomFieldEnumValue) to remove. An empty array results in no change.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $keys;
+    public \TypedArray\StringArray $keys;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'fieldName' => is_string($value) ? $this->fieldName = $value : parent::assignMember($name, $value),
-            'keys' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->keys = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'keys' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->keys = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

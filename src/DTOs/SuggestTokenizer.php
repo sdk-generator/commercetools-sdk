@@ -10,12 +10,12 @@ class SuggestTokenizer extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\SuggestTokenizer\TypeEnum $type;
+    public \CommercetoolsSDK\Enums\Type\SuggestTokenizerEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\SuggestTokenizer\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\SuggestTokenizerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

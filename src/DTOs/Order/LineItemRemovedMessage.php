@@ -43,7 +43,7 @@ final class LineItemRemovedMessage extends \CommercetoolsSDK\DTOs\Message
     /**
      * [ItemStates](ctp:api:type:ItemState) after the [Remove LineItem](ctp:api:type:StagedOrderRemoveLineItemAction) update action.
      */
-    public \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection $newState;
+    public \CommercetoolsSDK\Collections\ItemStateArray $newState;
     public \CommercetoolsSDK\DTOs\Taxed\ItemPrice $newTaxedPrice;
     public \CommercetoolsSDK\DTOs\CentPrecisionMoney $newTotalPrice;
     /**
@@ -60,7 +60,7 @@ final class LineItemRemovedMessage extends \CommercetoolsSDK\DTOs\Message
             'newPrice' => $value instanceof \stdClass ? $this->newPrice = new \CommercetoolsSDK\DTOs\Price($value) : parent::assignMember($name, $value),
             'newQuantity' => is_int($value) ? $this->newQuantity = $value : parent::assignMember($name, $value),
             'newShippingDetail' => $value instanceof \stdClass ? $this->newShippingDetail = new \CommercetoolsSDK\DTOs\ItemShipping\Details($value) : parent::assignMember($name, $value),
-            'newState' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->newState = new \CommercetoolsSDK\Collections\Custom\LineItem\StateCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
+            'newState' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->newState = new \CommercetoolsSDK\Collections\ItemStateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemState::class)) : parent::assignMember($name, $value),
             'newTaxedPrice' => $value instanceof \stdClass ? $this->newTaxedPrice = new \CommercetoolsSDK\DTOs\Taxed\ItemPrice($value) : parent::assignMember($name, $value),
             'newTotalPrice' => $value instanceof \stdClass ? $this->newTotalPrice = new \CommercetoolsSDK\DTOs\CentPrecisionMoney($value) : parent::assignMember($name, $value),
             'removedQuantity' => is_int($value) ? $this->removedQuantity = $value : parent::assignMember($name, $value),

@@ -25,7 +25,7 @@ final class SnsDestination extends \CommercetoolsSDK\DTOs\Destination
     /**
      * Defines the method of authentication for the SNS topic.
      */
-    public \CommercetoolsSDK\Enums\SnsDestination\AuthenticationModeEnum $authenticationMode;
+    public \CommercetoolsSDK\Enums\AwsAuthenticationModeEnum $authenticationMode;
     /**
      * Amazon Resource Name (ARN) of the topic.
      */
@@ -36,7 +36,7 @@ final class SnsDestination extends \CommercetoolsSDK\DTOs\Destination
         match ($name) {
             'accessKey' => is_string($value) ? $this->accessKey = $value : parent::assignMember($name, $value),
             'accessSecret' => is_string($value) ? $this->accessSecret = $value : parent::assignMember($name, $value),
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\SnsDestination\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AwsAuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
             'topicArn' => is_string($value) ? $this->topicArn = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

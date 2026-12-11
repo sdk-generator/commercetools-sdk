@@ -44,7 +44,7 @@ final class EditDraft extends \SDKGenerator\Runtime\DTO
      * Update actions to apply to the Order referenced in `resource`.
      * Cannot be updated if the [edit has been applied](ctp:api:endpoint:/{projectKey}/orders/edits/{id}/apply:POST).
      */
-    public \CommercetoolsSDK\Collections\Order\Edit\StagedActionsCollection $stagedActions;
+    public \CommercetoolsSDK\Collections\StagedOrder\UpdateActionArray $stagedActions;
 
     protected function assignMember(string $name, mixed $value): void
     {

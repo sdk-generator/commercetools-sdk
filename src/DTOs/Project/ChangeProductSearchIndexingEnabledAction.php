@@ -24,13 +24,13 @@ final class ChangeProductSearchIndexingEnabledAction extends \CommercetoolsSDK\D
     /**
      * Controls whether the action should apply to [Product Projection Search](/api/projects/product-projection-search) or to [Product Search](/api/projects/product-search).
      */
-    public \CommercetoolsSDK\Enums\Project\ChangeProductSearchIndexingEnabledAction\ModeEnum $mode;
+    public \CommercetoolsSDK\Enums\SearchIndexingModeEnum $mode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\Project\ChangeProductSearchIndexingEnabledAction\ModeEnum::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\SearchIndexingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

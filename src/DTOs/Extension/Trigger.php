@@ -14,18 +14,18 @@ final class Trigger extends \SDKGenerator\Runtime\DTO
     /**
      * `Create` and `Update` requests are supported.
      */
-    public \CommercetoolsSDK\Collections\Extension\Trigger\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\ActionEnumArray $actions;
     /**
      * Valid [predicate](/api/predicates/query) that controls the conditions under which the API Extension is called. The Extension is not triggered when the specified condition is not fulfilled.
      */
     public string $condition;
-    public \CommercetoolsSDK\Enums\Extension\ResourceTypeId $resourceTypeId;
+    public \CommercetoolsSDK\Enums\ResourceTypeIdEnum $resourceTypeId;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'condition' => is_string($value) ? $this->condition = $value : parent::assignMember($name, $value),
-            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\Extension\ResourceTypeId::from($value) : parent::assignMember($name, $value),
+            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\ResourceTypeIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

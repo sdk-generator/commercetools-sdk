@@ -16,12 +16,12 @@ final class UnauthorizedError extends \CommercetoolsSDK\DTOs\ErrorObject
      *
      * This field is returned only for [Cart Discounts](ctp:api:type:CartDiscount).
      */
-    public \CommercetoolsSDK\Collections\StringCollection $storesWithoutPermission;
+    public \TypedArray\StringArray $storesWithoutPermission;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'storesWithoutPermission' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->storesWithoutPermission = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'storesWithoutPermission' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->storesWithoutPermission = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

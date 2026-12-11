@@ -22,7 +22,7 @@ final class ShippingRate extends \SDKGenerator\Runtime\DTO
     /**
      * Price tiers for the ShippingRate.
      */
-    public \CommercetoolsSDK\Collections\ShippingRate\TiersCollection $tiers;
+    public \CommercetoolsSDK\Collections\ShippingRatePriceTierArray $tiers;
 
     protected function assignMember(string $name, mixed $value): void
     {

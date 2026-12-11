@@ -17,5 +17,5 @@ final class EditSetStagedActionsAction extends \CommercetoolsSDK\DTOs\Order\Edit
     /**
      * Value to replace the `stagedActions` of the Order Edit.
      */
-    public \CommercetoolsSDK\Collections\Order\Edit\StagedActionsCollection $stagedActions;
+    public \CommercetoolsSDK\Collections\StagedOrder\UpdateActionArray $stagedActions;
 }

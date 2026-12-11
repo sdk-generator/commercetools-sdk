@@ -42,7 +42,7 @@ final class MultiBuyLineItemsTarget extends \CommercetoolsSDK\DTOs\Cart\Discount
      * Valid [LineItem target predicate](/api/projects/predicates#lineitem-field-identifiers). The Discount will be applied to Line Items that are matched by the predicate.
      */
     public string $predicate;
-    public \CommercetoolsSDK\Enums\SelectionMode $selectionMode;
+    public \CommercetoolsSDK\Enums\SelectionMode\SelectionModeEnum $selectionMode;
     /**
      * Quantity of Line Items required to trigger an application of this Discount.
      */
@@ -59,7 +59,7 @@ final class MultiBuyLineItemsTarget extends \CommercetoolsSDK\DTOs\Cart\Discount
             'discountedQuantity' => is_int($value) ? $this->discountedQuantity = $value : parent::assignMember($name, $value),
             'maxOccurrence' => is_int($value) ? $this->maxOccurrence = $value : parent::assignMember($name, $value),
             'predicate' => is_string($value) ? $this->predicate = $value : parent::assignMember($name, $value),
-            'selectionMode' => is_string($value) ? $this->selectionMode = \CommercetoolsSDK\Enums\SelectionMode::from($value) : parent::assignMember($name, $value),
+            'selectionMode' => is_string($value) ? $this->selectionMode = \CommercetoolsSDK\Enums\SelectionMode\SelectionModeEnum::from($value) : parent::assignMember($name, $value),
             'triggerQuantity' => is_int($value) ? $this->triggerQuantity = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

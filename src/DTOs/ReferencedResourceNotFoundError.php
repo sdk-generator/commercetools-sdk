@@ -20,14 +20,14 @@ final class ReferencedResourceNotFoundError extends \CommercetoolsSDK\DTOs\Error
      * User-defined unique identifier of the referenced resource, if known.
      */
     public string $key;
-    public \CommercetoolsSDK\Enums\ReferenceTypeId $typeId;
+    public \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum $typeId;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'typeId' => is_string($value) ? $this->typeId = \CommercetoolsSDK\Enums\ReferenceTypeId::from($value) : parent::assignMember($name, $value),
+            'typeId' => is_string($value) ? $this->typeId = \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -11,13 +11,6 @@ final class Draft extends \SDKGenerator\Runtime\DTO
         'slug',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'parent' => 'parent_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'parent_' => 'parent',
-    ];
-
     protected const array VALIDATION = [
         'key' => [
             'minLength' => 2,
@@ -29,7 +22,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Media related to the Category.
      */
-    public \CommercetoolsSDK\Collections\Category\Draft\AssetsCollection $assets;
+    public \CommercetoolsSDK\Collections\Asset\DraftArray $assets;
     public \CommercetoolsSDK\DTOs\Custom\FieldsDraft $custom;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
@@ -56,7 +49,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      * If not set, a random value is assigned.
      */
     public string $orderHint;
-    public \CommercetoolsSDK\DTOs\Category\ResourceIdentifier $parent_;
+    public \CommercetoolsSDK\DTOs\Category\ResourceIdentifier $parent;
     public \CommercetoolsSDK\DTOs\LocalizedString $slug;
     /**
      * [Stores](ctp:api:type:Store) to assign the Category to.
@@ -66,12 +59,12 @@ final class Draft extends \SDKGenerator\Runtime\DTO
      *
      *   If the Category has a parent category, and the parent is assigned to Stores, this value must be a non-empty subset of the parent's Stores.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\Category\Draft\AssetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Draft::class)) : parent::assignMember($name, $value),
+            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\Asset\DraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Draft::class)) : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'externalId' => is_string($value) ? $this->externalId = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),

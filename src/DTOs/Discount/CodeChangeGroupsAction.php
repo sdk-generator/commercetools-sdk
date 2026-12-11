@@ -17,12 +17,12 @@ final class CodeChangeGroupsAction extends \CommercetoolsSDK\DTOs\Discount\CodeU
     /**
      * New value to set. An empty array removes the DiscountCode from all groups.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $groups;
+    public \TypedArray\StringArray $groups;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'groups' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->groups = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'groups' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->groups = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

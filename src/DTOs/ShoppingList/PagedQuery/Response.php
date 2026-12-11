@@ -51,7 +51,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [ShoppingLists](ctp:api:type:ShoppingList) matching the query.
      */
-    public \CommercetoolsSDK\Collections\ShoppingList\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\ShoppingListArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

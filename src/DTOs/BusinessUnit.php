@@ -42,13 +42,13 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Addresses used by the Business Unit.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\AddressesCollection $addresses;
-    public \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode $approvalRuleMode;
-    public \CommercetoolsSDK\Enums\BusinessUnit\AssociateMode $associateMode;
+    public \CommercetoolsSDK\Collections\AddressArray $addresses;
+    public \CommercetoolsSDK\Enums\ApprovalRuleModeEnum $approvalRuleMode;
+    public \CommercetoolsSDK\Enums\ApprovalRuleModeEnum $associateMode;
     /**
      * Associates that are part of the Business Unit in specific [roles](ctp:api:type:AssociateRole).
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\AssociatesCollection $associates {
+    public \CommercetoolsSDK\Collections\AssociateArray $associates {
         set {
             $this->assigning('associates', $value);
             $this->associates = $value;
@@ -57,7 +57,7 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Unique identifiers of addresses used as billing addresses.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $billingAddressIds;
+    public \TypedArray\StringArray $billingAddressIds;
     /**
      * Email address of the Business Unit.
      */
@@ -69,7 +69,7 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
      *
      * They are considered during [line Item price selection](/api/pricing-and-discounts-apis-overview#line-item-price-selection), if provided (non-null).
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\GroupAssignmentsCollection $customerGroupAssignments;
+    public \CommercetoolsSDK\Collections\Customer\GroupAssignmentArray $customerGroupAssignments;
     /**
      * Unique identifier of the address used as the default billing address.
      */
@@ -81,11 +81,11 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Associates that are inherited from a parent Business Unit. The value of this field is [eventually consistent](/api/general-concepts#eventual-consistency) and is only present when the `associateMode` is set to `ExplicitAndFromParent`.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\InheritedAssociatesCollection $inheritedAssociates;
+    public \CommercetoolsSDK\Collections\InheritedAssociateArray $inheritedAssociates;
     /**
      * Stores that are inherited from a parent Business Unit. The value of this field is [eventually consistent](/api/general-concepts#eventual-consistency) and is only present when the `storeMode` is set to `FromParent`.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection $inheritedStores;
+    public \CommercetoolsSDK\Collections\Store\KeyReferenceArray $inheritedStores;
     /**
      * User-defined unique and immutable identifier of the Business Unit.
      */
@@ -104,9 +104,9 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Unique identifiers of addresses used as shipping addresses.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $shippingAddressIds;
-    public \CommercetoolsSDK\Enums\BusinessUnit\Status $status;
-    public \CommercetoolsSDK\Enums\BusinessUnit\StoreMode $storeMode;
+    public \TypedArray\StringArray $shippingAddressIds;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $status;
+    public \CommercetoolsSDK\Enums\StoreModeEnum $storeMode;
     /**
      * References to [Stores](ctp:api:type:Store) the Business Unit is associated with. Only present when `storeMode` is `Explicit`.
      *
@@ -114,33 +114,33 @@ final class BusinessUnit extends \CommercetoolsSDK\DTOs\Base\Resource
      *
      * If the Business Unit has no Stores, then all of its [Carts](ctp:api:type:Cart), [Orders](ctp:api:type:Order), [Recurring Orders](ctp:api:type:RecurringOrder), [Quotes](ctp:api:type:Quote), [Quote Requests](ctp:api:type:QuoteRequest), or [Shopping Lists](ctp:api:type:ShoppingList) must not belong to any Store.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\KeyReferenceArray $stores;
     public \CommercetoolsSDK\DTOs\BusinessUnit\KeyReference $topLevelUnit;
-    public \CommercetoolsSDK\Enums\BusinessUnit\Type $unitType;
+    public \CommercetoolsSDK\Enums\Type\BusinessUnitEnum $unitType;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode::from($value) : parent::assignMember($name, $value),
-            'associateMode' => is_string($value) ? $this->associateMode = \CommercetoolsSDK\Enums\BusinessUnit\AssociateMode::from($value) : parent::assignMember($name, $value),
-            'associates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associates = new \CommercetoolsSDK\Collections\BusinessUnit\AssociatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Associate::class)) : parent::assignMember($name, $value),
-            'billingAddressIds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->billingAddressIds = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\ApprovalRuleModeEnum::from($value) : parent::assignMember($name, $value),
+            'associateMode' => is_string($value) ? $this->associateMode = \CommercetoolsSDK\Enums\ApprovalRuleModeEnum::from($value) : parent::assignMember($name, $value),
+            'associates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associates = new \CommercetoolsSDK\Collections\AssociateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Associate::class)) : parent::assignMember($name, $value),
+            'billingAddressIds' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->billingAddressIds = $list : parent::assignMember($name, $value),
             'contactEmail' => is_string($value) ? $this->contactEmail = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
-            'customerGroupAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customerGroupAssignments = new \CommercetoolsSDK\Collections\BusinessUnit\GroupAssignmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\GroupAssignment::class)) : parent::assignMember($name, $value),
+            'customerGroupAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customerGroupAssignments = new \CommercetoolsSDK\Collections\Customer\GroupAssignmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\GroupAssignment::class)) : parent::assignMember($name, $value),
             'defaultBillingAddressId' => is_string($value) ? $this->defaultBillingAddressId = $value : parent::assignMember($name, $value),
             'defaultShippingAddressId' => is_string($value) ? $this->defaultShippingAddressId = $value : parent::assignMember($name, $value),
-            'inheritedAssociates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->inheritedAssociates = new \CommercetoolsSDK\Collections\BusinessUnit\InheritedAssociatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\InheritedAssociate::class)) : parent::assignMember($name, $value),
-            'inheritedStores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->inheritedStores = new \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
+            'inheritedAssociates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->inheritedAssociates = new \CommercetoolsSDK\Collections\InheritedAssociateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\InheritedAssociate::class)) : parent::assignMember($name, $value),
+            'inheritedStores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->inheritedStores = new \CommercetoolsSDK\Collections\Store\KeyReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'parentUnit' => $value instanceof \stdClass ? $this->parentUnit = new \CommercetoolsSDK\DTOs\BusinessUnit\KeyReference($value) : parent::assignMember($name, $value),
-            'shippingAddressIds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->shippingAddressIds = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\BusinessUnit\Status::from($value) : parent::assignMember($name, $value),
-            'storeMode' => is_string($value) ? $this->storeMode = \CommercetoolsSDK\Enums\BusinessUnit\StoreMode::from($value) : parent::assignMember($name, $value),
-            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
+            'shippingAddressIds' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->shippingAddressIds = $list : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
+            'storeMode' => is_string($value) ? $this->storeMode = \CommercetoolsSDK\Enums\StoreModeEnum::from($value) : parent::assignMember($name, $value),
+            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\Store\KeyReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
             'topLevelUnit' => $value instanceof \stdClass ? $this->topLevelUnit = new \CommercetoolsSDK\DTOs\BusinessUnit\KeyReference($value) : parent::assignMember($name, $value),
-            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\BusinessUnit\Type::from($value) : parent::assignMember($name, $value),
+            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\Type\BusinessUnitEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

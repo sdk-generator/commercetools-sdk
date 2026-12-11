@@ -24,13 +24,13 @@ final class SearchMatchingVariants extends \SDKGenerator\Runtime\DTO
      *
      * Empty if all Product Variants of the returned Product match.
      */
-    public \CommercetoolsSDK\Collections\Product\SearchMatchingVariants\MatchedVariantsCollection $matchedVariants;
+    public \CommercetoolsSDK\Collections\Product\SearchMatchingVariantEntryArray $matchedVariants;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'allMatched' => is_bool($value) ? $this->allMatched = $value : parent::assignMember($name, $value),
-            'matchedVariants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->matchedVariants = new \CommercetoolsSDK\Collections\Product\SearchMatchingVariants\MatchedVariantsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchMatchingVariantEntry::class)) : parent::assignMember($name, $value),
+            'matchedVariants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->matchedVariants = new \CommercetoolsSDK\Collections\Product\SearchMatchingVariantEntryArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SearchMatchingVariantEntry::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

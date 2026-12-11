@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [ProductTypes](ctp:api:type:ProductType) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Product\TypePagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Product\TypeArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

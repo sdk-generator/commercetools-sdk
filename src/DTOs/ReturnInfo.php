@@ -16,7 +16,7 @@ final class ReturnInfo extends \SDKGenerator\Runtime\DTO
     /**
      * Information on the Line Items or Custom Line Items returned.
      */
-    public \CommercetoolsSDK\Collections\ReturnInfo\ItemsCollection $items;
+    public \CommercetoolsSDK\Collections\ReturnItemArray $items;
     /**
      * Date and time (UTC) the return is initiated.
      * Format: date-time

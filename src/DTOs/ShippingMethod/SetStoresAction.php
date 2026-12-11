@@ -25,7 +25,7 @@ final class SetStoresAction extends \CommercetoolsSDK\DTOs\ShippingMethod\Update
      * Overrides the current list of Stores.
      * Set to an empty array to remove all existing values.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores {
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores {
         set {
             $this->assigning('stores', $value);
             $this->stores = $value;

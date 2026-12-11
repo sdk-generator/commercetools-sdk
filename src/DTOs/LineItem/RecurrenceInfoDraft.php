@@ -14,13 +14,13 @@ final class RecurrenceInfoDraft extends \SDKGenerator\Runtime\DTO
         'recurrencePolicy',
     ];
 
-    public \CommercetoolsSDK\Enums\Price\SelectionMode $priceSelectionMode;
+    public \CommercetoolsSDK\Enums\SelectionMode\PriceEnum $priceSelectionMode;
     public \CommercetoolsSDK\DTOs\RecurrencePolicy\ResourceIdentifier $recurrencePolicy;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'priceSelectionMode' => is_string($value) ? $this->priceSelectionMode = \CommercetoolsSDK\Enums\Price\SelectionMode::from($value) : parent::assignMember($name, $value),
+            'priceSelectionMode' => is_string($value) ? $this->priceSelectionMode = \CommercetoolsSDK\Enums\SelectionMode\PriceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

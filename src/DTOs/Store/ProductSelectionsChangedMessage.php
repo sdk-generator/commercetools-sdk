@@ -23,22 +23,22 @@ final class ProductSelectionsChangedMessage extends \CommercetoolsSDK\DTOs\Messa
     /**
      * [ProductSelectionSettings](ctp:api:type:ProductSelectionSetting) that were added to the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection $addedProductSelections;
+    public \CommercetoolsSDK\Collections\Product\SelectionSettingArray $addedProductSelections;
     /**
      * [ProductSelectionSettings](ctp:api:type:ProductSelectionSetting) that were removed from the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection $removedProductSelections;
+    public \CommercetoolsSDK\Collections\Product\SelectionSettingArray $removedProductSelections;
     /**
      * [ProductSelectionSettings](ctp:api:type:ProductSelectionSetting) that were updated in the [Store](ctp:api:type:Store).
      */
-    public \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection $updatedProductSelections;
+    public \CommercetoolsSDK\Collections\Product\SelectionSettingArray $updatedProductSelections;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'addedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addedProductSelections = new \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
-            'removedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->removedProductSelections = new \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
-            'updatedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->updatedProductSelections = new \CommercetoolsSDK\Collections\Store\ProductSelectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
+            'addedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addedProductSelections = new \CommercetoolsSDK\Collections\Product\SelectionSettingArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
+            'removedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->removedProductSelections = new \CommercetoolsSDK\Collections\Product\SelectionSettingArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
+            'updatedProductSelections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->updatedProductSelections = new \CommercetoolsSDK\Collections\Product\SelectionSettingArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionSetting::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

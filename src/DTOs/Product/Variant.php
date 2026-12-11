@@ -25,11 +25,11 @@ final class Variant extends \SDKGenerator\Runtime\DTO
     /**
      * Media assets of the Product Variant.
      */
-    public \CommercetoolsSDK\Collections\Category\AssetsCollection $assets;
+    public \CommercetoolsSDK\Collections\AssetArray $assets;
     /**
      * Variant Attributes according to the respective [AttributeDefinition](ctp:api:type:AttributeDefinition).
      */
-    public \CommercetoolsSDK\Collections\ValueVariant12Collection $attributes;
+    public \CommercetoolsSDK\Collections\AttributeArray $attributes;
     public \CommercetoolsSDK\DTOs\Product\VariantAvailability $availability;
     /**
      * A unique, sequential identifier of the Product Variant within the Product.
@@ -39,7 +39,7 @@ final class Variant extends \SDKGenerator\Runtime\DTO
     /**
      * Images of the Product Variant.
      */
-    public \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection $images;
+    public \CommercetoolsSDK\Collections\ImageArray $images;
     /**
      * Whether the Product Variant matches the search query.
      * Only available in response to a [Product Projection Search](/api/projects/product-projection-search) request.
@@ -57,7 +57,7 @@ final class Variant extends \SDKGenerator\Runtime\DTO
      *
      * Cannot contain two Embedded Prices with the same scopes (currency, country, Customer Group, Channel, `validFrom` and `validUntil`).
      */
-    public \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection $prices {
+    public \CommercetoolsSDK\Collections\PriceArray $prices {
         set {
             $this->assigning('prices', $value);
             $this->prices = $value;
@@ -67,7 +67,7 @@ final class Variant extends \SDKGenerator\Runtime\DTO
      * Only available when [Product price selection](/api/projects/productProjections#product-price-selection) is used.
      * Cannot be used in a [Query Predicate](/api/predicates/query).
      */
-    public \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection $recurrencePrices;
+    public \CommercetoolsSDK\Collections\PriceArray $recurrencePrices;
     public \CommercetoolsSDK\DTOs\ScopedPrice $scopedPrice;
     /**
      * Only available in response to a [Product Projection Search](/api/projects/product-projection-search) request
@@ -82,16 +82,16 @@ final class Variant extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\Category\AssetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset::class)) : parent::assignMember($name, $value),
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\ValueVariant12Collection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
+            'assets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->assets = new \CommercetoolsSDK\Collections\AssetArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\AttributeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
             'availability' => $value instanceof \stdClass ? $this->availability = new \CommercetoolsSDK\DTOs\Product\VariantAvailability($value) : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\Product\AddVariantAction\ImagesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
+            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->images = new \CommercetoolsSDK\Collections\ImageArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Image::class)) : parent::assignMember($name, $value),
             'isMatchingVariant' => is_bool($value) ? $this->isMatchingVariant = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'price' => $value instanceof \stdClass ? $this->price = new \CommercetoolsSDK\DTOs\Price($value) : parent::assignMember($name, $value),
-            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
-            'recurrencePrices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->recurrencePrices = new \CommercetoolsSDK\Collections\Product\PricesSetMessage\PricesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
+            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->prices = new \CommercetoolsSDK\Collections\PriceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
+            'recurrencePrices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->recurrencePrices = new \CommercetoolsSDK\Collections\PriceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price::class)) : parent::assignMember($name, $value),
             'scopedPrice' => $value instanceof \stdClass ? $this->scopedPrice = new \CommercetoolsSDK\DTOs\ScopedPrice($value) : parent::assignMember($name, $value),
             'scopedPriceDiscounted' => is_bool($value) ? $this->scopedPriceDiscounted = $value : parent::assignMember($name, $value),
             'sku' => is_string($value) ? $this->sku = $value : parent::assignMember($name, $value),

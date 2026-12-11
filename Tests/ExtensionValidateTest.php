@@ -6,14 +6,14 @@ namespace SdkTests;
 
 use CommercetoolsSDK\ByProjectKey\Extensions\Validate;
 use CommercetoolsSDK\Client;
-use CommercetoolsSDK\Collections\Extension\Trigger\ActionsCollection;
-use CommercetoolsSDK\Collections\Extension\TriggersCollection;
+use CommercetoolsSDK\Collections\ActionEnumArray;
+use CommercetoolsSDK\Collections\Extension\TriggerArray;
 use CommercetoolsSDK\Configuration;
 use CommercetoolsSDK\DTOs\Extension\Draft;
 use CommercetoolsSDK\DTOs\Extension\Trigger;
 use CommercetoolsSDK\DTOs\HttpDestination;
-use CommercetoolsSDK\Enums\Extension\Action;
-use CommercetoolsSDK\Enums\Extension\ResourceTypeId;
+use CommercetoolsSDK\Enums\ActionEnum;
+use CommercetoolsSDK\Enums\ResourceTypeIdEnum;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -56,11 +56,11 @@ final class ExtensionValidateTest extends TestCase
         $destination->type = 'HTTP';
         $destination->url = 'https://receiver.example.test/extension';
         $trigger = new Trigger();
-        $trigger->resourceTypeId = ResourceTypeId::Cart;
-        $trigger->actions = new ActionsCollection([Action::Create]);
+        $trigger->resourceTypeId = ResourceTypeIdEnum::Cart;
+        $trigger->actions = new ActionEnumArray([ActionEnum::Create]);
         $draft = new Draft();
         $draft->destination = $destination;
-        $draft->triggers = new TriggersCollection([$trigger]);
+        $draft->triggers = new TriggerArray([$trigger]);
 
         Validate::post('fixture-project', $draft);
     }

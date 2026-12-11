@@ -25,7 +25,7 @@ final class Project extends \SDKGenerator\Runtime\DTO
     /**
      * Country code of the geographic location.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $countries;
+    public \CommercetoolsSDK\Collections\StoreCountriesArray $countries;
     /**
      * Date and time (UTC) the Project was initially created.
      * Format: date-time
@@ -34,7 +34,7 @@ final class Project extends \SDKGenerator\Runtime\DTO
     /**
      * Currency code of the country. A Project must have at least one currency.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $currencies;
+    public \CommercetoolsSDK\Collections\CurrenciesArray $currencies;
     public \CommercetoolsSDK\DTOs\DiscountsConfiguration $discounts;
     public \CommercetoolsSDK\DTOs\External\OAuth $externalOAuth;
     public \CommercetoolsSDK\DTOs\InventoryConfiguration $inventory;
@@ -45,7 +45,7 @@ final class Project extends \SDKGenerator\Runtime\DTO
     /**
      * Language of the country. A Project must have at least one language.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $languages;
+    public \TypedArray\StringArray $languages;
     public \CommercetoolsSDK\DTOs\MessagesConfiguration $messages;
     /**
      * Name of the Project.
@@ -56,7 +56,7 @@ final class Project extends \SDKGenerator\Runtime\DTO
      *
      * The `x-catalog-model` request header can override the effective Catalog model for a single request to resources that resolve Variant data, such as Carts, Orders, and Shopping Lists, independent of the Project's configured Catalog model. Use it during [migration](/guides/migration-guides/modular-catalog-migration) to test Modular Catalog behavior on selected requests before changing the Project's configured Catalog model. It is intended as a migration aid, not as a permanent substitute for the Project configuration. It has no effect on Product update actions.
      */
-    public \CommercetoolsSDK\Enums\Project\CatalogModelEnum $productCatalogModel;
+    public \CommercetoolsSDK\Enums\CatalogModelEnum $productCatalogModel;
     public \CommercetoolsSDK\DTOs\Search\IndexingConfiguration $searchIndexing;
     public \CommercetoolsSDK\DTOs\ShippingRateInputType $shippingRateInputType;
     public \CommercetoolsSDK\DTOs\ShoppingListsConfiguration $shoppingLists;
@@ -75,17 +75,17 @@ final class Project extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'businessUnits' => $value instanceof \stdClass ? $this->businessUnits = new \CommercetoolsSDK\DTOs\BusinessUnit\Configuration($value) : parent::assignMember($name, $value),
             'carts' => $value instanceof \stdClass ? $this->carts = new \CommercetoolsSDK\DTOs\CartsConfiguration($value) : parent::assignMember($name, $value),
-            'countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->countries = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CommercetoolsSDK\Collections\StoreCountriesArray::class, 'string')) !== null ? $this->countries = $list : parent::assignMember($name, $value),
             'createdAt' => is_string($value) ? $this->createdAt = $value : parent::assignMember($name, $value),
-            'currencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->currencies = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \CommercetoolsSDK\Collections\CurrenciesArray::class, 'string')) !== null ? $this->currencies = $list : parent::assignMember($name, $value),
             'discounts' => $value instanceof \stdClass ? $this->discounts = new \CommercetoolsSDK\DTOs\DiscountsConfiguration($value) : parent::assignMember($name, $value),
             'externalOAuth' => $value instanceof \stdClass ? $this->externalOAuth = new \CommercetoolsSDK\DTOs\External\OAuth($value) : parent::assignMember($name, $value),
             'inventory' => $value instanceof \stdClass ? $this->inventory = new \CommercetoolsSDK\DTOs\InventoryConfiguration($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'languages' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->languages = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'languages' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->languages = $list : parent::assignMember($name, $value),
             'messages' => $value instanceof \stdClass ? $this->messages = new \CommercetoolsSDK\DTOs\MessagesConfiguration($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'productCatalogModel' => is_string($value) ? $this->productCatalogModel = \CommercetoolsSDK\Enums\Project\CatalogModelEnum::from($value) : parent::assignMember($name, $value),
+            'productCatalogModel' => is_string($value) ? $this->productCatalogModel = \CommercetoolsSDK\Enums\CatalogModelEnum::from($value) : parent::assignMember($name, $value),
             'searchIndexing' => $value instanceof \stdClass ? $this->searchIndexing = new \CommercetoolsSDK\DTOs\Search\IndexingConfiguration($value) : parent::assignMember($name, $value),
             'shippingRateInputType' => $value instanceof \stdClass ? $this->shippingRateInputType = new \CommercetoolsSDK\DTOs\ShippingRateInputType($value) : parent::assignMember($name, $value),
             'shoppingLists' => $value instanceof \stdClass ? $this->shoppingLists = new \CommercetoolsSDK\DTOs\ShoppingListsConfiguration($value) : parent::assignMember($name, $value),

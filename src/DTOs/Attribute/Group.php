@@ -26,7 +26,7 @@ final class Group extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * [Attributes](ctp:api:type:AttributeDefinition) with unique values.
      */
-    public \CommercetoolsSDK\Collections\Attribute\Group\AttributesCollection $attributes;
+    public \CommercetoolsSDK\Collections\Attribute\ReferenceArray $attributes;
     public \CommercetoolsSDK\DTOs\CreatedBy $createdBy;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
@@ -44,7 +44,7 @@ final class Group extends \CommercetoolsSDK\DTOs\Base\Resource
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Attribute\Group\AttributesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\Reference::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Attribute\ReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute\Reference::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

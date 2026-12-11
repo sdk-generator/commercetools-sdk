@@ -19,16 +19,6 @@ final class Responses extends \CommercetoolsSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-            401 => '\\CommercetoolsSDK\\DTOs\\AuthErrorResponse',
-            403 => '\\CommercetoolsSDK\\DTOs\\AuthErrorResponse',
-            409 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-            413 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-            500 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-            502 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-            503 => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\CommercetoolsSDK\\DTOs\\Agent\\ResponsesError\\Response',

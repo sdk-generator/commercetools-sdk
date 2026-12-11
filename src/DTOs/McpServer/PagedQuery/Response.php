@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * MCP Servers matching the query.
      */
-    public \CommercetoolsSDK\Collections\McpServer\PagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\McpServerArray $results;
     /**
      * Total number of results matching the query.
      * This field is returned by default.

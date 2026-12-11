@@ -14,12 +14,12 @@ final class SetAuthenticationModeAction extends \CommercetoolsSDK\DTOs\McpServer
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\McpServer\AuthenticationMode $authenticationMode;
+    public \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum $authenticationMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\McpServer\AuthenticationMode::from($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -22,14 +22,14 @@ final class StagedQuoteStateChangedMessage extends \CommercetoolsSDK\DTOs\Messag
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\StagedQuoteState $oldStagedQuoteState;
-    public \CommercetoolsSDK\Enums\StagedQuoteState $stagedQuoteState;
+    public \CommercetoolsSDK\Enums\StagedQuoteStateEnum $oldStagedQuoteState;
+    public \CommercetoolsSDK\Enums\StagedQuoteStateEnum $stagedQuoteState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'oldStagedQuoteState' => is_string($value) ? $this->oldStagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteState::from($value) : parent::assignMember($name, $value),
-            'stagedQuoteState' => is_string($value) ? $this->stagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteState::from($value) : parent::assignMember($name, $value),
+            'oldStagedQuoteState' => is_string($value) ? $this->oldStagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteStateEnum::from($value) : parent::assignMember($name, $value),
+            'stagedQuoteState' => is_string($value) ? $this->stagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

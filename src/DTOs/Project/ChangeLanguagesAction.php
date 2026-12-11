@@ -21,12 +21,12 @@ final class ChangeLanguagesAction extends \CommercetoolsSDK\DTOs\Project\UpdateA
      *
      * If a language in use by a [Store](ctp:api:type:Store) is removed, a [LanguageUsedInStores](ctp:api:type:LanguageUsedInStoresError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $languages;
+    public \TypedArray\StringArray $languages;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'languages' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->languages = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'languages' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->languages = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

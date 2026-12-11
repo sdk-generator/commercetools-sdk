@@ -15,12 +15,12 @@ final class SetUnitTypeAction extends \CommercetoolsSDK\DTOs\BusinessUnit\Update
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
     public \CommercetoolsSDK\DTOs\BusinessUnit\ResourceIdentifier $parentUnit;
-    public \CommercetoolsSDK\Enums\BusinessUnit\Type $unitType;
+    public \CommercetoolsSDK\Enums\Type\BusinessUnitEnum $unitType;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\BusinessUnit\Type::from($value) : parent::assignMember($name, $value),
+            'unitType' => is_string($value) ? $this->unitType = \CommercetoolsSDK\Enums\Type\BusinessUnitEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

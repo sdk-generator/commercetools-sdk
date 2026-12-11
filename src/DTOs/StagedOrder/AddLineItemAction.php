@@ -34,7 +34,7 @@ final class AddLineItemAction extends \CommercetoolsSDK\DTOs\StagedOrder\UpdateA
     public \CommercetoolsSDK\DTOs\Money $externalPrice;
     public \CommercetoolsSDK\DTOs\External\TaxRateDraft $externalTaxRate;
     public \CommercetoolsSDK\DTOs\External\LineItemTotalPrice $externalTotalPrice;
-    public \CommercetoolsSDK\Enums\InventoryMode $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * User-defined identifier of the LineItem. Must be unique among LineItems in the StagedOrder.
      */
@@ -81,7 +81,7 @@ final class AddLineItemAction extends \CommercetoolsSDK\DTOs\StagedOrder\UpdateA
             'externalPrice' => $value instanceof \stdClass ? $this->externalPrice = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
             'externalTaxRate' => $value instanceof \stdClass ? $this->externalTaxRate = new \CommercetoolsSDK\DTOs\External\TaxRateDraft($value) : parent::assignMember($name, $value),
             'externalTotalPrice' => $value instanceof \stdClass ? $this->externalTotalPrice = new \CommercetoolsSDK\DTOs\External\LineItemTotalPrice($value) : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryMode::from($value) : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'productId' => is_string($value) ? $this->productId = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),

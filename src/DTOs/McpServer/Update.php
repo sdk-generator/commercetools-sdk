@@ -17,7 +17,7 @@ final class Update extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the MCP Server.
      */
-    public \CommercetoolsSDK\Collections\McpServer\Update\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\McpServer\UpdateActionArray $actions;
     /**
      * Expected version of the MCP Server on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error is returned.

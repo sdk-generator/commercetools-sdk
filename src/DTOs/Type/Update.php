@@ -14,7 +14,7 @@ final class Update extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the Type.
      */
-    public \CommercetoolsSDK\Collections\Type\Update\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Type\UpdateActionArray $actions;
     /**
      * Expected version of the type on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

@@ -14,12 +14,12 @@ final class Tokenizer extends \CommercetoolsSDK\DTOs\SuggestTokenizer
     /**
      * Contains custom tokens.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $inputs;
+    public \TypedArray\StringArray $inputs;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'inputs' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->inputs = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'inputs' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->inputs = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

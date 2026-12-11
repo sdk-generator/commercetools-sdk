@@ -11,12 +11,12 @@ final class StatusChangedMessagePayload extends \CommercetoolsSDK\DTOs\Message\P
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\BusinessUnit\Status $active;
+    public \CommercetoolsSDK\Enums\RuleStatusEnum $active;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'active' => is_string($value) ? $this->active = \CommercetoolsSDK\Enums\BusinessUnit\Status::from($value) : parent::assignMember($name, $value),
+            'active' => is_string($value) ? $this->active = \CommercetoolsSDK\Enums\RuleStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

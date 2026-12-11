@@ -35,7 +35,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [AttributeGroups](ctp:api:type:AttributeGroup) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Attribute\GroupPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Attribute\GroupArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

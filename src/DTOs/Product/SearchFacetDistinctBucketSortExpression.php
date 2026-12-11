@@ -11,14 +11,14 @@ final class SearchFacetDistinctBucketSortExpression extends \SDKGenerator\Runtim
         'order',
     ];
 
-    public \CommercetoolsSDK\Enums\Product\SearchFacetDistinctBucketSortBy $by;
-    public \CommercetoolsSDK\Enums\Search\SortOrder $order;
+    public \CommercetoolsSDK\Enums\SearchFacetDistinctBucketSortByEnum $by;
+    public \CommercetoolsSDK\Enums\SearchSortOrderEnum $order;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'by' => is_string($value) ? $this->by = \CommercetoolsSDK\Enums\Product\SearchFacetDistinctBucketSortBy::from($value) : parent::assignMember($name, $value),
-            'order' => is_string($value) ? $this->order = \CommercetoolsSDK\Enums\Search\SortOrder::from($value) : parent::assignMember($name, $value),
+            'by' => is_string($value) ? $this->by = \CommercetoolsSDK\Enums\SearchFacetDistinctBucketSortByEnum::from($value) : parent::assignMember($name, $value),
+            'order' => is_string($value) ? $this->order = \CommercetoolsSDK\Enums\SearchSortOrderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -10,14 +10,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'cartId',
         'country',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cartId' => 'cartId',
-            'country' => 'country',
-            'expand' => 'expand',
-            'state' => 'state',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

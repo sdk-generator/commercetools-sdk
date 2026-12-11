@@ -25,7 +25,7 @@ final class ApplicableRecurrencePoliciesDraft extends \CommercetoolsSDK\DTOs\Rec
      *
      * If fewer or more Recurrence Policies are provided, an [InvalidOperation](ctp:api:type:InvalidOperationError) error will be returned.
      */
-    public \CommercetoolsSDK\Collections\ApplicableRecurrencePoliciesDraft\RecurrencePoliciesCollection $recurrencePolicies {
+    public \CommercetoolsSDK\Collections\RecurrencePolicy\ResourceIdentifierArray $recurrencePolicies {
         set {
             $this->assigning('recurrencePolicies', $value);
             $this->recurrencePolicies = $value;

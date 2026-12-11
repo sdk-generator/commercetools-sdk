@@ -18,7 +18,7 @@ final class MergeCartDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines how to merge the anonymous Cart with the existing Customer Cart.
      */
-    public \CommercetoolsSDK\Enums\MergeCartDraft\MergeModeEnum $mergeMode;
+    public \CommercetoolsSDK\Enums\AnonymousCartSignInModeEnum $mergeMode;
     /**
      * Whether the [LineItem](ctp:api:type:LineItem) Product data (`name`, `variant`, and `productType`) of the returned Cart will be updated. If `false`, only the prices, discounts, and tax rates will be updated.
      */
@@ -28,7 +28,7 @@ final class MergeCartDraft extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'anonymousId' => is_string($value) ? $this->anonymousId = $value : parent::assignMember($name, $value),
-            'mergeMode' => is_string($value) ? $this->mergeMode = \CommercetoolsSDK\Enums\MergeCartDraft\MergeModeEnum::from($value) : parent::assignMember($name, $value),
+            'mergeMode' => is_string($value) ? $this->mergeMode = \CommercetoolsSDK\Enums\AnonymousCartSignInModeEnum::from($value) : parent::assignMember($name, $value),
             'updateProductData' => is_bool($value) ? $this->updateProductData = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

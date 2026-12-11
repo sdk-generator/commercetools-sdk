@@ -25,7 +25,7 @@ final class McpServer extends \CommercetoolsSDK\DTOs\Base\Resource
         ],
     ];
 
-    public \CommercetoolsSDK\Enums\McpServer\AuthenticationMode $authenticationMode;
+    public \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum $authenticationMode;
     public \CommercetoolsSDK\DTOs\CreatedBy $createdBy;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
@@ -40,14 +40,14 @@ final class McpServer extends \CommercetoolsSDK\DTOs\Base\Resource
     public \CommercetoolsSDK\DTOs\LastModifiedBy $lastModifiedBy;
     public \CommercetoolsSDK\DTOs\McpServer\Config $mcpServer;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
-    public \CommercetoolsSDK\Enums\McpServer\State $state;
+    public \CommercetoolsSDK\Enums\InheritanceModeEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\McpServer\AuthenticationMode::from($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AuthenticationMode\McpServerEnum::from($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\McpServer\State::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\InheritanceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -22,14 +22,14 @@ final class RequestStateChangedMessage extends \CommercetoolsSDK\DTOs\Message
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Quote\RequestState $oldQuoteRequestState;
-    public \CommercetoolsSDK\Enums\Quote\RequestState $quoteRequestState;
+    public \CommercetoolsSDK\Enums\RequestStateEnum $oldQuoteRequestState;
+    public \CommercetoolsSDK\Enums\RequestStateEnum $quoteRequestState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'oldQuoteRequestState' => is_string($value) ? $this->oldQuoteRequestState = \CommercetoolsSDK\Enums\Quote\RequestState::from($value) : parent::assignMember($name, $value),
-            'quoteRequestState' => is_string($value) ? $this->quoteRequestState = \CommercetoolsSDK\Enums\Quote\RequestState::from($value) : parent::assignMember($name, $value),
+            'oldQuoteRequestState' => is_string($value) ? $this->oldQuoteRequestState = \CommercetoolsSDK\Enums\RequestStateEnum::from($value) : parent::assignMember($name, $value),
+            'quoteRequestState' => is_string($value) ? $this->quoteRequestState = \CommercetoolsSDK\Enums\RequestStateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -12,7 +12,7 @@ final class TransactionStateChangedMessagePayload extends \CommercetoolsSDK\DTOs
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\Transaction\State $state;
+    public \CommercetoolsSDK\Enums\State\TransactionEnum $state;
     /**
      * Unique identifier for the [Transaction](ctp:api:type:Transaction) for which the [Transaction State](ctp:api:type:TransactionState) changed.
      */
@@ -21,7 +21,7 @@ final class TransactionStateChangedMessagePayload extends \CommercetoolsSDK\DTOs
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\Transaction\State::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\State\TransactionEnum::from($value) : parent::assignMember($name, $value),
             'transactionId' => is_string($value) ? $this->transactionId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

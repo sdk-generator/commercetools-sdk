@@ -70,7 +70,7 @@ final class RatingStatistics extends \SDKGenerator\Runtime\DTO
      * The keys are the different ratings and the values are the count of reviews having this rating.
      * Only the used ratings appear in this object.
      */
-    public \CommercetoolsSDK\DTOs\Review\RatingStatistics\RatingsDistributionDTO $ratingsDistribution;
+    public \stdClass $ratingsDistribution;
 
     protected function assignMember(string $name, mixed $value): void
     {

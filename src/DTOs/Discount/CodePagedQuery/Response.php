@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * [DiscountCodes](ctp:api:type:DiscountCode) matching the query.
      */
-    public \CommercetoolsSDK\Collections\Discount\CodePagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Discount\CodeArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

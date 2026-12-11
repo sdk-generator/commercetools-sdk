@@ -14,7 +14,7 @@ final class CustomerDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Addresses of the Customer.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection $addresses;
+    public \CommercetoolsSDK\Collections\Base\AddressArray $addresses;
     /**
      * Company name of the Customer.
      */
@@ -69,7 +69,7 @@ final class CustomerDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Sets the [Stores](ctp:api:type:Store) for the Customer.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\StoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\ResourceIdentifierArray $stores;
     /**
      * Title of the Customer, for example, 'Dr.'.
      */
@@ -82,7 +82,7 @@ final class CustomerDraft extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addresses = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
+            'addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->addresses = new \CommercetoolsSDK\Collections\Base\AddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
             'companyName' => is_string($value) ? $this->companyName = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'dateOfBirth' => is_string($value) ? $this->dateOfBirth = $value : parent::assignMember($name, $value),

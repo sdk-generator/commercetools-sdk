@@ -26,7 +26,7 @@ final class SqsDestination extends \CommercetoolsSDK\DTOs\Destination
     /**
      * Defines the method of authentication for the SQS queue.
      */
-    public \CommercetoolsSDK\Enums\SqsDestination\AuthenticationModeEnum $authenticationMode;
+    public \CommercetoolsSDK\Enums\AwsAuthenticationModeEnum $authenticationMode;
     /**
      * URL of the Amazon SQS queue.
      */
@@ -41,7 +41,7 @@ final class SqsDestination extends \CommercetoolsSDK\DTOs\Destination
         match ($name) {
             'accessKey' => is_string($value) ? $this->accessKey = $value : parent::assignMember($name, $value),
             'accessSecret' => is_string($value) ? $this->accessSecret = $value : parent::assignMember($name, $value),
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\SqsDestination\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AwsAuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
             'queueUrl' => is_string($value) ? $this->queueUrl = $value : parent::assignMember($name, $value),
             'region' => is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

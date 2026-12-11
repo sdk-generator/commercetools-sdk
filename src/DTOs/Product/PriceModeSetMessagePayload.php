@@ -11,12 +11,12 @@ final class PriceModeSetMessagePayload extends \CommercetoolsSDK\DTOs\Message\Pa
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\Product\PriceModeEnum $to;
+    public \CommercetoolsSDK\Enums\PriceMode\ProductEnum $to;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'to' => is_string($value) ? $this->to = \CommercetoolsSDK\Enums\Product\PriceModeEnum::from($value) : parent::assignMember($name, $value),
+            'to' => is_string($value) ? $this->to = \CommercetoolsSDK\Enums\PriceMode\ProductEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

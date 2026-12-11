@@ -11,14 +11,14 @@ final class ApprovalRuleModeChangedMessagePayload extends \CommercetoolsSDK\DTOs
         'type',
     ];
 
-    public \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode $approvalRuleMode;
-    public \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode $oldApprovalRuleMode;
+    public \CommercetoolsSDK\Enums\ApprovalRuleModeEnum $approvalRuleMode;
+    public \CommercetoolsSDK\Enums\ApprovalRuleModeEnum $oldApprovalRuleMode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode::from($value) : parent::assignMember($name, $value),
-            'oldApprovalRuleMode' => is_string($value) ? $this->oldApprovalRuleMode = \CommercetoolsSDK\Enums\BusinessUnit\ApprovalRuleMode::from($value) : parent::assignMember($name, $value),
+            'approvalRuleMode' => is_string($value) ? $this->approvalRuleMode = \CommercetoolsSDK\Enums\ApprovalRuleModeEnum::from($value) : parent::assignMember($name, $value),
+            'oldApprovalRuleMode' => is_string($value) ? $this->oldApprovalRuleMode = \CommercetoolsSDK\Enums\ApprovalRuleModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

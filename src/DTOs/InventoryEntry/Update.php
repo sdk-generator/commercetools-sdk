@@ -14,7 +14,7 @@ final class Update extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the InventoryEntry.
      */
-    public \CommercetoolsSDK\Collections\InventoryEntry\Update\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\InventoryEntry\UpdateActionArray $actions;
     /**
      * Expected version of the InventoryEntry on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

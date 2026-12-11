@@ -21,7 +21,7 @@ final class ConfluentCloudDestination extends \CommercetoolsSDK\DTOs\Destination
     /**
      * The Kafka `acks` value.
      */
-    public \CommercetoolsSDK\Enums\ConfluentCloudDestination\AcksEnum $acks;
+    public \CommercetoolsSDK\Enums\AcksEnum $acks;
     /**
      * Partially hidden on retrieval for security reasons.
      */
@@ -46,7 +46,7 @@ final class ConfluentCloudDestination extends \CommercetoolsSDK\DTOs\Destination
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'acks' => is_string($value) ? $this->acks = \CommercetoolsSDK\Enums\ConfluentCloudDestination\AcksEnum::from($value) : parent::assignMember($name, $value),
+            'acks' => is_string($value) ? $this->acks = \CommercetoolsSDK\Enums\AcksEnum::from($value) : parent::assignMember($name, $value),
             'apiKey' => is_string($value) ? $this->apiKey = $value : parent::assignMember($name, $value),
             'apiSecret' => is_string($value) ? $this->apiSecret = $value : parent::assignMember($name, $value),
             'bootstrapServer' => is_string($value) ? $this->bootstrapServer = $value : parent::assignMember($name, $value),

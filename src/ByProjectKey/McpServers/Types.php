@@ -12,7 +12,7 @@ final class Types extends \CommercetoolsSDK\CommercetoolsComposableCommerceAPISD
      *
      * Returns the catalog of available [MCP Server types](ctp:api:type:McpServerType), each with its major versions and the tools you can enable for them.
      */
-    public static function get(string $projectKey): \CommercetoolsSDK\Collections\ByProjectKey\McpServers\Types\Get\McpServersTypesCollection
+    public static function get(string $projectKey): \CommercetoolsSDK\Collections\McpServer\TypeArray
     {
         return self::client()->resource(\CommercetoolsSDK\Resources\ByProjectKey\McpServers\Types::class)->get($projectKey);
     }

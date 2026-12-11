@@ -15,18 +15,18 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
         'resourceTypeId',
     ];
 
-    public \CommercetoolsSDK\Enums\Message\SubscriptionResourceTypeId $resourceTypeId;
+    public \CommercetoolsSDK\Enums\SubscriptionResourceTypeId\MessageEnum $resourceTypeId;
     /**
      * Must contain valid message types for the resource. For example, for resource type `product` the message type `ProductPublished` is valid.
      * If no `types` of messages are given, the Subscription will receive all messages for this resource.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $types;
+    public \TypedArray\StringArray $types;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\Message\SubscriptionResourceTypeId::from($value) : parent::assignMember($name, $value),
-            'types' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->types = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'resourceTypeId' => is_string($value) ? $this->resourceTypeId = \CommercetoolsSDK\Enums\SubscriptionResourceTypeId\MessageEnum::from($value) : parent::assignMember($name, $value),
+            'types' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->types = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

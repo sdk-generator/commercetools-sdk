@@ -32,13 +32,13 @@ final class TypeChangeInputHintAction extends \CommercetoolsSDK\DTOs\Product\Typ
             $this->attributeName = $value;
         }
     }
-    public \CommercetoolsSDK\Enums\Text\InputHint $newValue;
+    public \CommercetoolsSDK\Enums\InputHintEnum $newValue;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'attributeName' => is_string($value) ? $this->attributeName = $value : parent::assignMember($name, $value),
-            'newValue' => is_string($value) ? $this->newValue = \CommercetoolsSDK\Enums\Text\InputHint::from($value) : parent::assignMember($name, $value),
+            'newValue' => is_string($value) ? $this->newValue = \CommercetoolsSDK\Enums\InputHintEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

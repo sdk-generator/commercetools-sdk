@@ -19,5 +19,5 @@ final class RemoveRolesAction extends \CommercetoolsSDK\DTOs\State\UpdateAction
      *
      * If none of the specified roles are already present, an [InvalidOperation](ctp:api:type:InvalidOperationError) error is returned.
      */
-    public \CommercetoolsSDK\Collections\State\RolesCollection $roles;
+    public \CommercetoolsSDK\Collections\Role\StateEnumArray $roles;
 }

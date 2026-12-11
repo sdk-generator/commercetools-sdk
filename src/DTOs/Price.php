@@ -50,7 +50,7 @@ final class Price extends \SDKGenerator\Runtime\DTO
      *
      * If `discounted` is present, the tiered Price is ignored for a Product Variant.
      */
-    public \CommercetoolsSDK\Collections\Price\TiersCollection $tiers;
+    public \CommercetoolsSDK\Collections\Price\TierArray $tiers;
     /**
      * Date and time from which this Price is valid.
      * Format: date-time
@@ -71,7 +71,7 @@ final class Price extends \SDKGenerator\Runtime\DTO
             'discounted' => $value instanceof \stdClass ? $this->discounted = new \CommercetoolsSDK\DTOs\Discounted\Price($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Price\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\Tier::class)) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \CommercetoolsSDK\Collections\Price\TierArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Price\Tier::class)) : parent::assignMember($name, $value),
             'validFrom' => is_string($value) ? $this->validFrom = $value : parent::assignMember($name, $value),
             'validUntil' => is_string($value) ? $this->validUntil = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

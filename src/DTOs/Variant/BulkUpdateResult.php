@@ -37,14 +37,14 @@ class BulkUpdateResult extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates whether the update succeeded or failed.
      */
-    public \CommercetoolsSDK\Enums\Variant\BulkUpdateResult\StatusEnum $status;
+    public \CommercetoolsSDK\Enums\StatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\Variant\BulkUpdateResult\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \CommercetoolsSDK\Enums\StatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

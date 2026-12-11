@@ -18,12 +18,12 @@ final class DetailsDraft extends \SDKGenerator\Runtime\DTO
      *
      * If multiple shipping addresses are present for a Line Item or Custom Line Item, sub-quantities must be specified.
      */
-    public \CommercetoolsSDK\Collections\Cart\ApplyDeltaToCustomLineItemShippingDetailsTargetsAction\TargetsDeltaCollection $targets;
+    public \CommercetoolsSDK\Collections\ItemShipping\TargetArray $targets;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \CommercetoolsSDK\Collections\Cart\ApplyDeltaToCustomLineItemShippingDetailsTargetsAction\TargetsDeltaCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemShipping\Target::class)) : parent::assignMember($name, $value),
+            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \CommercetoolsSDK\Collections\ItemShipping\TargetArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\ItemShipping\Target::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

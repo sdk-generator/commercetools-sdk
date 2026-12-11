@@ -32,15 +32,15 @@ final class Customer extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Addresses used by the Customer.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\AddressesCollection $addresses;
+    public \CommercetoolsSDK\Collections\AddressArray $addresses;
     /**
      * Indicates whether the `password` is required for the Customer.
      */
-    public \CommercetoolsSDK\Enums\Customer\AuthenticationModeEnum $authenticationMode;
+    public \CommercetoolsSDK\Enums\AuthenticationMode\AuthenticationModeEnum $authenticationMode;
     /**
      * IDs of addresses in `addresses` used as billing addresses.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $billingAddressIds;
+    public \TypedArray\StringArray $billingAddressIds;
     /**
      * Company name of the Customer.
      */
@@ -53,7 +53,7 @@ final class Customer extends \CommercetoolsSDK\DTOs\Base\Resource
      *
      * Used for [Line Item price selection](/api/pricing-and-discounts-apis-overview#line-item-price-selection).
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\GroupAssignmentsCollection $customerGroupAssignments;
+    public \CommercetoolsSDK\Collections\Customer\GroupAssignmentArray $customerGroupAssignments;
     /**
      * User-defined unique identifier of the Customer.
      *
@@ -123,14 +123,14 @@ final class Customer extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * IDs of addresses in `addresses` used as shipping addresses.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $shippingAddressIds;
+    public \TypedArray\StringArray $shippingAddressIds;
     /**
      * [Stores](ctp:api:type:Store) to which the Customer is assigned to.
      *
      * - If `stores` is empty, the Customer is a global customer, and can log in using the [Password Flow for global Customers](/api/authorization#password-flow-for-global-customers).
      * - If any Stores are specified, the Customer can only log in using the [Password Flow for Customers in a Store](/api/authorization#password-flow-for-customers-in-a-store) for those specific Stores.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection $stores;
+    public \CommercetoolsSDK\Collections\Store\KeyReferenceArray $stores;
     /**
      * Title of the Customer, for example, 'Dr.'.
      */
@@ -143,11 +143,11 @@ final class Customer extends \CommercetoolsSDK\DTOs\Base\Resource
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\Customer\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
-            'billingAddressIds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->billingAddressIds = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'authenticationMode' => is_string($value) ? $this->authenticationMode = \CommercetoolsSDK\Enums\AuthenticationMode\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
+            'billingAddressIds' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->billingAddressIds = $list : parent::assignMember($name, $value),
             'companyName' => is_string($value) ? $this->companyName = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
-            'customerGroupAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customerGroupAssignments = new \CommercetoolsSDK\Collections\BusinessUnit\GroupAssignmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\GroupAssignment::class)) : parent::assignMember($name, $value),
+            'customerGroupAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customerGroupAssignments = new \CommercetoolsSDK\Collections\Customer\GroupAssignmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Customer\GroupAssignment::class)) : parent::assignMember($name, $value),
             'customerNumber' => is_string($value) ? $this->customerNumber = $value : parent::assignMember($name, $value),
             'dateOfBirth' => is_string($value) ? $this->dateOfBirth = $value : parent::assignMember($name, $value),
             'defaultBillingAddressId' => is_string($value) ? $this->defaultBillingAddressId = $value : parent::assignMember($name, $value),
@@ -162,8 +162,8 @@ final class Customer extends \CommercetoolsSDK\DTOs\Base\Resource
             'middleName' => is_string($value) ? $this->middleName = $value : parent::assignMember($name, $value),
             'password' => is_string($value) ? $this->password = $value : parent::assignMember($name, $value),
             'salutation' => is_string($value) ? $this->salutation = $value : parent::assignMember($name, $value),
-            'shippingAddressIds' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->shippingAddressIds = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\BusinessUnit\InheritedStoresCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
+            'shippingAddressIds' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->shippingAddressIds = $list : parent::assignMember($name, $value),
+            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\Store\KeyReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'vatId' => is_string($value) ? $this->vatId = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

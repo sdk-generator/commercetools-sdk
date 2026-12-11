@@ -26,7 +26,7 @@ final class CodeDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Specify what CartDiscounts the API applies when you add the DiscountCode to the Cart.
      */
-    public \CommercetoolsSDK\Collections\Discount\CodeChangeCartDiscountsAction\CartDiscountsCollection $cartDiscounts {
+    public \CommercetoolsSDK\Collections\Cart\DiscountResourceIdentifierArray $cartDiscounts {
         set {
             $this->assigning('cartDiscounts', $value);
             $this->cartDiscounts = $value;
@@ -48,7 +48,7 @@ final class CodeDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Groups to which the DiscountCode will belong to.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $groups;
+    public \TypedArray\StringArray $groups;
     /**
      * Only active DiscountCodes can be applied to the Cart.
      */
@@ -106,7 +106,7 @@ final class CodeDraft extends \SDKGenerator\Runtime\DTO
             'cartPredicate' => is_string($value) ? $this->cartPredicate = $value : parent::assignMember($name, $value),
             'code' => is_string($value) ? $this->code = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'groups' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->groups = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'groups' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->groups = $list : parent::assignMember($name, $value),
             'isActive' => is_bool($value) ? $this->isActive = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'maxApplications' => is_int($value) ? $this->maxApplications = $value : parent::assignMember($name, $value),

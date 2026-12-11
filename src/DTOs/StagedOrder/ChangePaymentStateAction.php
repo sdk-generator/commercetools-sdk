@@ -14,12 +14,12 @@ final class ChangePaymentStateAction extends \CommercetoolsSDK\DTOs\StagedOrder\
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\Payment\State $paymentState;
+    public \CommercetoolsSDK\Enums\State\PaymentEnum $paymentState;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\Payment\State::from($value) : parent::assignMember($name, $value),
+            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\State\PaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

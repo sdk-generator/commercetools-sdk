@@ -14,7 +14,7 @@ final class RequestUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the [QuoteRequest](ctp:api:type:QuoteRequest).
      */
-    public \CommercetoolsSDK\Collections\Quote\RequestUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Quote\RequestUpdateActionArray $actions;
     /**
      * Expected version of the [QuoteRequest](ctp:api:type:QuoteRequest) to which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

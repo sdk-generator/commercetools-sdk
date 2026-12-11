@@ -45,7 +45,7 @@ final class TaxCategory extends \CommercetoolsSDK\DTOs\Base\Resource
     /**
      * Tax rates and subrates of states and countries. Each TaxRate in the array has a unique ID.
      */
-    public \CommercetoolsSDK\Collections\TaxCategory\RatesCollection $rates;
+    public \CommercetoolsSDK\Collections\TaxRateArray $rates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -53,7 +53,7 @@ final class TaxCategory extends \CommercetoolsSDK\DTOs\Base\Resource
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->rates = new \CommercetoolsSDK\Collections\TaxCategory\RatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
+            'rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->rates = new \CommercetoolsSDK\Collections\TaxRateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

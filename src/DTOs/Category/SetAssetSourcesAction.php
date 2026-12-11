@@ -25,14 +25,14 @@ final class SetAssetSourcesAction extends \CommercetoolsSDK\DTOs\Category\Update
     /**
      * Must not be empty. At least one entry is required.
      */
-    public \CommercetoolsSDK\Collections\Asset\SourcesCollection $sources;
+    public \CommercetoolsSDK\Collections\Asset\SourceArray $sources;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'assetId' => is_string($value) ? $this->assetId = $value : parent::assignMember($name, $value),
             'assetKey' => is_string($value) ? $this->assetKey = $value : parent::assignMember($name, $value),
-            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourcesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
+            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

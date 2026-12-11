@@ -18,20 +18,20 @@ final class SelectionDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Mode of the Product Selection.
      */
-    public \CommercetoolsSDK\Enums\Product\SelectionDraft\ModeEnum $mode;
+    public \CommercetoolsSDK\Enums\SelectionMode\ProductEnum $mode;
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
     /**
      * Type of the Product Selection.
      */
-    public \CommercetoolsSDK\Enums\Product\SelectionDraft\TypeEnum $type;
+    public \CommercetoolsSDK\Enums\SelectionTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\Product\SelectionDraft\ModeEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Product\SelectionDraft\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\SelectionMode\ProductEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\SelectionTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

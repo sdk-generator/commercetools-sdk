@@ -14,7 +14,7 @@ final class EditUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the Order Edit.
      */
-    public \CommercetoolsSDK\Collections\Order\EditUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Order\EditUpdateActionArray $actions;
     /**
      * Whether the Order Edit is applied on the [Order](ctp:api:type:Order) without persisting it.
      */

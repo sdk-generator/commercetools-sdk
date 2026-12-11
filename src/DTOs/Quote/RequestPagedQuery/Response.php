@@ -54,7 +54,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Quote Requests matching the query.
      */
-    public \CommercetoolsSDK\Collections\Quote\RequestPagedQuery\Response\ResultsCollection $results;
+    public \CommercetoolsSDK\Collections\Quote\RequestArray $results;
     /**
      * Total number of results matching the query.
      * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).

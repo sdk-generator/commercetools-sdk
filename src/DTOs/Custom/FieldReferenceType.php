@@ -11,12 +11,12 @@ final class FieldReferenceType extends \CommercetoolsSDK\DTOs\Field\Type
         'referenceTypeId',
     ];
 
-    public \CommercetoolsSDK\Enums\Custom\FieldReferenceValue $referenceTypeId;
+    public \CommercetoolsSDK\Enums\FieldReferenceValueEnum $referenceTypeId;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'referenceTypeId' => is_string($value) ? $this->referenceTypeId = \CommercetoolsSDK\Enums\Custom\FieldReferenceValue::from($value) : parent::assignMember($name, $value),
+            'referenceTypeId' => is_string($value) ? $this->referenceTypeId = \CommercetoolsSDK\Enums\FieldReferenceValueEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

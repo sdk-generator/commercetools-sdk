@@ -27,7 +27,7 @@ final class TailoringCreatedMessage extends \CommercetoolsSDK\DTOs\Message
      * Attributes of the tailored Product.
      * If available, these Attributes are selectively merged into the `attributes` of the corresponding [Product](ctp:api:type:Product). If the Product contains an Attribute with the same `name`, then its `value` is overwritten. Otherwise, the Attribute and its `value` are added to the Product.
      */
-    public \CommercetoolsSDK\Collections\Product\TailoringAddVariantAction\AttributesCollection $attributes;
+    public \CommercetoolsSDK\Collections\Product\TailoringAttributeArray $attributes;
     public \CommercetoolsSDK\DTOs\LocalizedString $description;
     /**
      * User-defined unique identifier of the Product Tailoring.
@@ -51,17 +51,17 @@ final class TailoringCreatedMessage extends \CommercetoolsSDK\DTOs\Message
     /**
      * The variants of the [Product Tailoring](ctp:api:type:ProductTailoring) at the time of creation.
      */
-    public \CommercetoolsSDK\Collections\Product\TailoringCreatedMessage\VariantsCollection $variants;
+    public \CommercetoolsSDK\Collections\Product\VariantTailoringArray $variants;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Product\TailoringAddVariantAction\AttributesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\TailoringAttribute::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\Product\TailoringAttributeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\TailoringAttribute::class)) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'productKey' => is_string($value) ? $this->productKey = $value : parent::assignMember($name, $value),
             'published' => is_bool($value) ? $this->published = $value : parent::assignMember($name, $value),
             'store' => $value instanceof \stdClass ? $this->store = new \CommercetoolsSDK\DTOs\Store\KeyReference($value) : parent::assignMember($name, $value),
-            'variants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->variants = new \CommercetoolsSDK\Collections\Product\TailoringCreatedMessage\VariantsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\VariantTailoring::class)) : parent::assignMember($name, $value),
+            'variants' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->variants = new \CommercetoolsSDK\Collections\Product\VariantTailoringArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\VariantTailoring::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

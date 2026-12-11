@@ -16,5 +16,5 @@ final class AddressChangedMessagePayload extends \CommercetoolsSDK\DTOs\Message\
     /**
      * Indicates if the address was used for shipping or billing purposes.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\AddressChangedMessage\AddressRolesCollection $addressRoles;
+    public \CommercetoolsSDK\Collections\AddressRoleEnumArray $addressRoles;
 }

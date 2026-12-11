@@ -14,7 +14,7 @@ final class SetAuthenticationModeAction extends \CommercetoolsSDK\DTOs\Customer\
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\AuthenticationMode $authMode;
+    public \CommercetoolsSDK\Enums\AuthenticationMode\AuthenticationModeEnum $authMode;
     /**
      * Required when `authMode` is `Password`.
      */
@@ -23,7 +23,7 @@ final class SetAuthenticationModeAction extends \CommercetoolsSDK\DTOs\Customer\
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authMode' => is_string($value) ? $this->authMode = \CommercetoolsSDK\Enums\AuthenticationMode::from($value) : parent::assignMember($name, $value),
+            'authMode' => is_string($value) ? $this->authMode = \CommercetoolsSDK\Enums\AuthenticationMode\AuthenticationModeEnum::from($value) : parent::assignMember($name, $value),
             'password' => is_string($value) ? $this->password = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

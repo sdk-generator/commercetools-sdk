@@ -19,7 +19,7 @@ final class DiscountPatternTarget extends \CommercetoolsSDK\DTOs\Cart\DiscountTa
      * If empty or not set, the Discount will apply indefinitely.
      */
     public int $maxOccurrence;
-    public \CommercetoolsSDK\Enums\SelectionMode $selectionMode;
+    public \CommercetoolsSDK\Enums\SelectionMode\SelectionModeEnum $selectionMode;
     /**
      * Defines the set of units of (Custom) Line Items in a Cart on which the Discount is applied.
      *
@@ -27,7 +27,7 @@ final class DiscountPatternTarget extends \CommercetoolsSDK\DTOs\Cart\DiscountTa
      *
      * This array cannot be empty.
      */
-    public \CommercetoolsSDK\Collections\Cart\DiscountPatternTarget\TargetPatternCollection $targetPattern;
+    public \CommercetoolsSDK\Collections\PatternComponentArray $targetPattern;
     /**
      * Defines the set of units of (Custom) Line Items in a Cart that trigger a discount application.
      *
@@ -36,13 +36,13 @@ final class DiscountPatternTarget extends \CommercetoolsSDK\DTOs\Cart\DiscountTa
      *
      * To further limit the discount application, set the `maxOccurrence`.
      */
-    public \CommercetoolsSDK\Collections\Cart\DiscountPatternTarget\TargetPatternCollection $triggerPattern;
+    public \CommercetoolsSDK\Collections\PatternComponentArray $triggerPattern;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'maxOccurrence' => is_int($value) ? $this->maxOccurrence = $value : parent::assignMember($name, $value),
-            'selectionMode' => is_string($value) ? $this->selectionMode = \CommercetoolsSDK\Enums\SelectionMode::from($value) : parent::assignMember($name, $value),
+            'selectionMode' => is_string($value) ? $this->selectionMode = \CommercetoolsSDK\Enums\SelectionMode\SelectionModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

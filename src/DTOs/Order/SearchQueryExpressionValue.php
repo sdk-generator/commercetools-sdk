@@ -25,14 +25,14 @@ class SearchQueryExpressionValue extends \SDKGenerator\Runtime\DTO
             $this->boost = $value;
         }
     }
-    public \CommercetoolsSDK\Enums\Order\SearchCustomType $customType;
+    public \CommercetoolsSDK\Enums\SearchCustomTypeEnum $customType;
     public string $field;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'boost' => is_int($value) ? $this->boost = $value : parent::assignMember($name, $value),
-            'customType' => is_string($value) ? $this->customType = \CommercetoolsSDK\Enums\Order\SearchCustomType::from($value) : parent::assignMember($name, $value),
+            'customType' => is_string($value) ? $this->customType = \CommercetoolsSDK\Enums\SearchCustomTypeEnum::from($value) : parent::assignMember($name, $value),
             'field' => is_string($value) ? $this->field = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

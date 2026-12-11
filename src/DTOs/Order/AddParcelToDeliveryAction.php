@@ -29,7 +29,7 @@ final class AddParcelToDeliveryAction extends \CommercetoolsSDK\DTOs\Order\Updat
     /**
      * Value to set.
      */
-    public \CommercetoolsSDK\Collections\Delivery\ItemsCollection $items;
+    public \CommercetoolsSDK\Collections\Delivery\ItemArray $items;
     public \CommercetoolsSDK\DTOs\Parcel\Measurements $measurements;
     /**
      * `key` of an existing [Parcel](ctp:api:type:Parcel).
@@ -43,7 +43,7 @@ final class AddParcelToDeliveryAction extends \CommercetoolsSDK\DTOs\Order\Updat
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'deliveryId' => is_string($value) ? $this->deliveryId = $value : parent::assignMember($name, $value),
             'deliveryKey' => is_string($value) ? $this->deliveryKey = $value : parent::assignMember($name, $value),
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \CommercetoolsSDK\Collections\Delivery\ItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Delivery\Item::class)) : parent::assignMember($name, $value),
             'measurements' => $value instanceof \stdClass ? $this->measurements = new \CommercetoolsSDK\DTOs\Parcel\Measurements($value) : parent::assignMember($name, $value),
             'parcelKey' => is_string($value) ? $this->parcelKey = $value : parent::assignMember($name, $value),
             'trackingData' => $value instanceof \stdClass ? $this->trackingData = new \CommercetoolsSDK\DTOs\TrackingData($value) : parent::assignMember($name, $value),

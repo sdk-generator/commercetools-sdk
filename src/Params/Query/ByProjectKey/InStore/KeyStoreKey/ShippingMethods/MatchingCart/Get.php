@@ -9,12 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'cartId',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cartId' => 'cartId',
-            'expand' => 'expand',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'multi',

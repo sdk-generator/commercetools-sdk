@@ -11,18 +11,18 @@ final class SearchSorting extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $field;
-    public \CommercetoolsSDK\DTOs\Order\SearchQuery $filter;
+    public \stdClass $filter;
     public string $language;
-    public \CommercetoolsSDK\Enums\Order\SearchSortMode $mode;
-    public \CommercetoolsSDK\Enums\Order\SearchSortOrder $order;
+    public \CommercetoolsSDK\Enums\SearchSortModeEnum $mode;
+    public \CommercetoolsSDK\Enums\SearchSortOrderEnum $order;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'field' => is_string($value) ? $this->field = $value : parent::assignMember($name, $value),
             'language' => is_string($value) ? $this->language = $value : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\Order\SearchSortMode::from($value) : parent::assignMember($name, $value),
-            'order' => is_string($value) ? $this->order = \CommercetoolsSDK\Enums\Order\SearchSortOrder::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \CommercetoolsSDK\Enums\SearchSortModeEnum::from($value) : parent::assignMember($name, $value),
+            'order' => is_string($value) ? $this->order = \CommercetoolsSDK\Enums\SearchSortOrderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

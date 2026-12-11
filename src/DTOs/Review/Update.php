@@ -14,7 +14,7 @@ final class Update extends \SDKGenerator\Runtime\DTO
     /**
      * The list of update actions to be performed on the review.
      */
-    public \CommercetoolsSDK\Collections\Review\Update\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\Review\UpdateActionArray $actions;
     /**
      * The expected version of the review on which the changes should be applied. If the expected version does not match the actual version, a 409 Conflict will be returned.
      * Format: int64

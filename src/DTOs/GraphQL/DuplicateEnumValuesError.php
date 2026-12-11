@@ -14,12 +14,12 @@ final class DuplicateEnumValuesError extends \CommercetoolsSDK\DTOs\GraphQL\Erro
     /**
      * Duplicate keys.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $duplicates;
+    public \TypedArray\StringArray $duplicates;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'duplicates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->duplicates = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'duplicates' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->duplicates = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

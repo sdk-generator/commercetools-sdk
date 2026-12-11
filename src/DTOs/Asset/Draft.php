@@ -34,7 +34,7 @@ final class Draft extends \SDKGenerator\Runtime\DTO
         }
     }
     public \CommercetoolsSDK\DTOs\LocalizedString $name;
-    public \CommercetoolsSDK\Collections\Asset\SourcesCollection $sources {
+    public \CommercetoolsSDK\Collections\Asset\SourceArray $sources {
         set {
             $this->assigning('sources', $value);
             $this->sources = $value;
@@ -43,15 +43,15 @@ final class Draft extends \SDKGenerator\Runtime\DTO
     /**
      * Keywords for categorizing and organizing Assets.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $tags;
+    public \TypedArray\StringArray $tags;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourcesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
-            'tags' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->tags = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'sources' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->sources = new \CommercetoolsSDK\Collections\Asset\SourceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Asset\Source::class)) : parent::assignMember($name, $value),
+            'tags' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->tags = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

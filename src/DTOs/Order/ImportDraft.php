@@ -30,7 +30,7 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
      *
      * If not specified, `lineItems` must not be empty.
      */
-    public \CommercetoolsSDK\Collections\Order\ImportDraft\LineItemsCollection $customLineItems;
+    public \CommercetoolsSDK\Collections\Custom\LineItemImportDraftArray $customLineItems;
     /**
      * The Email address of the Customer the Order belongs to. Can be used instead of `customerId` when no check against existing [Customers](ctp:api:type:Customer) is required.
      */
@@ -43,17 +43,17 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines how stock quantities are tracked for Line Items in the Cart.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\InventoryModeEnum $inventoryMode;
+    public \CommercetoolsSDK\Enums\InventoryModeEnum $inventoryMode;
     /**
      * Addresses for Orders with multiple shipping addresses. Addresses must include a value for `key`.
      */
-    public \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection $itemShippingAddresses;
+    public \CommercetoolsSDK\Collections\Base\AddressArray $itemShippingAddresses;
     /**
      * [Line Items](ctp:api:type:LineItems) to add to the Order.
      *
      * If not specified, `customLineItems` must not be empty.
      */
-    public \CommercetoolsSDK\Collections\Order\ImportDraft\LineItemsArray\LineItemsCollection $lineItems;
+    public \CommercetoolsSDK\Collections\LineItem\ImportDraftArray $lineItems;
     /**
      * User-defined identifier of the Order. Must be unique across a Project.
      * Once set, the value cannot be changed.
@@ -62,22 +62,22 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Current status of the Order.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\OrderStateEnum $orderState;
+    public \CommercetoolsSDK\Enums\State\OrderEnum $orderState;
     /**
      * Indicates the origin of the Order.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\OriginEnum $origin;
+    public \CommercetoolsSDK\Enums\OriginEnum $origin;
     public \CommercetoolsSDK\DTOs\Payment\Info $paymentInfo;
-    public \CommercetoolsSDK\Enums\Payment\State $paymentState;
+    public \CommercetoolsSDK\Enums\State\PaymentEnum $paymentState;
     /**
      * Determines how the total prices on [LineItems](ctp:api:type:LineItem) and [CustomLineItems](ctp:api:type:CustomLineItem) are rounded when calculated.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\RoundingModeEnum $priceRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $priceRoundingMode;
     /**
      * User-defined identifier for a purchase Order.
      */
     public string $purchaseOrderNumber;
-    public \CommercetoolsSDK\Enums\ShipmentState $shipmentState;
+    public \CommercetoolsSDK\Enums\ShipmentStateEnum $shipmentState;
     public \CommercetoolsSDK\DTOs\Base\Address $shippingAddress;
     public \CommercetoolsSDK\DTOs\ShippingInfoImportDraft $shippingInfo;
     public \CommercetoolsSDK\DTOs\State\Reference $state;
@@ -85,11 +85,11 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
     /**
      * Determines how taxes are calculated for `taxedPrice`.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\CalculationModeEnum $taxCalculationMode;
+    public \CommercetoolsSDK\Enums\TaxCalculationModeEnum $taxCalculationMode;
     /**
      * Determines how monetary values are rounded when calculating taxes for `taxedPrice`.
      */
-    public \CommercetoolsSDK\Enums\Order\ImportDraft\TaxRoundingMode\RoundingModeEnum $taxRoundingMode;
+    public \CommercetoolsSDK\Enums\RoundingModeEnum $taxRoundingMode;
     public \CommercetoolsSDK\DTOs\Taxed\PriceDraft $taxedPrice;
     public \CommercetoolsSDK\DTOs\Money $totalPrice;
 
@@ -100,24 +100,24 @@ final class ImportDraft extends \SDKGenerator\Runtime\DTO
             'completedAt' => is_string($value) ? $this->completedAt = $value : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\FieldsDraft($value) : parent::assignMember($name, $value),
-            'customLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customLineItems = new \CommercetoolsSDK\Collections\Order\ImportDraft\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\LineItemImportDraft::class)) : parent::assignMember($name, $value),
+            'customLineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->customLineItems = new \CommercetoolsSDK\Collections\Custom\LineItemImportDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Custom\LineItemImportDraft::class)) : parent::assignMember($name, $value),
             'customerEmail' => is_string($value) ? $this->customerEmail = $value : parent::assignMember($name, $value),
             'customerId' => is_string($value) ? $this->customerId = $value : parent::assignMember($name, $value),
-            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\Order\ImportDraft\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
-            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\BusinessUnit\Draft\AddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
-            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\Order\ImportDraft\LineItemsArray\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\LineItem\ImportDraft::class)) : parent::assignMember($name, $value),
+            'inventoryMode' => is_string($value) ? $this->inventoryMode = \CommercetoolsSDK\Enums\InventoryModeEnum::from($value) : parent::assignMember($name, $value),
+            'itemShippingAddresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->itemShippingAddresses = new \CommercetoolsSDK\Collections\Base\AddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Base\Address::class)) : parent::assignMember($name, $value),
+            'lineItems' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lineItems = new \CommercetoolsSDK\Collections\LineItem\ImportDraftArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\LineItem\ImportDraft::class)) : parent::assignMember($name, $value),
             'orderNumber' => is_string($value) ? $this->orderNumber = $value : parent::assignMember($name, $value),
-            'orderState' => is_string($value) ? $this->orderState = \CommercetoolsSDK\Enums\Order\ImportDraft\OrderStateEnum::from($value) : parent::assignMember($name, $value),
-            'origin' => is_string($value) ? $this->origin = \CommercetoolsSDK\Enums\Order\ImportDraft\OriginEnum::from($value) : parent::assignMember($name, $value),
+            'orderState' => is_string($value) ? $this->orderState = \CommercetoolsSDK\Enums\State\OrderEnum::from($value) : parent::assignMember($name, $value),
+            'origin' => is_string($value) ? $this->origin = \CommercetoolsSDK\Enums\OriginEnum::from($value) : parent::assignMember($name, $value),
             'paymentInfo' => $value instanceof \stdClass ? $this->paymentInfo = new \CommercetoolsSDK\DTOs\Payment\Info($value) : parent::assignMember($name, $value),
-            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\Payment\State::from($value) : parent::assignMember($name, $value),
-            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\Order\ImportDraft\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
+            'paymentState' => is_string($value) ? $this->paymentState = \CommercetoolsSDK\Enums\State\PaymentEnum::from($value) : parent::assignMember($name, $value),
+            'priceRoundingMode' => is_string($value) ? $this->priceRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             'purchaseOrderNumber' => is_string($value) ? $this->purchaseOrderNumber = $value : parent::assignMember($name, $value),
-            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ShipmentState::from($value) : parent::assignMember($name, $value),
+            'shipmentState' => is_string($value) ? $this->shipmentState = \CommercetoolsSDK\Enums\ShipmentStateEnum::from($value) : parent::assignMember($name, $value),
             'shippingAddress' => $value instanceof \stdClass ? $this->shippingAddress = new \CommercetoolsSDK\DTOs\Base\Address($value) : parent::assignMember($name, $value),
             'shippingInfo' => $value instanceof \stdClass ? $this->shippingInfo = new \CommercetoolsSDK\DTOs\ShippingInfoImportDraft($value) : parent::assignMember($name, $value),
-            'taxCalculationMode' => is_string($value) ? $this->taxCalculationMode = \CommercetoolsSDK\Enums\Order\ImportDraft\CalculationModeEnum::from($value) : parent::assignMember($name, $value),
-            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\Order\ImportDraft\TaxRoundingMode\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxCalculationMode' => is_string($value) ? $this->taxCalculationMode = \CommercetoolsSDK\Enums\TaxCalculationModeEnum::from($value) : parent::assignMember($name, $value),
+            'taxRoundingMode' => is_string($value) ? $this->taxRoundingMode = \CommercetoolsSDK\Enums\RoundingModeEnum::from($value) : parent::assignMember($name, $value),
             'taxedPrice' => $value instanceof \stdClass ? $this->taxedPrice = new \CommercetoolsSDK\DTOs\Taxed\PriceDraft($value) : parent::assignMember($name, $value),
             'totalPrice' => $value instanceof \stdClass ? $this->totalPrice = new \CommercetoolsSDK\DTOs\Money($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

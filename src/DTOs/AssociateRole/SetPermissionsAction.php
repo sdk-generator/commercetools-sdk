@@ -16,5 +16,5 @@ final class SetPermissionsAction extends \CommercetoolsSDK\DTOs\AssociateRole\Up
     /**
      * Overrides the current list of Permissions for the AssociateRole.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 }

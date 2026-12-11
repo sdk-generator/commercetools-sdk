@@ -13,7 +13,7 @@ final class JsonOutputFiltering extends \SDKGenerator\Runtime\DTO
     /**
      * Exact dotted paths kept even when they would otherwise match `redact` or `drop`.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $fieldPathsToKeep;
+    public \TypedArray\StringArray $fieldPathsToKeep;
     public \CommercetoolsSDK\DTOs\McpServer\JsonOutputFilteringMatcher $redact;
     /**
      * Placeholder written in place of redacted values. When unset, the MCP Server applies its own default (`[REDACTED]`).
@@ -24,7 +24,7 @@ final class JsonOutputFiltering extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'drop' => $value instanceof \stdClass ? $this->drop = new \CommercetoolsSDK\DTOs\McpServer\JsonOutputFilteringMatcher($value) : parent::assignMember($name, $value),
-            'fieldPathsToKeep' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->fieldPathsToKeep = new \CommercetoolsSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'fieldPathsToKeep' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->fieldPathsToKeep = $list : parent::assignMember($name, $value),
             'redact' => $value instanceof \stdClass ? $this->redact = new \CommercetoolsSDK\DTOs\McpServer\JsonOutputFilteringMatcher($value) : parent::assignMember($name, $value),
             'redactedWith' => is_string($value) ? $this->redactedWith = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

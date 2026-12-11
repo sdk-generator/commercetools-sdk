@@ -13,15 +13,6 @@ final class ParameterOverride extends \SDKGenerator\Runtime\DTO
         'name',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'const' => 'const_',
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'const_' => 'const',
-        'default_' => 'default',
-    ];
-
     /**
      * Restricts accepted values to this set. Mutually exclusive with `const`.
      *
@@ -31,11 +22,11 @@ final class ParameterOverride extends \SDKGenerator\Runtime\DTO
     /**
      * Pins the parameter to a fixed value. Mutually exclusive with `default` and `allowedTypes`.
      */
-    public mixed $const_;
+    public mixed $const;
     /**
      * Default value applied when the caller omits the parameter. Mutually exclusive with `const`.
      */
-    public mixed $default_;
+    public mixed $default;
     /**
      * Replacement description for the parameter, shown to the AI agent.
      */

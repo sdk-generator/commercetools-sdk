@@ -14,7 +14,7 @@ final class BusinessUnitUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * Update actions to be performed on the BusinessUnit.
      */
-    public \CommercetoolsSDK\Collections\My\BusinessUnitUpdate\ActionsCollection $actions;
+    public \CommercetoolsSDK\Collections\My\BusinessUnitUpdateActionArray $actions;
     /**
      * Expected version of the BusinessUnit on which the changes should be applied.
      * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.

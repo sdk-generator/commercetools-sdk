@@ -1,6 +1,6 @@
 # commercetools SDK for PHP: operations
 
-828 operations. Each is a static method of a facade class (`CommercetoolsSDK\...`); configure the SDK once with `CommercetoolsComposableCommerceAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(Resources\...::class)`.
+829 operations. Call the listed static methods after configuring the SDK. With an explicit connection, use the matching class under `CommercetoolsSDK\Resources` through `$client->resource()`. Routes with several placeholders use a generated path group. See the [category example](../README.md#quick-start).
 
 | Operation | HTTP | Path | Call |
 | --- | --- | --- | --- |
@@ -231,7 +231,7 @@
 | Query Extensions | GET | `/{projectKey}/extensions` | `ByProjectKey\Extensions::get()` |
 | Check if Extension exists by Query Predicate | HEAD | `/{projectKey}/extensions` | `ByProjectKey\Extensions::head()` |
 | Create Extension | POST | `/{projectKey}/extensions` | `ByProjectKey\Extensions::post()` |
-| Validate Extension | POST | `/{projectKey}/extensions/validate` | `ByProjectKey\\Extensions\\Validate::post()` |
+| Validate Extension | POST | `/{projectKey}/extensions/validate` | `ByProjectKey\Extensions\Validate::post()` |
 | Delete Extension by Key | DELETE | `/{projectKey}/extensions/key={key}` | `ByProjectKey\Extensions\KeyKey::delete()` |
 | Get Extension by Key | GET | `/{projectKey}/extensions/key={key}` | `ByProjectKey\Extensions\KeyKey::get()` |
 | Check if Extension exists by Key | HEAD | `/{projectKey}/extensions/key={key}` | `ByProjectKey\Extensions\KeyKey::head()` |

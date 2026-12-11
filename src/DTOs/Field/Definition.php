@@ -29,7 +29,7 @@ final class Definition extends \SDKGenerator\Runtime\DTO
      * Defines the visual representation of the field in user interfaces like the Merchant Center.
      * It is only relevant for string-based [FieldTypes](ctp:api:type:FieldType) like [CustomFieldStringType](ctp:api:type:CustomFieldStringType) and [CustomFieldLocalizedStringType](ctp:api:type:CustomFieldLocalizedStringType).
      */
-    public \CommercetoolsSDK\Enums\Field\Definition\InputHintEnum $inputHint;
+    public \CommercetoolsSDK\Enums\InputHintEnum $inputHint;
     public \CommercetoolsSDK\DTOs\LocalizedString $label;
     /**
      * Name of the Custom Field to define.
@@ -51,7 +51,7 @@ final class Definition extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\Field\Definition\InputHintEnum::from($value) : parent::assignMember($name, $value),
+            'inputHint' => is_string($value) ? $this->inputHint = \CommercetoolsSDK\Enums\InputHintEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'required' => is_bool($value) ? $this->required = $value : parent::assignMember($name, $value),
             'type' => $value instanceof \stdClass ? $this->type = new \CommercetoolsSDK\DTOs\Field\Type($value) : parent::assignMember($name, $value),

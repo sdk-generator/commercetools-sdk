@@ -14,12 +14,12 @@ final class SetStateAction extends \CommercetoolsSDK\DTOs\McpServer\UpdateAction
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
-    public \CommercetoolsSDK\Enums\McpServer\State $state;
+    public \CommercetoolsSDK\Enums\InheritanceModeEnum $state;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\McpServer\State::from($value) : parent::assignMember($name, $value),
+            'state' => is_string($value) ? $this->state = \CommercetoolsSDK\Enums\InheritanceModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

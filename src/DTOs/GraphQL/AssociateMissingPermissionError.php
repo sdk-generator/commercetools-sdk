@@ -19,5 +19,5 @@ final class AssociateMissingPermissionError extends \CommercetoolsSDK\DTOs\Graph
     /**
      * The Permissions that the [Associate](ctp:api:type:Associate) performing the action lacks. At least one of these Permissions is needed.
      */
-    public \CommercetoolsSDK\Collections\AssociateMissingPermissionError\PermissionsCollection $permissions;
+    public \CommercetoolsSDK\Collections\PermissionEnumArray $permissions;
 }

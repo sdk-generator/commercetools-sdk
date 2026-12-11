@@ -23,7 +23,7 @@ final class DeliveryPayload extends \CommercetoolsSDK\DTOs\Subscription\Notifica
     /**
      * The data describing the event that has taken place.
      */
-    public \CommercetoolsSDK\DTOs\Event\DeliveryPayload\DataDTO $data;
+    public \stdClass $data;
     /**
      * Unique identifier of the Event.
      */
@@ -32,7 +32,7 @@ final class DeliveryPayload extends \CommercetoolsSDK\DTOs\Subscription\Notifica
      * The type of resource targeted by the Event.
      */
     public string $resourceType;
-    public \CommercetoolsSDK\Enums\Event\Type $type;
+    public \CommercetoolsSDK\Enums\Type\EventEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -40,7 +40,7 @@ final class DeliveryPayload extends \CommercetoolsSDK\DTOs\Subscription\Notifica
             'createdAt' => is_string($value) ? $this->createdAt = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'resourceType' => is_string($value) ? $this->resourceType = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Event\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\EventEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

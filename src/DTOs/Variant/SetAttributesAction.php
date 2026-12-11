@@ -14,7 +14,7 @@ final class SetAttributesAction extends \CommercetoolsSDK\DTOs\Variant\UpdateAct
     /**
      * Attributes to set for the Variant according to the respective [AttributeDefinition](ctp:api:type:AttributeDefinition).
      */
-    public \CommercetoolsSDK\Collections\ValueVariant12Collection $attributes;
+    public \CommercetoolsSDK\Collections\AttributeArray $attributes;
     /**
      * Whether only the staged attributes are updated. If `false`, both the current and staged attributes are updated.
      */
@@ -23,7 +23,7 @@ final class SetAttributesAction extends \CommercetoolsSDK\DTOs\Variant\UpdateAct
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\ValueVariant12Collection(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
+            'attributes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->attributes = new \CommercetoolsSDK\Collections\AttributeArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Attribute::class)) : parent::assignMember($name, $value),
             'staged' => is_bool($value) ? $this->staged = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

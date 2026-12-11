@@ -23,7 +23,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * Supporting files. Repeat this part for each file. Maximum of 3 files, 20 MB each. Allowed content types: `application/pdf`, `text/plain`, `text/csv`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `message/rfc822`, `text/markdown`, `text/html`.
      */
-    public \CommercetoolsSDK\Collections\StringCollection $files {
+    public \TypedArray\StringArray $files {
         set {
             $this->assigning('files', $value);
             $this->files = $value;
