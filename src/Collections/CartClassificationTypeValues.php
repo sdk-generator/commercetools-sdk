@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\CustomFieldLocalizedEnumValue;
+use \TypedArray\TypedCollection;
+
+final class CartClassificationTypeValues extends TypedCollection
+{
+    protected CustomFieldLocalizedEnumValue $type;
+}

@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{CustomLineItemReturnItem, LineItemReturnItem};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class ReturnInfoItems extends TypedCollection
+{
+    #[Discriminator('type', ['CustomLineItemReturnItem' => CustomLineItemReturnItem::class, 'LineItemReturnItem' => LineItemReturnItem::class])]
+    protected CustomLineItemReturnItem|LineItemReturnItem $type;
+}

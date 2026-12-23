@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    InventoryEntryAddQuantityAction, InventoryEntryChangeQuantityAction, InventoryEntryRemoveQuantityAction,
+    InventoryEntrySetCustomFieldAction, InventoryEntrySetCustomTypeAction, InventoryEntrySetExpectedDeliveryAction,
+    InventoryEntrySetInventoryLimitsAction, InventoryEntrySetKeyAction, InventoryEntrySetReorderPointAction,
+    InventoryEntrySetReservationExpirationInMinutesAction, InventoryEntrySetRestockableInDaysAction,
+    InventoryEntrySetSafetyStockAction, InventoryEntrySetSupplyChannelAction
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class InventoryEntryUpdateActions extends TypedCollection
+{
+    #[Discriminator('action', ['addQuantity' => InventoryEntryAddQuantityAction::class, 'changeQuantity' => InventoryEntryChangeQuantityAction::class, 'removeQuantity' => InventoryEntryRemoveQuantityAction::class, 'setCustomField' => InventoryEntrySetCustomFieldAction::class, 'setCustomType' => InventoryEntrySetCustomTypeAction::class, 'setExpectedDelivery' => InventoryEntrySetExpectedDeliveryAction::class, 'setInventoryLimits' => InventoryEntrySetInventoryLimitsAction::class, 'setKey' => InventoryEntrySetKeyAction::class, 'setReorderPoint' => InventoryEntrySetReorderPointAction::class, 'setReservationExpirationInMinutes' => InventoryEntrySetReservationExpirationInMinutesAction::class, 'setRestockableInDays' => InventoryEntrySetRestockableInDaysAction::class, 'setSafetyStock' => InventoryEntrySetSafetyStockAction::class, 'setSupplyChannel' => InventoryEntrySetSupplyChannelAction::class])]
+    protected InventoryEntryAddQuantityAction|InventoryEntryChangeQuantityAction|InventoryEntryRemoveQuantityAction|InventoryEntrySetCustomFieldAction|InventoryEntrySetCustomTypeAction|InventoryEntrySetExpectedDeliveryAction|InventoryEntrySetInventoryLimitsAction|InventoryEntrySetKeyAction|InventoryEntrySetReorderPointAction|InventoryEntrySetReservationExpirationInMinutesAction|InventoryEntrySetRestockableInDaysAction|InventoryEntrySetSafetyStockAction|InventoryEntrySetSupplyChannelAction $type;
+}

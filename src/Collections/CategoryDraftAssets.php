@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\AssetDraft;
+use \TypedArray\TypedCollection;
+
+final class CategoryDraftAssets extends TypedCollection
+{
+    protected AssetDraft $type;
+}

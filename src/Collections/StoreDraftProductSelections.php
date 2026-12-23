@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\ProductSelectionSettingDraft;
+use \TypedArray\TypedCollection;
+
+final class StoreDraftProductSelections extends TypedCollection
+{
+    protected ProductSelectionSettingDraft $type;
+}

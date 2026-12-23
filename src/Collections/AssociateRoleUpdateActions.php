@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    AssociateRoleAddPermissionAction, AssociateRoleChangeBuyerAssignableAction, AssociateRoleRemovePermissionAction,
+    AssociateRoleSetCustomFieldAction, AssociateRoleSetCustomTypeAction, AssociateRoleSetNameAction,
+    AssociateRoleSetPermissionsAction
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class AssociateRoleUpdateActions extends TypedCollection
+{
+    #[Discriminator('action', ['addPermission' => AssociateRoleAddPermissionAction::class, 'changeBuyerAssignable' => AssociateRoleChangeBuyerAssignableAction::class, 'removePermission' => AssociateRoleRemovePermissionAction::class, 'setCustomField' => AssociateRoleSetCustomFieldAction::class, 'setCustomType' => AssociateRoleSetCustomTypeAction::class, 'setName' => AssociateRoleSetNameAction::class, 'setPermissions' => AssociateRoleSetPermissionsAction::class])]
+    protected AssociateRoleAddPermissionAction|AssociateRoleChangeBuyerAssignableAction|AssociateRoleRemovePermissionAction|AssociateRoleSetCustomFieldAction|AssociateRoleSetCustomTypeAction|AssociateRoleSetNameAction|AssociateRoleSetPermissionsAction $type;
+}

@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \CommercetoolsSDK\Enums\BusinessUnitSearchStatus;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ProjectChangeOrderSearchStatusAction extends DTO
+{
+    #[Required]
+    public string $action;
+
+    #[Required]
+    public BusinessUnitSearchStatus $status;
+}

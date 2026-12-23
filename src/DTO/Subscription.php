@@ -1,0 +1,49 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \CommercetoolsSDK\Collections\{SubscriptionChanges, SubscriptionEvents, SubscriptionMessages};
+use \CommercetoolsSDK\Enums\SubscriptionHealthStatus;
+use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Subscription extends DTO
+{
+    #[Required]
+    public string $createdAt;
+
+    #[Required]
+    public string $id;
+
+    #[Required]
+    public string $lastModifiedAt;
+
+    #[Required]
+    public int $version;
+
+    #[Required]
+    public SubscriptionChanges $changes;
+
+    public CreatedBy $createdBy;
+
+    #[Discriminator('type', ['AzureServiceBus' => AzureServiceBusDestination::class, 'ConfluentCloud' => ConfluentCloudDestination::class, 'EventBridge' => EventBridgeDestination::class, 'EventGrid' => AzureEventGridDestination::class, 'GoogleCloudPubSub' => GoogleCloudPubSubDestination::class, 'IronMQ' => IronMqDestination::class, 'SNS' => SnsDestination::class, 'SQS' => SqsDestination::class]), Required]
+    public AzureEventGridDestination|AzureServiceBusDestination|ConfluentCloudDestination|EventBridgeDestination|GoogleCloudPubSubDestination|IronMqDestination|SnsDestination|SqsDestination $destination;
+
+    #[Required]
+    public SubscriptionEvents $events;
+
+    #[Discriminator('type', ['CloudEvents' => CloudEventsFormat::class, 'Platform' => PlatformFormat::class]), Required]
+    public CloudEventsFormat|PlatformFormat $format;
+
+    #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
+    public string $key;
+
+    public LastModifiedBy $lastModifiedBy;
+
+    #[Required]
+    public SubscriptionMessages $messages;
+
+    #[Required]
+    public SubscriptionHealthStatus $status;
+}

@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    AgentFileNotProcessedWarning, AgentProductsNotFoundWarning, CannotChangeReservationExpiryWarning,
+    CannotCreateReservationWarning, CannotUpdateReservationWarning, ImageProcessingOngoingWarning,
+    StoreSettingOngoingWarning
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class ProductTailoringWarnings extends TypedCollection
+{
+    #[Discriminator('code', ['CannotChangeReservationExpiry' => CannotChangeReservationExpiryWarning::class, 'CannotCreateReservation' => CannotCreateReservationWarning::class, 'CannotUpdateReservation' => CannotUpdateReservationWarning::class, 'FileNotProcessed' => AgentFileNotProcessedWarning::class, 'ImageProcessingOngoing' => ImageProcessingOngoingWarning::class, 'ProductsNotFound' => AgentProductsNotFoundWarning::class, 'StoreSettingOngoing' => StoreSettingOngoingWarning::class])]
+    protected AgentFileNotProcessedWarning|AgentProductsNotFoundWarning|CannotChangeReservationExpiryWarning|CannotCreateReservationWarning|CannotUpdateReservationWarning|ImageProcessingOngoingWarning|StoreSettingOngoingWarning $type;
+}

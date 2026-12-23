@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\RuleRequesterDraft;
+use \TypedArray\TypedCollection;
+
+final class ApprovalRuleDraftRequesters extends TypedCollection
+{
+    protected RuleRequesterDraft $type;
+}

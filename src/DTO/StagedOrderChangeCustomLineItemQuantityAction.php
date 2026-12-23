@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \SDKRuntime\Attributes\{Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class StagedOrderChangeCustomLineItemQuantityAction extends DTO
+{
+    #[Required]
+    public string $action;
+
+    public string $customLineItemId;
+
+    public string $customLineItemKey;
+
+    #[Required, Range(min: 0)]
+    public int $quantity;
+}

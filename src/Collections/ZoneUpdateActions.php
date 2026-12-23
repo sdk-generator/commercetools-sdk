@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    ZoneAddLocationAction, ZoneChangeNameAction, ZoneRemoveLocationAction, ZoneSetDescriptionAction, ZoneSetKeyAction
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class ZoneUpdateActions extends TypedCollection
+{
+    #[Discriminator('action', ['addLocation' => ZoneAddLocationAction::class, 'changeName' => ZoneChangeNameAction::class, 'removeLocation' => ZoneRemoveLocationAction::class, 'setDescription' => ZoneSetDescriptionAction::class, 'setKey' => ZoneSetKeyAction::class])]
+    protected ZoneAddLocationAction|ZoneChangeNameAction|ZoneRemoveLocationAction|ZoneSetDescriptionAction|ZoneSetKeyAction $type;
+}

@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \CommercetoolsSDK\Enums\IntervalUnit;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class StandardSchedule extends DTO
+{
+    #[Required]
+    public string $type;
+
+    #[Required]
+    public IntervalUnit $intervalUnit;
+
+    #[Required]
+    public int $value;
+}

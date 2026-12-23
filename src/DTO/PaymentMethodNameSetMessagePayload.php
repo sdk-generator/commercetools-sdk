@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PaymentMethodNameSetMessagePayload extends DTO
+{
+    #[Required]
+    public string $type;
+
+    public LocalizedString $name;
+
+    public LocalizedString $oldName;
+}

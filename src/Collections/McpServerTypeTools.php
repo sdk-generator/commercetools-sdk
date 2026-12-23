@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\McpServerTypeTool;
+use \TypedArray\TypedCollection;
+
+final class McpServerTypeTools extends TypedCollection
+{
+    protected McpServerTypeTool $type;
+}

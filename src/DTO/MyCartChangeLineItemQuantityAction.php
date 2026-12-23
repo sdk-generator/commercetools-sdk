@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \SDKRuntime\Attributes\{Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class MyCartChangeLineItemQuantityAction extends DTO
+{
+    #[Required]
+    public string $action;
+
+    public Money $externalPrice;
+
+    public ExternalLineItemTotalPrice $externalTotalPrice;
+
+    public string $lineItemId;
+
+    public string $lineItemKey;
+
+    #[Required, Range(min: 0)]
+    public int $quantity;
+}

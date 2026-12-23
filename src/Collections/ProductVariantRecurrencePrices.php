@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\Price;
+use \TypedArray\TypedCollection;
+
+final class ProductVariantRecurrencePrices extends TypedCollection
+{
+    protected Price $type;
+}

@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTO;
+
+use \CommercetoolsSDK\Collections\InheritedAssociateAssociateRoleAssignments;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class InheritedAssociate extends DTO
+{
+    #[Required]
+    public InheritedAssociateAssociateRoleAssignments $associateRoleAssignments;
+
+    #[Required]
+    public CustomerReference $customer;
+}

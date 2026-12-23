@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    TaxCategoryAddTaxRateAction, TaxCategoryChangeNameAction, TaxCategoryRemoveTaxRateAction,
+    TaxCategoryReplaceTaxRateAction, TaxCategorySetDescriptionAction, TaxCategorySetKeyAction
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class TaxCategoryUpdateActions extends TypedCollection
+{
+    #[Discriminator('action', ['addTaxRate' => TaxCategoryAddTaxRateAction::class, 'changeName' => TaxCategoryChangeNameAction::class, 'removeTaxRate' => TaxCategoryRemoveTaxRateAction::class, 'replaceTaxRate' => TaxCategoryReplaceTaxRateAction::class, 'setDescription' => TaxCategorySetDescriptionAction::class, 'setKey' => TaxCategorySetKeyAction::class])]
+    protected TaxCategoryAddTaxRateAction|TaxCategoryChangeNameAction|TaxCategoryRemoveTaxRateAction|TaxCategoryReplaceTaxRateAction|TaxCategorySetDescriptionAction|TaxCategorySetKeyAction $type;
+}

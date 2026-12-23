@@ -1,0 +1,68 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Api;
+
+use \Closure;
+use \UnexpectedValueException;
+use \CommercetoolsSDK\CommercetoolsSDK;
+use \CommercetoolsSDK\DTO\{Cart, ErrorResponse};
+use \CommercetoolsSDK\Headers\GetByProjectKeyCartsCustomerIdCustomerIdResponse200Headers;
+use \CommercetoolsSDK\Path\CustomerIdProjectKeyPath970cb310;
+use \CommercetoolsSDK\Query\ExpandQuery5747c32a;
+use \Psr\Http\Message\ResponseInterface;
+use \SDKClient\Methods;
+use \SDKRuntime\Connector;
+
+final class CartsCustomerIdCustomerIdApi extends CommercetoolsSDK
+{
+    /**
+     * @param (Closure(ResponseInterface): void)|null $onResponse
+     * @see GetByProjectKeyCartsCustomerIdCustomerIdResponse200Headers::fromResponse() HTTP 200
+     */
+    public static function getByProjectKey(
+        CustomerIdProjectKeyPath970cb310 $path,
+        ?ExpandQuery5747c32a $query = null,
+        ?Closure $onResponse = null,
+        ?Connector $connector = null,
+    ): Cart {
+        /** @var Cart $result */
+        $result = self::call(
+            method: Methods::GET,
+            uri: '/{projectKey}/carts/customer-id={customerId}',
+            path: $path,
+            query: $query,
+            requirements: [
+                [
+                    'oauth_2_0' => [
+                        'view_orders:' . $path->projectKey,
+                    ],
+                ],
+            ],
+            responses: [200 => Cart::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => null, 500 => ErrorResponse::class, 502 => ErrorResponse::class, 503 => ErrorResponse::class],
+            onResponse: $onResponse,
+            connector: self::connection($connector),
+        ) ?? throw new UnexpectedValueException('Missing response body.');
+        return $result;
+    }
+
+    public static function headByProjectKey(
+        CustomerIdProjectKeyPath970cb310 $path,
+        ?Connector $connector = null,
+    ): void {
+        self::call(
+            method: Methods::HEAD,
+            uri: '/{projectKey}/carts/customer-id={customerId}',
+            path: $path,
+            requirements: [
+                [
+                    'oauth_2_0' => [
+                        'view_orders:' . $path->projectKey,
+                    ],
+                ],
+            ],
+            responses: [200 => null, 404 => null],
+            connector: self::connection($connector),
+        );
+    }
+}

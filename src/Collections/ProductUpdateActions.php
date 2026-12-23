@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Collections;
+
+use \CommercetoolsSDK\DTO\{
+    ProductAddAssetAction, ProductAddExternalImageAction, ProductAddPriceAction, ProductAddToCategoryAction,
+    ProductAddVariantAction, ProductChangeAssetNameAction, ProductChangeAssetOrderAction,
+    ProductChangeMasterVariantAction, ProductChangeNameAction, ProductChangePriceAction, ProductChangeSlugAction,
+    ProductLegacySetSkuAction, ProductMoveImageToPositionAction, ProductPublishAction, ProductRemoveAssetAction,
+    ProductRemoveFromCategoryAction, ProductRemoveImageAction, ProductRemovePriceAction, ProductRemoveVariantAction,
+    ProductRevertStagedChangesAction, ProductRevertStagedVariantChangesAction, ProductSetAssetCustomFieldAction,
+    ProductSetAssetCustomTypeAction, ProductSetAssetDescriptionAction, ProductSetAssetKeyAction,
+    ProductSetAssetSourcesAction, ProductSetAssetTagsAction, ProductSetAttributeAction,
+    ProductSetAttributeInAllVariantsAction, ProductSetCategoryOrderHintAction, ProductSetDefaultVariantAction,
+    ProductSetDescriptionAction, ProductSetDiscountedPriceAction, ProductSetImageLabelAction, ProductSetKeyAction,
+    ProductSetMetaDescriptionAction, ProductSetMetaKeywordsAction, ProductSetMetaTitleAction, ProductSetPriceKeyAction,
+    ProductSetPriceModeAction, ProductSetPricesAction, ProductSetProductAttributeAction,
+    ProductSetProductPriceCustomFieldAction, ProductSetProductPriceCustomTypeAction, ProductSetProductVariantKeyAction,
+    ProductSetSearchKeywordsAction, ProductSetSkuAction, ProductSetTaxCategoryAction, ProductTransitionStateAction,
+    ProductUnpublishAction
+};
+use \SDKRuntime\Attributes\Discriminator;
+use \TypedArray\TypedCollection;
+
+final class ProductUpdateActions extends TypedCollection
+{
+    #[Discriminator('action', ['addAsset' => ProductAddAssetAction::class, 'addExternalImage' => ProductAddExternalImageAction::class, 'addPrice' => ProductAddPriceAction::class, 'addToCategory' => ProductAddToCategoryAction::class, 'addVariant' => ProductAddVariantAction::class, 'changeAssetName' => ProductChangeAssetNameAction::class, 'changeAssetOrder' => ProductChangeAssetOrderAction::class, 'changeMasterVariant' => ProductChangeMasterVariantAction::class, 'changeName' => ProductChangeNameAction::class, 'changePrice' => ProductChangePriceAction::class, 'changeSlug' => ProductChangeSlugAction::class, 'moveImageToPosition' => ProductMoveImageToPositionAction::class, 'publish' => ProductPublishAction::class, 'removeAsset' => ProductRemoveAssetAction::class, 'removeFromCategory' => ProductRemoveFromCategoryAction::class, 'removeImage' => ProductRemoveImageAction::class, 'removePrice' => ProductRemovePriceAction::class, 'removeVariant' => ProductRemoveVariantAction::class, 'revertStagedChanges' => ProductRevertStagedChangesAction::class, 'revertStagedVariantChanges' => ProductRevertStagedVariantChangesAction::class, 'setAssetCustomField' => ProductSetAssetCustomFieldAction::class, 'setAssetCustomType' => ProductSetAssetCustomTypeAction::class, 'setAssetDescription' => ProductSetAssetDescriptionAction::class, 'setAssetKey' => ProductSetAssetKeyAction::class, 'setAssetSources' => ProductSetAssetSourcesAction::class, 'setAssetTags' => ProductSetAssetTagsAction::class, 'setAttribute' => ProductSetAttributeAction::class, 'setAttributeInAllVariants' => ProductSetAttributeInAllVariantsAction::class, 'setCategoryOrderHint' => ProductSetCategoryOrderHintAction::class, 'setDefaultVariant' => ProductSetDefaultVariantAction::class, 'setDescription' => ProductSetDescriptionAction::class, 'setDiscountedPrice' => ProductSetDiscountedPriceAction::class, 'setImageLabel' => ProductSetImageLabelAction::class, 'setKey' => ProductSetKeyAction::class, 'setMetaDescription' => ProductSetMetaDescriptionAction::class, 'setMetaKeywords' => ProductSetMetaKeywordsAction::class, 'setMetaTitle' => ProductSetMetaTitleAction::class, 'setPriceKey' => ProductSetPriceKeyAction::class, 'setPriceMode' => ProductSetPriceModeAction::class, 'setPrices' => ProductSetPricesAction::class, 'setProductAttribute' => ProductSetProductAttributeAction::class, 'setProductPriceCustomField' => ProductSetProductPriceCustomFieldAction::class, 'setProductPriceCustomType' => ProductSetProductPriceCustomTypeAction::class, 'setProductVariantKey' => ProductSetProductVariantKeyAction::class, 'setSKU' => ProductLegacySetSkuAction::class, 'setSearchKeywords' => ProductSetSearchKeywordsAction::class, 'setSku' => ProductSetSkuAction::class, 'setTaxCategory' => ProductSetTaxCategoryAction::class, 'transitionState' => ProductTransitionStateAction::class, 'unpublish' => ProductUnpublishAction::class])]
+    protected ProductAddAssetAction|ProductAddExternalImageAction|ProductAddPriceAction|ProductAddToCategoryAction|ProductAddVariantAction|ProductChangeAssetNameAction|ProductChangeAssetOrderAction|ProductChangeMasterVariantAction|ProductChangeNameAction|ProductChangePriceAction|ProductChangeSlugAction|ProductLegacySetSkuAction|ProductMoveImageToPositionAction|ProductPublishAction|ProductRemoveAssetAction|ProductRemoveFromCategoryAction|ProductRemoveImageAction|ProductRemovePriceAction|ProductRemoveVariantAction|ProductRevertStagedVariantChangesAction|ProductSetAssetCustomFieldAction|ProductSetAssetCustomTypeAction|ProductSetAssetDescriptionAction|ProductSetAssetKeyAction|ProductSetAssetSourcesAction|ProductSetAssetTagsAction|ProductSetAttributeAction|ProductSetAttributeInAllVariantsAction|ProductSetCategoryOrderHintAction|ProductSetDefaultVariantAction|ProductSetDescriptionAction|ProductSetDiscountedPriceAction|ProductSetImageLabelAction|ProductSetKeyAction|ProductSetMetaDescriptionAction|ProductSetMetaKeywordsAction|ProductSetMetaTitleAction|ProductSetPriceKeyAction|ProductSetPriceModeAction|ProductSetPricesAction|ProductSetProductAttributeAction|ProductSetProductPriceCustomFieldAction|ProductSetProductPriceCustomTypeAction|ProductSetProductVariantKeyAction|ProductSetSearchKeywordsAction|ProductSetSkuAction|ProductSetTaxCategoryAction|ProductTransitionStateAction|ProductRevertStagedChangesAction|ProductUnpublishAction $type;
+}
