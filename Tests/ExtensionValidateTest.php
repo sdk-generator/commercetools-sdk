@@ -4,64 +4,53 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use CommercetoolsSDK\ByProjectKey\Extensions\Validate;
-use CommercetoolsSDK\Client;
-use CommercetoolsSDK\Collections\ActionEnumArray;
-use CommercetoolsSDK\Collections\Extension\TriggerArray;
-use CommercetoolsSDK\Configuration;
-use CommercetoolsSDK\DTOs\Extension\Draft;
-use CommercetoolsSDK\DTOs\Extension\Trigger;
-use CommercetoolsSDK\DTOs\HttpDestination;
-use CommercetoolsSDK\Enums\ActionEnum;
-use CommercetoolsSDK\Enums\ResourceTypeIdEnum;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
-use Psr\Http\Client\ClientInterface;
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \CommercetoolsSDK\Api\ExtensionsValidateApi;
+use \CommercetoolsSDK\Collections\{ExtensionDraftTriggers, ExtensionTriggerActions};
+use \CommercetoolsSDK\DTO\{ExtensionDraft, ExtensionTrigger, HttpDestination};
+use \CommercetoolsSDK\Enums\{ExtensionAction, ExtensionResourceTypeId};
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
 
 final class ExtensionValidateTest extends TestCase
 {
     public function testValidationUsesTheTypedDraftAndAcceptsAnEmptyObject(): void
     {
-        $transport = $this->createMock(ClientInterface::class);
-        $transport->expects($this->once())
-            ->method('sendRequest')
-            ->willReturnCallback(static function (RequestInterface $request): ResponseInterface {
+        $transport = $this->createMock(Transport::class);
+        $transport->expects($this->once())->method('send')
+            ->willReturnCallback(static function (RequestInterface $request): Response {
                 self::assertSame('POST', $request->getMethod());
                 self::assertSame('/fixture-project/extensions/validate', $request->getUri()->getPath());
                 self::assertSame('Bearer fixture-token', $request->getHeaderLine('Authorization'));
-                $wire = json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR);
-                self::assertSame([
-                    'destination' => ['type' => 'HTTP', 'url' => 'https://receiver.example.test/extension'],
-                    'triggers' => [['resourceTypeId' => 'cart', 'actions' => ['Create']]],
-                ], [
-                    'destination' => ['type' => $wire['destination']['type'], 'url' => $wire['destination']['url']],
-                    'triggers' => [[
-                        'resourceTypeId' => $wire['triggers'][0]['resourceTypeId'],
-                        'actions' => $wire['triggers'][0]['actions'],
-                    ]],
-                ]);
+                self::assertJsonStringEqualsJsonString(
+                    '{"destination":{"type":"HTTP","url":"https://receiver.example.test/extension"},
+                      "triggers":[{"resourceTypeId":"cart","actions":["Create"]}]}',
+                    (string) $request->getBody(),
+                );
+
                 return new Response(200, ['Content-Type' => 'application/json'], '{}');
             });
 
-        $configuration = new Configuration();
-        $configuration->baseUrl = 'https://api.example.test';
-        $configuration->httpClient = $transport;
-        $configuration->securityCredentials = new SecurityCredentials(['oauth_2_0' => 'fixture-token']);
-        Client::configure($configuration);
+        $connector = new Connector(
+            'https://api.example.test',
+            http_errors: true,
+            transport: $transport,
+            security: new Security(['oauth_2_0' => new Bearer('fixture-token')]),
+        );
 
         $destination = new HttpDestination();
         $destination->type = 'HTTP';
         $destination->url = 'https://receiver.example.test/extension';
-        $trigger = new Trigger();
-        $trigger->resourceTypeId = ResourceTypeIdEnum::Cart;
-        $trigger->actions = new ActionEnumArray([ActionEnum::Create]);
-        $draft = new Draft();
+        $trigger = new ExtensionTrigger();
+        $trigger->resourceTypeId = ExtensionResourceTypeId::Cart;
+        $trigger->actions = new ExtensionTriggerActions([ExtensionAction::Create]);
+        $draft = new ExtensionDraft();
         $draft->destination = $destination;
-        $draft->triggers = new TriggerArray([$trigger]);
+        $draft->triggers = new ExtensionDraftTriggers([$trigger]);
 
-        Validate::post('fixture-project', $draft);
+        ExtensionsValidateApi::postByProjectKey('fixture-project', $draft, connector: $connector);
     }
 }

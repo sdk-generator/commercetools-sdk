@@ -1,5 +1,34 @@
 # commercetools SDK for PHP: operations
 
+## Runtime 4 preview
+
+Supply your region's API URL and token endpoint. The token needs only one accepted scope for this operation. This example requests `view_categories` for the selected project.
+
+```php
+use \CommercetoolsSDK\Api\CategoriesApi;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKClient\Authentication\OAuth2\ClientCredentials;
+use \SDKRuntime\Connector;
+
+$provider = new ClientCredentials(
+    $tokenUrl,
+    $clientId,
+    $clientSecret,
+    scopes: ['view_categories:' . $projectKey],
+);
+$connector = new Connector(
+    $apiUrl,
+    http_errors: true,
+    security: new Security(['oauth_2_0' => new Bearer($provider)]),
+);
+
+$categories = CategoriesApi::getByProjectKey($projectKey, connector: $connector);
+```
+
+Extension validation uses `manage_extensions` for the project. The [extension test](../Tests/ExtensionValidateTest.php) builds an `ExtensionDraft` and checks the outgoing HTTP destination and trigger.
+
+## Runtime 3 operation index
+
 829 operations. Call the listed static methods after configuring the SDK. With an explicit connection, use the matching class under `CommercetoolsSDK\Resources` through `$client->resource()`. Routes with several placeholders use a generated path group. See the [category example](../README.md#quick-start).
 
 | Operation | HTTP | Path | Call |

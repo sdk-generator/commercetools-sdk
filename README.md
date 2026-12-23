@@ -11,6 +11,12 @@ Products, product projections, categories, carts, orders, payments, customers, d
 
 > Unofficial. Not affiliated with, endorsed by or supported by commercetools GmbH. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+The [category example](docs/OPERATIONS.md#runtime-4-preview) uses a project-scoped token. See the offline tests for [OAuth 2.0](Tests/CategoryOAuthTest.php) and [extension validation](Tests/ExtensionValidateTest.php).
+
+The remaining sections describe the Runtime 3 package.
+
 ## Why this SDK
 
 - **Polymorphism kept.** RAML `discriminator`s (update actions, messages, price modes...) become discriminated models: the SDK reads each object as its own subtype.

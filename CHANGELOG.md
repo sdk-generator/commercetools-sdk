@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Use a Runtime 4 connector to list categories with one project-scoped permission.
+- Test the typed extension draft, its serialized triggers and the empty validation response.
+
 ## [0.5.0] — 2026-12-11
 
 Regenerated from the same RAML revision against `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`. All 829 generated operations remain available.
