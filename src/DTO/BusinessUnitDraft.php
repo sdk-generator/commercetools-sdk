@@ -7,7 +7,9 @@ use \CommercetoolsSDK\Collections\{
     BusinessUnitDraftAddresses, BusinessUnitDraftAssociates, BusinessUnitDraftCustomerGroupAssignments,
     BusinessUnitDraftStores, Integers
 };
-use \CommercetoolsSDK\Enums\{ApprovalRuleStatus, BusinessUnitApprovalRuleMode, BusinessUnitStoreMode, BusinessUnitType};
+use \CommercetoolsSDK\Enums\{
+    BusinessUnitApprovalRuleMode, BusinessUnitAssociateMode, BusinessUnitStoreMode, BusinessUnitType, Status2
+};
 use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -17,7 +19,7 @@ final class BusinessUnitDraft extends DTO
 
     public BusinessUnitApprovalRuleMode $approvalRuleMode;
 
-    public BusinessUnitApprovalRuleMode $associateMode;
+    public BusinessUnitAssociateMode $associateMode;
 
     #[Items(max: 2000)]
     public BusinessUnitDraftAssociates $associates;
@@ -42,7 +44,7 @@ final class BusinessUnitDraft extends DTO
 
     public Integers $shippingAddresses;
 
-    public ApprovalRuleStatus $status;
+    public Status2 $status;
 
     public BusinessUnitStoreMode $storeMode;
 

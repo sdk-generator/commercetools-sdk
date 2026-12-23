@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\FreezeStrategy;
+use \CommercetoolsSDK\Enums\Strategy;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -12,5 +12,5 @@ final class CartFreezeCartAction extends DTO
     #[Required]
     public string $action;
 
-    public FreezeStrategy $strategy;
+    public Strategy $strategy;
 }

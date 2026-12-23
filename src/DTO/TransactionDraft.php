@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\{TransactionState, TransactionType};
+use \CommercetoolsSDK\Enums\{State2, TransactionType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +18,7 @@ final class TransactionDraft extends DTO
 
     public string $interfaceId;
 
-    public TransactionState $state;
+    public State2 $state;
 
     public string $timestamp;
 

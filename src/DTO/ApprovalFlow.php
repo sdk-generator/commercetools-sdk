@@ -7,7 +7,7 @@ use \CommercetoolsSDK\Collections\{
     ApprovalFlowApprovals, ApprovalFlowCurrentTierPendingApprovers, ApprovalFlowEligibleApprovers,
     ApprovalFlowPendingApprovers, ApprovalFlowRules
 };
-use \CommercetoolsSDK\Enums\ApprovalFlowStatus;
+use \CommercetoolsSDK\Enums\Status;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -55,5 +55,5 @@ final class ApprovalFlow extends DTO
     public ApprovalFlowRules $rules;
 
     #[Required]
-    public ApprovalFlowStatus $status;
+    public Status $status;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\{OrderSearchMatchType, SearchFieldType};
+use \CommercetoolsSDK\Enums\{SearchFieldType, SearchMatchType};
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +18,7 @@ final class SearchFullTextPrefixValue extends DTO
 
     public string $language;
 
-    public OrderSearchMatchType $mustMatch;
+    public SearchMatchType $mustMatch;
 
     #[Required, NullableField]
     public mixed $value;

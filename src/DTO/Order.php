@@ -8,8 +8,8 @@ use \CommercetoolsSDK\Collections\{
     OrderRefusedGifts, OrderReturnInfo, OrderShipping, OrderSyncInfo
 };
 use \CommercetoolsSDK\Enums\{
-    CartOrigin, InventoryMode, OrderState, PaymentState, RoundingMode, ShipmentState, ShippingMode, TaxCalculationMode,
-    TaxMode
+    InventoryMode, OrderState, Origin, PaymentState, PriceRoundingMode, ShipmentState, ShippingMode, TaxCalculationMode,
+    TaxMode, TaxRoundingMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -84,13 +84,13 @@ final class Order extends DTO
     public OrderState $orderState;
 
     #[Required]
-    public CartOrigin $origin;
+    public Origin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public RoundingMode $priceRoundingMode;
+    public PriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -133,7 +133,7 @@ final class Order extends DTO
 
     public TaxMode $taxMode;
 
-    public RoundingMode $taxRoundingMode;
+    public TaxRoundingMode $taxRoundingMode;
 
     public TaxedPrice $taxedPrice;
 

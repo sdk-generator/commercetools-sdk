@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\AssociateRoleInheritanceMode;
+use \CommercetoolsSDK\Enums\McpServerState;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class McpServerSetStateAction extends DTO
     public string $action;
 
     #[Required]
-    public AssociateRoleInheritanceMode $state;
+    public McpServerState $state;
 }

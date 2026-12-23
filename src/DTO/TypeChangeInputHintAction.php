@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\TextInputHint;
+use \CommercetoolsSDK\Enums\TypeTextInputHint;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,5 +16,5 @@ final class TypeChangeInputHintAction extends DTO
     public string $fieldName;
 
     #[Required]
-    public TextInputHint $inputHint;
+    public TypeTextInputHint $inputHint;
 }

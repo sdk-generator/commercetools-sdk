@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\BusinessUnitSearchStatus;
+use \CommercetoolsSDK\Enums\CustomerSearchStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ProjectChangeCustomerSearchStatusAction extends DTO
     public string $action;
 
     #[Required]
-    public BusinessUnitSearchStatus $status;
+    public CustomerSearchStatus $status;
 }

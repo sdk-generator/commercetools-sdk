@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\{AssociateRoleInheritanceMode, McpServerAuthenticationMode};
+use \CommercetoolsSDK\Enums\{McpServerAuthenticationMode, McpServerState};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class McpServer extends DTO
     public LocalizedString $name;
 
     #[Required]
-    public AssociateRoleInheritanceMode $state;
+    public McpServerState $state;
 }

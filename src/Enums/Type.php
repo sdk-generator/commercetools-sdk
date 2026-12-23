@@ -5,6 +5,6 @@ namespace CommercetoolsSDK\Enums;
 
 enum Type: string
 {
-    case Custom = 'custom';
-    case Whitespace = 'whitespace';
+    case CentPrecision = 'centPrecision';
+    case HighPrecision = 'highPrecision';
 }

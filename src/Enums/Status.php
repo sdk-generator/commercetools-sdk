@@ -5,6 +5,7 @@ namespace CommercetoolsSDK\Enums;
 
 enum Status: string
 {
-    case Fail = 'Fail';
-    case Success = 'Success';
+    case Approved = 'Approved';
+    case Pending = 'Pending';
+    case Rejected = 'Rejected';
 }

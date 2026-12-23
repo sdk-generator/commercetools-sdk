@@ -8,7 +8,8 @@ use \CommercetoolsSDK\Collections\{
     CartRefusedGifts, CartShipping, CartWarnings
 };
 use \CommercetoolsSDK\Enums\{
-    CartOrigin, CartState, FreezeStrategy, InventoryMode, RoundingMode, ShippingMode, TaxCalculationMode, TaxMode
+    CartState, FreezeStrategy, InventoryMode, Origin, PriceRoundingMode, ShippingMode, TaxCalculationMode, TaxMode,
+    TaxRoundingMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -89,12 +90,12 @@ final class Cart extends DTO
     public CartLock $lock;
 
     #[Required]
-    public CartOrigin $origin;
+    public Origin $origin;
 
     public PaymentInfo $paymentInfo;
 
     #[Required]
-    public RoundingMode $priceRoundingMode;
+    public PriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -129,7 +130,7 @@ final class Cart extends DTO
     public TaxMode $taxMode;
 
     #[Required]
-    public RoundingMode $taxRoundingMode;
+    public TaxRoundingMode $taxRoundingMode;
 
     public TaxedPrice $taxedPrice;
 

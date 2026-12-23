@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\ProductWarnings;
-use \CommercetoolsSDK\Enums\ProductPriceModeEnum;
+use \CommercetoolsSDK\Enums\PriceMode2;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -31,7 +31,7 @@ final class Product extends DTO
     #[Required]
     public ProductCatalogData $masterData;
 
-    public ProductPriceModeEnum $priceMode;
+    public PriceMode2 $priceMode;
 
     #[Required]
     public ProductTypeReference $productType;

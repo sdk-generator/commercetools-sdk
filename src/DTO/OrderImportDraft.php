@@ -7,7 +7,8 @@ use \CommercetoolsSDK\Collections\{
     OrderImportDraftCustomLineItems, OrderImportDraftItemShippingAddresses, OrderImportDraftLineItems
 };
 use \CommercetoolsSDK\Enums\{
-    CartOrigin, InventoryMode, OrderState, PaymentState, RoundingMode, ShipmentState, TaxCalculationMode
+    InventoryMode, OrderState, Origin, PaymentState, PriceRoundingMode, ShipmentState, TaxCalculationMode,
+    TaxRoundingMode
 };
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -43,13 +44,13 @@ final class OrderImportDraft extends DTO
 
     public OrderState $orderState;
 
-    public CartOrigin $origin;
+    public Origin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public RoundingMode $priceRoundingMode;
+    public PriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -65,7 +66,7 @@ final class OrderImportDraft extends DTO
 
     public TaxCalculationMode $taxCalculationMode;
 
-    public RoundingMode $taxRoundingMode;
+    public TaxRoundingMode $taxRoundingMode;
 
     public TaxedPriceDraft $taxedPrice;
 

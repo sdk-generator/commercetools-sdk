@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\{CustomLineItemImportDraftState, LocalizedString};
-use \CommercetoolsSDK\Enums\CustomLineItemPriceMode;
+use \CommercetoolsSDK\Enums\PriceMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class CustomLineItemImportDraft extends DTO
     #[Required]
     public LocalizedString $name;
 
-    public CustomLineItemPriceMode $priceMode;
+    public PriceMode $priceMode;
 
     #[Required]
     public int $quantity;

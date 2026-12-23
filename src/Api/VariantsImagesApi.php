@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\DTO\Variant;
-use \CommercetoolsSDK\Enums\PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType;
+use \CommercetoolsSDK\Enums\PostByProjectKeyVariantsByIDImagesContentType;
 use \CommercetoolsSDK\Path\IDProjectKeyPatha240d2a3;
 use \CommercetoolsSDK\Query\PostByProjectKeyVariantsByIDImagesQuery;
 use \Psr\Http\Message\StreamInterface;
@@ -19,7 +19,7 @@ final class VariantsImagesApi extends CommercetoolsSDK
         IDProjectKeyPatha240d2a3 $path,
         string|StreamInterface $body,
         ?PostByProjectKeyVariantsByIDImagesQuery $query = null,
-        ?PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType $contentType = null,
+        ?PostByProjectKeyVariantsByIDImagesContentType $contentType = null,
         ?Connector $connector = null,
     ): Variant {
         return self::call(

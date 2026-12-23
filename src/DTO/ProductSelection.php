@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\{ProductSelectionMode, ProductSelectionTypeEnum};
+use \CommercetoolsSDK\Enums\{Mode, ProductSelectionTypeEnum};
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -31,7 +31,7 @@ final class ProductSelection extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public ProductSelectionMode $mode;
+    public Mode $mode;
 
     #[Required]
     public LocalizedString $name;

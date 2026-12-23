@@ -7,7 +7,9 @@ use \CommercetoolsSDK\Collections\{
     CartDraftCustomLineItems, CartDraftCustomShipping, CartDraftItemShippingAddresses, CartDraftLineItems,
     CartDraftShipping, Strings
 };
-use \CommercetoolsSDK\Enums\{CartOrigin, InventoryMode, RoundingMode, ShippingMode, TaxCalculationMode, TaxMode};
+use \CommercetoolsSDK\Enums\{
+    InventoryMode, Origin, RoundingMode, ShippingMode, TaxCalculationMode, TaxMode, TaxRoundingMode
+};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -57,7 +59,7 @@ final class CartDraft extends DTO
 
     public string $locale;
 
-    public CartOrigin $origin;
+    public Origin $origin;
 
     public RoundingMode $priceRoundingMode;
 
@@ -80,5 +82,5 @@ final class CartDraft extends DTO
 
     public TaxMode $taxMode;
 
-    public RoundingMode $taxRoundingMode;
+    public TaxRoundingMode $taxRoundingMode;
 }

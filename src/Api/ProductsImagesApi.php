@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\DTO\Product;
-use \CommercetoolsSDK\Enums\PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType;
+use \CommercetoolsSDK\Enums\PostByProjectKeyProductsByIDImagesContentType;
 use \CommercetoolsSDK\Path\IDProjectKeyPathcad506d5;
 use \CommercetoolsSDK\Query\PostByProjectKeyProductsByIDImagesQuery;
 use \Psr\Http\Message\StreamInterface;
@@ -19,7 +19,7 @@ final class ProductsImagesApi extends CommercetoolsSDK
         IDProjectKeyPathcad506d5 $path,
         string|StreamInterface $body,
         ?PostByProjectKeyProductsByIDImagesQuery $query = null,
-        ?PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType $contentType = null,
+        ?PostByProjectKeyProductsByIDImagesContentType $contentType = null,
         ?Connector $connector = null,
     ): Product {
         return self::call(

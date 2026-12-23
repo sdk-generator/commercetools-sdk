@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \stdClass;
-use \CommercetoolsSDK\Enums\{ProductSearchFacetCountLevelEnum, ProductSearchFacetScopeEnum};
+use \CommercetoolsSDK\Enums\{Level2, Scope};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -12,10 +12,10 @@ final class ProductSearchFacetCountValue extends DTO
 {
     public stdClass $filter;
 
-    public ProductSearchFacetCountLevelEnum $level;
+    public Level2 $level;
 
     #[Required]
     public string $name;
 
-    public ProductSearchFacetScopeEnum $scope;
+    public Scope $scope;
 }

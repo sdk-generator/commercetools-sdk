@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use `Origin` for `Cart::$origin`. The wire values are unchanged.
 - Use a Runtime 4 connector to list categories with one project-scoped permission.
 - Test the typed extension draft, its serialized triggers and the empty validation response.
 

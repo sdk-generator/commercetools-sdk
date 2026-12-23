@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\Strings;
-use \CommercetoolsSDK\Enums\Type;
+use \CommercetoolsSDK\Enums\Type2;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class CustomTokenizer extends DTO
 {
     #[Required]
-    public Type $type;
+    public Type2 $type;
 
     #[Required]
     public Strings $inputs;

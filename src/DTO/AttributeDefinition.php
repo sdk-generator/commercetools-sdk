@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\{AttributeConstraintEnum, AttributeLevelEnum, TextInputHint};
+use \CommercetoolsSDK\Enums\{AttributeConstraintEnum, Level, TextInputHint};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -28,7 +28,7 @@ final class AttributeDefinition extends DTO
     public LocalizedString $label;
 
     #[Required]
-    public AttributeLevelEnum $level;
+    public Level $level;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $name;

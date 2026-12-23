@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTO;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\TextInputHint;
+use \CommercetoolsSDK\Enums\InputHint;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class FieldDefinition extends DTO
 {
-    public TextInputHint $inputHint;
+    public InputHint $inputHint;
 
     #[Required]
     public LocalizedString $label;

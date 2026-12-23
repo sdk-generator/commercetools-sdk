@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\MoneyType;
+use \CommercetoolsSDK\Enums\Type;
 use \SDKRuntime\Attributes\{Format, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,5 +20,5 @@ final class HighPrecisionMoneyDraft extends DTO
     #[Required]
     public int $preciseAmount;
 
-    public MoneyType $type;
+    public Type $type;
 }

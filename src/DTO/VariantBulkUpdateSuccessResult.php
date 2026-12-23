@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\Status;
+use \CommercetoolsSDK\Enums\Status3;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +14,7 @@ final class VariantBulkUpdateSuccessResult extends DTO
     public string $key;
 
     #[Required]
-    public Status $status;
+    public Status3 $status;
 
     #[Required]
     public VariantBulkUpdateResource $resource;

@@ -1,5 +1,15 @@
 # commercetools SDK for PHP: operations
 
+## Enum example
+
+For [`Cart`](../src/DTO/Cart.php), check that `origin` is set before comparing it with [`Origin`](../src/Enums/Origin.php). The following Runtime 4 example uses the wire value `Customer`.
+
+```php
+use \CommercetoolsSDK\Enums\Origin;
+
+$matches = isset($record->origin) && $record->origin === Origin::Customer;
+```
+
 ## Runtime 4 preview
 
 Supply your region's API URL and token endpoint. The token needs only one accepted scope for this operation. This example requests `view_categories` for the selected project.

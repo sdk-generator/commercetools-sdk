@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\BusinessUnitApprovalRuleMode;
+use \CommercetoolsSDK\Enums\BusinessUnitAssociateMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class BusinessUnitChangeAssociateModeAction extends DTO
     public string $action;
 
     #[Required]
-    public BusinessUnitApprovalRuleMode $associateMode;
+    public BusinessUnitAssociateMode $associateMode;
 
     #[Required]
     public bool $makeInheritedAssociatesExplicit;

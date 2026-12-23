@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\{EventSubscriptionResourceTypeId, EventType};
+use \CommercetoolsSDK\Enums\{EventType, ResourceType};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class ImportValidationFailedEvent extends DTO
     public const string NOTIFICATIONTYPE = 'Event';
 
     #[Required]
-    public EventSubscriptionResourceTypeId $resourceType;
+    public ResourceType $resourceType;
 
     #[Required]
     public EventType $type;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\AssociateRoleInheritanceMode;
+use \CommercetoolsSDK\Enums\Inheritance;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class AssociateRoleAssignment extends DTO
     public AssociateRoleKeyReference $associateRole;
 
     #[Required]
-    public AssociateRoleInheritanceMode $inheritance;
+    public Inheritance $inheritance;
 }

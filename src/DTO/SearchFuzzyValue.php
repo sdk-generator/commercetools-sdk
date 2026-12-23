@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\{OrderSearchMatchType, SearchFieldType};
+use \CommercetoolsSDK\Enums\{SearchFieldType, SearchMatchType};
 use \SDKRuntime\Attributes\{Format, NullableField, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class SearchFuzzyValue extends DTO
     #[Required, Format('int32'), Range(min: 0, max: 2)]
     public int $level;
 
-    public OrderSearchMatchType $mustMatch;
+    public SearchMatchType $mustMatch;
 
     #[Required, NullableField]
     public mixed $value;

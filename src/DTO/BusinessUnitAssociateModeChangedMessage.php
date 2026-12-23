@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\BusinessUnitApprovalRuleMode;
+use \CommercetoolsSDK\Enums\BusinessUnitAssociateMode;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,8 +40,8 @@ final class BusinessUnitAssociateModeChangedMessage extends DTO
     public string $type;
 
     #[Required]
-    public BusinessUnitApprovalRuleMode $associateMode;
+    public BusinessUnitAssociateMode $associateMode;
 
     #[Required]
-    public BusinessUnitApprovalRuleMode $oldAssociateMode;
+    public BusinessUnitAssociateMode $oldAssociateMode;
 }

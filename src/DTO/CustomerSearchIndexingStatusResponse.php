@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\BusinessUnitIndexingStatus;
+use \CommercetoolsSDK\Enums\CustomerIndexingStatus;
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,5 +19,5 @@ final class CustomerSearchIndexingStatusResponse extends DTO
     public CustomerIndexingProgress $states;
 
     #[Required]
-    public BusinessUnitIndexingStatus $status;
+    public CustomerIndexingStatus $status;
 }

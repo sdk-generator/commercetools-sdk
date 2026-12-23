@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\{OrderSearchSortOrder, ProductSearchFacetDistinctBucketSortBy};
+use \CommercetoolsSDK\Enums\{ProductSearchFacetDistinctBucketSortBy, SearchSortOrder};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ProductSearchFacetDistinctBucketSortExpression extends DTO
     public ProductSearchFacetDistinctBucketSortBy $by;
 
     #[Required]
-    public OrderSearchSortOrder $order;
+    public SearchSortOrder $order;
 }

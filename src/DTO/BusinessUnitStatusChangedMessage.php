@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\ApprovalRuleStatus;
+use \CommercetoolsSDK\Enums\BusinessUnitStatus;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class BusinessUnitStatusChangedMessage extends DTO
     public string $type;
 
     #[Required]
-    public ApprovalRuleStatus $active;
+    public BusinessUnitStatus $active;
 }

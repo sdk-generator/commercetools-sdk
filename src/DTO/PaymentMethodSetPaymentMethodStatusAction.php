@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\ApprovalRuleStatus;
+use \CommercetoolsSDK\Enums\PaymentMethodStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class PaymentMethodSetPaymentMethodStatusAction extends DTO
     public string $action;
 
     #[Required]
-    public ApprovalRuleStatus $paymentMethodStatus;
+    public PaymentMethodStatus $paymentMethodStatus;
 }

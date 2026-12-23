@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTO;
 
-use \CommercetoolsSDK\Enums\AnonymousCartSignInMode;
+use \CommercetoolsSDK\Enums\MergeMode;
 use \SDKRuntime\Models\DTO;
 
 final class MergeCartDraft extends DTO
@@ -12,7 +12,7 @@ final class MergeCartDraft extends DTO
 
     public string $anonymousId;
 
-    public AnonymousCartSignInMode $mergeMode;
+    public MergeMode $mergeMode;
 
     public bool $updateProductData;
 }
