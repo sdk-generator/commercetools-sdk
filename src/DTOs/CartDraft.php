@@ -8,7 +8,8 @@ use \CommercetoolsSDK\Collections\{
     CartDraftShipping, Strings
 };
 use \CommercetoolsSDK\Enums\{
-    InventoryMode, Origin, RoundingMode, ShippingMode, TaxCalculationMode, TaxMode, TaxRoundingMode
+    CartDraftInventoryMode, CartDraftOrigin, CartDraftShippingMode, CartDraftTaxCalculationMode, CartDraftTaxMode,
+    CartDraftTaxRoundingMode, RoundingMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -48,7 +49,7 @@ final class CartDraft extends DTO
 
     public ExternalTaxRateDraft $externalTaxRateForShippingMethod;
 
-    public InventoryMode $inventoryMode;
+    public CartDraftInventoryMode $inventoryMode;
 
     public CartDraftItemShippingAddresses $itemShippingAddresses;
 
@@ -59,7 +60,7 @@ final class CartDraft extends DTO
 
     public string $locale;
 
-    public Origin $origin;
+    public CartDraftOrigin $origin;
 
     public RoundingMode $priceRoundingMode;
 
@@ -71,16 +72,16 @@ final class CartDraft extends DTO
 
     public ShippingMethodResourceIdentifier $shippingMethod;
 
-    public ShippingMode $shippingMode;
+    public CartDraftShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInputDraft::class, 'Score' => ScoreShippingRateInputDraft::class])]
     public ClassificationShippingRateInputDraft|ScoreShippingRateInputDraft $shippingRateInput;
 
     public StoreResourceIdentifier $store;
 
-    public TaxCalculationMode $taxCalculationMode;
+    public CartDraftTaxCalculationMode $taxCalculationMode;
 
-    public TaxMode $taxMode;
+    public CartDraftTaxMode $taxMode;
 
-    public TaxRoundingMode $taxRoundingMode;
+    public CartDraftTaxRoundingMode $taxRoundingMode;
 }

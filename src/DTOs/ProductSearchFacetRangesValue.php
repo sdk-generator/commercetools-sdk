@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
 use \CommercetoolsSDK\Collections\ProductSearchFacetRangesValueRanges;
-use \CommercetoolsSDK\Enums\{Level2, Scope, SearchFieldType};
+use \CommercetoolsSDK\Enums\{ProductSearchFacetRangesValueLevel, ProductSearchFacetRangesValueScope, SearchFieldType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class ProductSearchFacetRangesValue extends DTO
 
     public string $language;
 
-    public Level2 $level;
+    public ProductSearchFacetRangesValueLevel $level;
 
     #[Required]
     public string $name;
@@ -28,5 +28,5 @@ final class ProductSearchFacetRangesValue extends DTO
     #[Required]
     public ProductSearchFacetRangesValueRanges $ranges;
 
-    public Scope $scope;
+    public ProductSearchFacetRangesValueScope $scope;
 }

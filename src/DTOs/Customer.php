@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{CustomerAddresses, CustomerCustomerGroupAssignments, CustomerStores, Strings};
-use \CommercetoolsSDK\Enums\AuthenticationMode;
+use \CommercetoolsSDK\Enums\CustomerAuthenticationMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -26,7 +26,7 @@ final class Customer extends DTO
     public CustomerAddresses $addresses;
 
     #[Required]
-    public AuthenticationMode $authenticationMode;
+    public CustomerAuthenticationMode $authenticationMode;
 
     #[Required]
     public Strings $billingAddressIds;

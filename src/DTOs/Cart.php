@@ -9,8 +9,8 @@ use \CommercetoolsSDK\Collections\{
 };
 use \CommercetoolsSDK\DTOs\DiscountTypeCombination\Option2;
 use \CommercetoolsSDK\Enums\{
-    CartState, FreezeStrategy, InventoryMode, Origin, PriceRoundingMode, ShippingMode, TaxCalculationMode, TaxMode,
-    TaxRoundingMode
+    CartCartState, CartFreezeStrategy, CartInventoryMode, CartOrigin, CartPriceRoundingMode, CartShippingMode,
+    CartTaxCalculationMode, CartTaxMode, CartTaxRoundingMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -36,7 +36,7 @@ final class Cart extends DTO
     public BusinessUnitKeyReference $businessUnit;
 
     #[Required]
-    public CartState $cartState;
+    public CartCartState $cartState;
 
     #[Pattern('^[A-Z]{2}$')]
     public string $country;
@@ -70,10 +70,10 @@ final class Cart extends DTO
     #[Discriminator('type', ['BestDeal' => BestDeal::class, 'Stacking' => Option2::class])]
     public BestDeal|Option2 $discountTypeCombination;
 
-    public FreezeStrategy $freezeStrategy;
+    public CartFreezeStrategy $freezeStrategy;
 
     #[Required]
-    public InventoryMode $inventoryMode;
+    public CartInventoryMode $inventoryMode;
 
     #[Required]
     public CartItemShippingAddresses $itemShippingAddresses;
@@ -91,12 +91,12 @@ final class Cart extends DTO
     public CartLock $lock;
 
     #[Required]
-    public Origin $origin;
+    public CartOrigin $origin;
 
     public PaymentInfo $paymentInfo;
 
     #[Required]
-    public PriceRoundingMode $priceRoundingMode;
+    public CartPriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -117,7 +117,7 @@ final class Cart extends DTO
     public string $shippingKey;
 
     #[Required]
-    public ShippingMode $shippingMode;
+    public CartShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInput::class, 'Score' => ScoreShippingRateInput::class])]
     public ClassificationShippingRateInput|ScoreShippingRateInput $shippingRateInput;
@@ -125,13 +125,13 @@ final class Cart extends DTO
     public StoreKeyReference $store;
 
     #[Required]
-    public TaxCalculationMode $taxCalculationMode;
+    public CartTaxCalculationMode $taxCalculationMode;
 
     #[Required]
-    public TaxMode $taxMode;
+    public CartTaxMode $taxMode;
 
     #[Required]
-    public TaxRoundingMode $taxRoundingMode;
+    public CartTaxRoundingMode $taxRoundingMode;
 
     public TaxedPrice $taxedPrice;
 

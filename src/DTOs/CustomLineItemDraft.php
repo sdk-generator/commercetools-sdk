@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\PriceMode;
+use \CommercetoolsSDK\Enums\CustomLineItemDraftPriceMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -23,7 +23,7 @@ final class CustomLineItemDraft extends DTO
     #[Required]
     public LocalizedString $name;
 
-    public PriceMode $priceMode;
+    public CustomLineItemDraftPriceMode $priceMode;
 
     public int $quantity;
 

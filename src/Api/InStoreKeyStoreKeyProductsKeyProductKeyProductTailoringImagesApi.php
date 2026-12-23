@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\DTOs\ProductTailoring;
-use \CommercetoolsSDK\Enums\PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType;
+use \CommercetoolsSDK\Enums\ByProjectKey\InStore\KeyStoreKey\Products\KeyProductKey\ProductTailoring\Images\PostContentType;
 use \CommercetoolsSDK\Path\ProductKeyProjectKeyStoreKeyPath;
 use \CommercetoolsSDK\Query\FilenameSkuStagedVariantQuery;
 use \Psr\Http\Message\StreamInterface;
@@ -19,7 +19,7 @@ final class InStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesApi ext
         ProductKeyProjectKeyStoreKeyPath $path,
         string|StreamInterface $body,
         ?FilenameSkuStagedVariantQuery $query = null,
-        ?PostByProjectKeyInStoreKeyStoreKeyProductsKeyProductKeyProductTailoringImagesContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Connector $connector = null,
     ): ProductTailoring {
         return self::call(

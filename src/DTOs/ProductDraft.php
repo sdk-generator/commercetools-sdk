@@ -7,7 +7,7 @@ use \CommercetoolsSDK\Collections\{
     CategoryOrderHints, LocalizedString, ProductDraftAttributes, ProductDraftCategories, ProductDraftVariants,
     SearchKeywords
 };
-use \CommercetoolsSDK\Enums\PriceMode2;
+use \CommercetoolsSDK\Enums\ProductDraftPriceMode;
 use \SDKRuntime\Attributes\{Items, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -34,7 +34,7 @@ final class ProductDraft extends DTO
     #[Required]
     public LocalizedString $name;
 
-    public PriceMode2 $priceMode;
+    public ProductDraftPriceMode $priceMode;
 
     #[Required]
     public ProductTypeResourceIdentifier $productType;

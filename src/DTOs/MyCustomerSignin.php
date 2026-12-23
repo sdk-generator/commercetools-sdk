@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\ActiveCartSignInMode;
+use \CommercetoolsSDK\Enums\MyCustomerSigninActiveCartSignInMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MyCustomerSignin extends DTO
 {
-    public ActiveCartSignInMode $activeCartSignInMode;
+    public MyCustomerSigninActiveCartSignInMode $activeCartSignInMode;
 
     #[Required]
     public string $email;

@@ -9,8 +9,8 @@ use \CommercetoolsSDK\Collections\{
 };
 use \CommercetoolsSDK\DTOs\DiscountTypeCombination\Option2;
 use \CommercetoolsSDK\Enums\{
-    InventoryMode, OrderState, Origin, PaymentState, PriceRoundingMode, ShipmentState, ShippingMode, TaxCalculationMode,
-    TaxMode, TaxRoundingMode
+    OrderInventoryMode, OrderOrigin, OrderPriceRoundingMode, OrderShippingMode, OrderState, OrderTaxCalculationMode,
+    OrderTaxMode, OrderTaxRoundingMode, PaymentState, ShipmentState
 };
 use \SDKRuntime\Attributes\{Discriminator, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -66,7 +66,7 @@ final class Order extends DTO
     #[Discriminator('type', ['BestDeal' => BestDeal::class, 'Stacking' => Option2::class])]
     public BestDeal|Option2 $discountTypeCombination;
 
-    public InventoryMode $inventoryMode;
+    public OrderInventoryMode $inventoryMode;
 
     public OrderItemShippingAddresses $itemShippingAddresses;
 
@@ -85,13 +85,13 @@ final class Order extends DTO
     public OrderState $orderState;
 
     #[Required]
-    public Origin $origin;
+    public OrderOrigin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public PriceRoundingMode $priceRoundingMode;
+    public OrderPriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -118,7 +118,7 @@ final class Order extends DTO
     public string $shippingKey;
 
     #[Required]
-    public ShippingMode $shippingMode;
+    public OrderShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInput::class, 'Score' => ScoreShippingRateInput::class])]
     public ClassificationShippingRateInput|ScoreShippingRateInput $shippingRateInput;
@@ -130,11 +130,11 @@ final class Order extends DTO
     #[Required]
     public OrderSyncInfo $syncInfo;
 
-    public TaxCalculationMode $taxCalculationMode;
+    public OrderTaxCalculationMode $taxCalculationMode;
 
-    public TaxMode $taxMode;
+    public OrderTaxMode $taxMode;
 
-    public TaxRoundingMode $taxRoundingMode;
+    public OrderTaxRoundingMode $taxRoundingMode;
 
     public TaxedPrice $taxedPrice;
 

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\DTOs;
 use \CommercetoolsSDK\Collections\{CartDiscountReferences, CartDiscountStores, LocalizedString};
 use \CommercetoolsSDK\DTOs\CartDiscountTarget\{Option6, Option7};
 use \CommercetoolsSDK\DTOs\RecurringOrderScope\{Option2, Option3, Option4};
-use \CommercetoolsSDK\Enums\StackingMode;
+use \CommercetoolsSDK\Enums\CartDiscountStackingMode;
 use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -59,7 +59,7 @@ final class CartDiscount extends DTO
     public string $sortOrder;
 
     #[Required]
-    public StackingMode $stackingMode;
+    public CartDiscountStackingMode $stackingMode;
 
     #[Required, Items(max: 500)]
     public CartDiscountStores $stores;

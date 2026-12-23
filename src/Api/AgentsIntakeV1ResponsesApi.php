@@ -9,7 +9,7 @@ use \CommercetoolsSDK\DTOs\{
     AgentResponsesCartSuccess, AgentResponsesErrorResponse, AgentResponsesMultipartRequest,
     AgentResponsesQuoteRequestSuccess, AgentResponsesRequest, AgentResponsesShoppingListSuccess, AuthErrorResponse
 };
-use \CommercetoolsSDK\Enums\PostByProjectKeyAgentsIntakeV1ResponsesContentType;
+use \CommercetoolsSDK\Enums\ByProjectKey\Agents\Intake\V1\Responses\PostContentType;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
@@ -20,7 +20,7 @@ final class AgentsIntakeV1ResponsesApi extends CommercetoolsSDK
     public static function postByProjectKey(
         string $projectKey,
         AgentResponsesRequest|AgentResponsesMultipartRequest $body,
-        ?PostByProjectKeyAgentsIntakeV1ResponsesContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Connector $connector = null,
     ): AgentResponsesCartSuccess|AgentResponsesQuoteRequestSuccess|AgentResponsesShoppingListSuccess {
         /** @var AgentResponsesCartSuccess|AgentResponsesQuoteRequestSuccess|AgentResponsesShoppingListSuccess $result */

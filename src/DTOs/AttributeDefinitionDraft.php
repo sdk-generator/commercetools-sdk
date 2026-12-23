@@ -5,15 +5,17 @@ namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
 use \CommercetoolsSDK\DTOs\AttributeType\{Option10, Option11, Option12, Option13, Option6, Option7, Option8, Option9};
-use \CommercetoolsSDK\Enums\{AttributeConstraint, InputHint, Level};
+use \CommercetoolsSDK\Enums\{
+    AttributeDefinitionDraftAttributeConstraint, AttributeDefinitionDraftInputHint, AttributeDefinitionDraftLevel
+};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AttributeDefinitionDraft extends DTO
 {
-    public AttributeConstraint $attributeConstraint;
+    public AttributeDefinitionDraftAttributeConstraint $attributeConstraint;
 
-    public InputHint $inputHint;
+    public AttributeDefinitionDraftInputHint $inputHint;
 
     public LocalizedString $inputTip;
 
@@ -25,7 +27,7 @@ final class AttributeDefinitionDraft extends DTO
     #[Required]
     public LocalizedString $label;
 
-    public Level $level;
+    public AttributeDefinitionDraftLevel $level;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $name;

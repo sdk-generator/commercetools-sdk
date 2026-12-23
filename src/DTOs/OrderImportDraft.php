@@ -7,8 +7,9 @@ use \CommercetoolsSDK\Collections\{
     OrderImportDraftCustomLineItems, OrderImportDraftItemShippingAddresses, OrderImportDraftLineItems
 };
 use \CommercetoolsSDK\Enums\{
-    InventoryMode, OrderState, Origin, PaymentState, PriceRoundingMode, ShipmentState, TaxCalculationMode,
-    TaxRoundingMode
+    OrderImportDraftInventoryMode, OrderImportDraftOrderState, OrderImportDraftOrigin,
+    OrderImportDraftPriceRoundingMode, OrderImportDraftTaxCalculationMode, OrderImportDraftTaxRoundingMode,
+    PaymentState, ShipmentState
 };
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -34,7 +35,7 @@ final class OrderImportDraft extends DTO
 
     public string $customerId;
 
-    public InventoryMode $inventoryMode;
+    public OrderImportDraftInventoryMode $inventoryMode;
 
     public OrderImportDraftItemShippingAddresses $itemShippingAddresses;
 
@@ -42,15 +43,15 @@ final class OrderImportDraft extends DTO
 
     public string $orderNumber;
 
-    public OrderState $orderState;
+    public OrderImportDraftOrderState $orderState;
 
-    public Origin $origin;
+    public OrderImportDraftOrigin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public PriceRoundingMode $priceRoundingMode;
+    public OrderImportDraftPriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -64,9 +65,9 @@ final class OrderImportDraft extends DTO
 
     public StoreResourceIdentifier $store;
 
-    public TaxCalculationMode $taxCalculationMode;
+    public OrderImportDraftTaxCalculationMode $taxCalculationMode;
 
-    public TaxRoundingMode $taxRoundingMode;
+    public OrderImportDraftTaxRoundingMode $taxRoundingMode;
 
     public TaxedPriceDraft $taxedPrice;
 

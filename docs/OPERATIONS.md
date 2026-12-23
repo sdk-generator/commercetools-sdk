@@ -10,12 +10,12 @@ use \CommercetoolsSDK\DTOs\Cart;
 
 ## Enum example
 
-For [`Cart`](../src/DTOs/Cart.php), check that `origin` is set before comparing it with [`Origin`](../src/Enums/Origin.php). The following Runtime 4 example uses the wire value `Customer`.
+For [`Cart`](../src/DTOs/Cart.php), check that `origin` is set before comparing it with [`CartOrigin`](../src/Enums/CartOrigin.php). The following Runtime 4 example uses the wire value `Customer`.
 
 ```php
-use \CommercetoolsSDK\Enums\Origin;
+use \CommercetoolsSDK\Enums\CartOrigin;
 
-$matches = isset($record->origin) && $record->origin === Origin::Customer;
+$matches = isset($record->origin) && $record->origin === CartOrigin::Customer;
 ```
 
 ## Runtime 4 preview

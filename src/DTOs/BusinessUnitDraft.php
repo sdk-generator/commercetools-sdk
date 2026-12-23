@@ -8,7 +8,8 @@ use \CommercetoolsSDK\Collections\{
     BusinessUnitDraftStores, Integers
 };
 use \CommercetoolsSDK\Enums\{
-    BusinessUnitApprovalRuleMode, BusinessUnitAssociateMode, BusinessUnitStoreMode, BusinessUnitType, Status2
+    BusinessUnitApprovalRuleMode, BusinessUnitAssociateMode, BusinessUnitDraftStatus, BusinessUnitStoreMode,
+    BusinessUnitType
 };
 use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -44,7 +45,7 @@ final class BusinessUnitDraft extends DTO
 
     public Integers $shippingAddresses;
 
-    public Status2 $status;
+    public BusinessUnitDraftStatus $status;
 
     public BusinessUnitStoreMode $storeMode;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\Type;
+use \CommercetoolsSDK\Enums\CentPrecisionMoneyDraftType;
 use \SDKRuntime\Attributes\{Format, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -17,5 +17,5 @@ final class CentPrecisionMoneyDraft extends DTO
     #[Format('int32'), Range(max: 3)]
     public int $fractionDigits;
 
-    public Type $type;
+    public CentPrecisionMoneyDraftType $type;
 }

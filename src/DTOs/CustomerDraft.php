@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\DTOs;
 use \CommercetoolsSDK\Collections\{
     CustomerDraftAddresses, CustomerDraftCustomerGroupAssignments, CustomerDraftStores, Integers
 };
-use \CommercetoolsSDK\Enums\AuthenticationMode;
+use \CommercetoolsSDK\Enums\CustomerDraftAuthenticationMode;
 use \SDKRuntime\Attributes\{Format, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class CustomerDraft extends DTO
 
     public string $anonymousId;
 
-    public AuthenticationMode $authenticationMode;
+    public CustomerDraftAuthenticationMode $authenticationMode;
 
     public Integers $billingAddresses;
 

@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\{AuthenticationMode2, State};
+use \CommercetoolsSDK\Enums\{McpServerDraftAuthenticationMode, McpServerDraftState};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class McpServerDraft extends DTO
 {
-    public AuthenticationMode2 $authenticationMode;
+    public McpServerDraftAuthenticationMode $authenticationMode;
 
     public LocalizedString $description;
 
@@ -22,5 +22,5 @@ final class McpServerDraft extends DTO
 
     public LocalizedString $name;
 
-    public State $state;
+    public McpServerDraftState $state;
 }

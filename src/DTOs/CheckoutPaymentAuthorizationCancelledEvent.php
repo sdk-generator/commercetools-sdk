@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\{EventType, ResourceType};
+use \CommercetoolsSDK\Enums\{CheckoutPaymentAuthorizationCancelledEventResourceType, EventType};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class CheckoutPaymentAuthorizationCancelledEvent extends DTO
     public const string NOTIFICATIONTYPE = 'Event';
 
     #[Required]
-    public ResourceType $resourceType;
+    public CheckoutPaymentAuthorizationCancelledEventResourceType $resourceType;
 
     #[Required]
     public EventType $type;

@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\Strings;
 use \CommercetoolsSDK\DTOs\ShippingRateInputType\{Option2, Option3};
-use \CommercetoolsSDK\Enums\ProductCatalogModel;
+use \CommercetoolsSDK\Enums\ProjectProductCatalogModel;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -45,7 +45,7 @@ final class Project extends DTO
     #[Required]
     public string $name;
 
-    public ProductCatalogModel $productCatalogModel;
+    public ProjectProductCatalogModel $productCatalogModel;
 
     public SearchIndexingConfiguration $searchIndexing;
 

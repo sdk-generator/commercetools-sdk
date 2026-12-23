@@ -15,7 +15,7 @@ Products, product projections, categories, carts, orders, payments, customers, d
 
 Import [`Cart`](docs/OPERATIONS.md#dto-imports) from `CommercetoolsSDK\DTOs`.
 
-Use [`Origin`](docs/OPERATIONS.md#enum-example) for `Cart::$origin`.
+Use [`CartOrigin`](docs/OPERATIONS.md#enum-example) for `Cart::$origin`.
 
 The [category example](docs/OPERATIONS.md#runtime-4-preview) uses a project-scoped token. See the offline tests for [OAuth 2.0](Tests/CategoryOAuthTest.php) and [extension validation](Tests/ExtensionValidateTest.php).
 

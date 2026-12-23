@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\AuthenticationMode3;
+use \CommercetoolsSDK\Enums\SqsDestinationAuthenticationMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class SqsDestination extends DTO
 
     public string $accessSecret;
 
-    public AuthenticationMode3 $authenticationMode;
+    public SqsDestinationAuthenticationMode $authenticationMode;
 
     #[Required]
     public string $queueUrl;

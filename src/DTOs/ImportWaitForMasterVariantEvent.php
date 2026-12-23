@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\{EventType, ResourceType};
+use \CommercetoolsSDK\Enums\{EventType, ImportWaitForMasterVariantEventResourceType};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class ImportWaitForMasterVariantEvent extends DTO
     public const string NOTIFICATIONTYPE = 'Event';
 
     #[Required]
-    public ResourceType $resourceType;
+    public ImportWaitForMasterVariantEventResourceType $resourceType;
 
     #[Required]
     public EventType $type;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{MyCartDraftItemShippingAddresses, MyCartDraftLineItems, Strings};
-use \CommercetoolsSDK\Enums\{InventoryMode, ShippingMode, TaxMode};
+use \CommercetoolsSDK\Enums\{MyCartDraftInventoryMode, MyCartDraftShippingMode, MyCartDraftTaxMode};
 use \SDKRuntime\Attributes\{Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +29,7 @@ final class MyCartDraft extends DTO
 
     public Strings $discountCodes;
 
-    public InventoryMode $inventoryMode;
+    public MyCartDraftInventoryMode $inventoryMode;
 
     public MyCartDraftItemShippingAddresses $itemShippingAddresses;
 
@@ -41,9 +41,9 @@ final class MyCartDraft extends DTO
 
     public ShippingMethodResourceIdentifier $shippingMethod;
 
-    public ShippingMode $shippingMode;
+    public MyCartDraftShippingMode $shippingMode;
 
     public StoreResourceIdentifier $store;
 
-    public TaxMode $taxMode;
+    public MyCartDraftTaxMode $taxMode;
 }

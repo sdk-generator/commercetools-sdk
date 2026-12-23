@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\Acks;
+use \CommercetoolsSDK\Enums\ConfluentCloudDestinationAcks;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class ConfluentCloudDestination extends DTO
     public string $type;
 
     #[Required]
-    public Acks $acks;
+    public ConfluentCloudDestinationAcks $acks;
 
     #[Required]
     public string $apiKey;

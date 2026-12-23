@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
-use \CommercetoolsSDK\Enums\PaymentMethodStatus;
+use \CommercetoolsSDK\Enums\PaymentMethodPaymentMethodStatus;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -47,7 +47,7 @@ final class PaymentMethod extends DTO
     public string $paymentInterface;
 
     #[Required]
-    public PaymentMethodStatus $paymentMethodStatus;
+    public PaymentMethodPaymentMethodStatus $paymentMethodStatus;
 
     public PaymentMethodToken $token;
 }

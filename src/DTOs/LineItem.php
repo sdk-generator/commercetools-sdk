@@ -7,7 +7,7 @@ use \CommercetoolsSDK\Collections\{
     LineItemDiscountedPricePerQuantity, LineItemPerMethodTaxRate, LineItemState, LineItemTaxedPricePortions,
     LocalizedString
 };
-use \CommercetoolsSDK\Enums\{InventoryMode, LineItemMode, LineItemPriceMode};
+use \CommercetoolsSDK\Enums\{InventoryMode, LineItemLineItemMode, LineItemPriceMode};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -32,7 +32,7 @@ final class LineItem extends DTO
     public string $lastModifiedAt;
 
     #[Required]
-    public LineItemMode $lineItemMode;
+    public LineItemLineItemMode $lineItemMode;
 
     #[Required]
     public LocalizedString $name;

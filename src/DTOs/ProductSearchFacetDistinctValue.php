@@ -5,7 +5,9 @@ namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
 use \CommercetoolsSDK\Collections\Strings;
-use \CommercetoolsSDK\Enums\{Level2, Scope, SearchFieldType};
+use \CommercetoolsSDK\Enums\{
+    ProductSearchFacetDistinctValueLevel, ProductSearchFacetDistinctValueScope, SearchFieldType
+};
 use \SDKRuntime\Attributes\{Format, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +24,7 @@ final class ProductSearchFacetDistinctValue extends DTO
 
     public string $language;
 
-    public Level2 $level;
+    public ProductSearchFacetDistinctValueLevel $level;
 
     #[Format('int32'), Range(max: 200)]
     public int $limit;
@@ -32,7 +34,7 @@ final class ProductSearchFacetDistinctValue extends DTO
     #[Required]
     public string $name;
 
-    public Scope $scope;
+    public ProductSearchFacetDistinctValueScope $scope;
 
     public ProductSearchFacetDistinctBucketSortExpression $sort;
 }

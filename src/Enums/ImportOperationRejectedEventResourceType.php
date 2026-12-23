@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\Enums;
+
+enum ImportOperationRejectedEventResourceType: string
+{
+    case Checkout = 'checkout';
+    case ImportApi = 'import-api';
+}

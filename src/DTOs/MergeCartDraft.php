@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\MergeMode;
+use \CommercetoolsSDK\Enums\MergeCartDraftMergeMode;
 use \SDKRuntime\Models\DTO;
 
 final class MergeCartDraft extends DTO
@@ -12,7 +12,7 @@ final class MergeCartDraft extends DTO
 
     public string $anonymousId;
 
-    public MergeMode $mergeMode;
+    public MergeCartDraftMergeMode $mergeMode;
 
     public bool $updateProductData;
 }

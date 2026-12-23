@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\ShippingInfoImportDraftDeliveries;
-use \CommercetoolsSDK\Enums\ShippingMethodState;
+use \CommercetoolsSDK\Enums\ShippingInfoImportDraftShippingMethodState;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class ShippingInfoImportDraft extends DTO
     #[Required]
     public string $shippingMethodName;
 
-    public ShippingMethodState $shippingMethodState;
+    public ShippingInfoImportDraftShippingMethodState $shippingMethodState;
 
     #[Required]
     public ShippingRateDraft $shippingRate;

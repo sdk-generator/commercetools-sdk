@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\DTOs;
 use \CommercetoolsSDK\Collections\{CartDiscountDraftStores, LocalizedString};
 use \CommercetoolsSDK\DTOs\CartDiscountTarget\{Option6, Option7};
 use \CommercetoolsSDK\DTOs\RecurringOrderScopeDraft\{Option2, Option3, Option4};
-use \CommercetoolsSDK\Enums\StackingMode;
+use \CommercetoolsSDK\Enums\CartDiscountDraftStackingMode;
 use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -36,7 +36,7 @@ final class CartDiscountDraft extends DTO
 
     public string $sortOrder;
 
-    public StackingMode $stackingMode;
+    public CartDiscountDraftStackingMode $stackingMode;
 
     #[Items(max: 500)]
     public CartDiscountDraftStores $stores;

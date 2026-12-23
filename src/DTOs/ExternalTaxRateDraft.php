@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\ExternalTaxRateDraftSubRates;
-use \CommercetoolsSDK\Enums\TaxRoundingTarget;
+use \CommercetoolsSDK\Enums\ExternalTaxRateDraftTaxRoundingTarget;
 use \SDKRuntime\Attributes\{Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -25,5 +25,5 @@ final class ExternalTaxRateDraft extends DTO
 
     public ExternalTaxRateDraftSubRates $subRates;
 
-    public TaxRoundingTarget $taxRoundingTarget;
+    public ExternalTaxRateDraftTaxRoundingTarget $taxRoundingTarget;
 }
