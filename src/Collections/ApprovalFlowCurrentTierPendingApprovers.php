@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\RuleApprover;
+use \CommercetoolsSDK\DTOs\RuleApprover;
 use \TypedArray\TypedCollection;
 
 final class ApprovalFlowCurrentTierPendingApprovers extends TypedCollection

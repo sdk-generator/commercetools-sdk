@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\CustomLineItem;
+use \CommercetoolsSDK\DTOs\CustomLineItem;
 use \TypedArray\TypedCollection;
 
 final class QuoteCustomLineItems extends TypedCollection

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ProductProjectionPagedSearchResponse};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ProductProjectionPagedSearchResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyProductProjectionsSearchResponse200Headers;
 use \CommercetoolsSDK\Query\GetByProjectKeyProductProjectionsSearchQuery;
 use \GuzzleHttp\Psr7\Utils;

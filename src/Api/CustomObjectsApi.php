@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{CustomObject, CustomObjectDraft, CustomObjectPagedQueryResponse, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{CustomObject, CustomObjectDraft, CustomObjectPagedQueryResponse, ErrorResponse};
 use \CommercetoolsSDK\Headers\{
     DeleteByProjectKeyCustomObjectsByContainerByKeyResponse200Headers,
     GetByProjectKeyCustomObjectsByContainerByKeyResponse200Headers,

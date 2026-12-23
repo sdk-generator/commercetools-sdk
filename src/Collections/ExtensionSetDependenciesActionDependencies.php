@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ExtensionResourceIdentifier;
+use \CommercetoolsSDK\DTOs\ExtensionResourceIdentifier;
 use \TypedArray\TypedCollection;
 
 final class ExtensionSetDependenciesActionDependencies extends TypedCollection

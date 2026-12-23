@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ProductProjection, ProductProjectionPagedQueryResponse};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ProductProjection, ProductProjectionPagedQueryResponse};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyProductProjectionsByIDResponse200Headers, GetByProjectKeyProductProjectionsResponse200Headers
 };

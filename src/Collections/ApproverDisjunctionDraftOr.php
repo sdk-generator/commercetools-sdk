@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\RuleApproverDraft;
+use \CommercetoolsSDK\DTOs\RuleApproverDraft;
 use \TypedArray\TypedCollection;
 
 final class ApproverDisjunctionDraftOr extends TypedCollection

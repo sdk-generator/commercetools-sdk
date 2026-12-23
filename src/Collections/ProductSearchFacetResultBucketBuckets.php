@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ProductSearchFacetResultBucketEntry;
+use \CommercetoolsSDK\DTOs\ProductSearchFacetResultBucketEntry;
 use \TypedArray\TypedCollection;
 
 final class ProductSearchFacetResultBucketBuckets extends TypedCollection

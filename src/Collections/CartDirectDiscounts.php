@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\DirectDiscount;
+use \CommercetoolsSDK\DTOs\DirectDiscount;
 use \TypedArray\TypedCollection;
 
 final class CartDirectDiscounts extends TypedCollection

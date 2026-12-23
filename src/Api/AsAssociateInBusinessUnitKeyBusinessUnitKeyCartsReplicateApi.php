@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Cart, ErrorResponse, ReplicaCartDraft};
+use \CommercetoolsSDK\DTOs\{Cart, ErrorResponse, ReplicaCartDraft};
 use \CommercetoolsSDK\Path\AssociateIdBusinessUnitKeyProjectKeyPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

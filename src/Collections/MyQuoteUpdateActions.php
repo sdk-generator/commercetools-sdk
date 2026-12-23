@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\MyQuoteChangeMyQuoteStateAction;
+use \CommercetoolsSDK\DTOs\MyQuoteChangeMyQuoteStateAction;
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

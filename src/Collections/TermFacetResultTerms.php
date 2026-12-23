@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\FacetTerm;
+use \CommercetoolsSDK\DTOs\FacetTerm;
 use \TypedArray\TypedCollection;
 
 final class TermFacetResultTerms extends TypedCollection

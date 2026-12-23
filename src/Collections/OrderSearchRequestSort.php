@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\OrderSearchSorting;
+use \CommercetoolsSDK\DTOs\OrderSearchSorting;
 use \TypedArray\TypedCollection;
 
 final class OrderSearchRequestSort extends TypedCollection

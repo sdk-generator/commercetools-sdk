@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\VariantProjection;
+use \CommercetoolsSDK\DTOs\VariantProjection;
 use \TypedArray\TypedCollection;
 
 final class VariantProjectionPagedQueryResponseResults extends TypedCollection

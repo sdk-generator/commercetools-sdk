@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ApprovalRule, ApprovalRuleUpdate, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{ApprovalRule, ApprovalRuleUpdate, ErrorResponse};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyAsAssociateByAssociateIdInBusinessUnitKeyBusinessUnitKeyApprovalRulesKeyKeyResponse200Headers,
     PostByProjectKeyAsAssociateByAssociateIdInBusinessUnitKeyBusinessUnitKeyApprovalRulesKeyKeyResponse200Headers

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Customer, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{Customer, ErrorResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyInStoreKeyStoreKeyCustomersEmailTokenEmailTokenResponse200Headers;
 use \CommercetoolsSDK\Path\EmailTokenProjectKeyStoreKeyPath;
 use \CommercetoolsSDK\Query\ExpandQuery5747c32a;

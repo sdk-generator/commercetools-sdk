@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     ErrorResponse, NoMatchingProductDiscountFoundError, ProductDiscount, ProductDiscountMatchQuery
 };
 use \SDKClient\Methods;

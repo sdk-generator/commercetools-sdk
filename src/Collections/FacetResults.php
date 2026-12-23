@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{FilteredFacetResult, RangeFacetResult, TermFacetResult};
+use \CommercetoolsSDK\DTOs\{FilteredFacetResult, RangeFacetResult, TermFacetResult};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedMap;
 

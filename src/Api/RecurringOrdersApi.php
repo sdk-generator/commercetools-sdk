@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     ErrorResponse, RecurringOrder, RecurringOrderDraft, RecurringOrderPagedQueryResponse, RecurringOrderUpdate
 };
 use \CommercetoolsSDK\Headers\{

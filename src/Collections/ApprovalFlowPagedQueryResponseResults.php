@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ApprovalFlow;
+use \CommercetoolsSDK\DTOs\ApprovalFlow;
 use \TypedArray\TypedCollection;
 
 final class ApprovalFlowPagedQueryResponseResults extends TypedCollection

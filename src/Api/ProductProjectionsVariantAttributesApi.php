@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, VariantAttributes};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, VariantAttributes};
 use \CommercetoolsSDK\Headers\GetByProjectKeyProductProjectionsByIDVariantAttributesResponse200Headers;
 use \CommercetoolsSDK\Path\IDProjectKeyPath80288288;
 use \CommercetoolsSDK\Query\FilterAttributesFilterSupplyChannelsLocaleProjectionStagedQuery8e4fc58e;

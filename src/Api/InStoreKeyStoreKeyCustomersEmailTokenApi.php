@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{CustomerCreateEmailToken, CustomerToken, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{CustomerCreateEmailToken, CustomerToken, ErrorResponse};
 use \CommercetoolsSDK\Path\ProjectKeyStoreKeyPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

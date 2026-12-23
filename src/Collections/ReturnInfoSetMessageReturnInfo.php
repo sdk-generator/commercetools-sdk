@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ReturnInfo;
+use \CommercetoolsSDK\DTOs\ReturnInfo;
 use \TypedArray\TypedCollection;
 
 final class ReturnInfoSetMessageReturnInfo extends TypedCollection

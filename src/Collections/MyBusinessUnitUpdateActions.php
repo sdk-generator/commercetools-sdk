@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     MyBusinessUnitAddAddressAction, MyBusinessUnitAddBillingAddressIdAction, MyBusinessUnitAddShippingAddressIdAction,
     MyBusinessUnitChangeAddressAction, MyBusinessUnitChangeAssociateAction, MyBusinessUnitChangeNameAction,
     MyBusinessUnitChangeParentUnitAction, MyBusinessUnitRemoveAddressAction, MyBusinessUnitRemoveAssociateAction,

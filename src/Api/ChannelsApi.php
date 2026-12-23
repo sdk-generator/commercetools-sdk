@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Channel, ChannelDraft, ChannelPagedQueryResponse, ChannelUpdate, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{Channel, ChannelDraft, ChannelPagedQueryResponse, ChannelUpdate, ErrorResponse};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyChannelsByIDResponse200Headers, GetByProjectKeyChannelsResponse200Headers,
     PostByProjectKeyChannelsByIDResponse200Headers, PostByProjectKeyChannelsResponse201Headers

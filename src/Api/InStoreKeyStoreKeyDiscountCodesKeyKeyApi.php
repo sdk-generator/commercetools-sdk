@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{DiscountCode, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{DiscountCode, ErrorResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyInStoreKeyStoreKeyDiscountCodesKeyKeyResponse200Headers;
 use \CommercetoolsSDK\Path\KeyProjectKeyStoreKeyPath28c58992;
 use \CommercetoolsSDK\Query\ExpandQuery5747c32a;

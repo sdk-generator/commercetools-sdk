@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ZoneRateDraft;
+use \CommercetoolsSDK\DTOs\ZoneRateDraft;
 use \TypedArray\TypedCollection;
 
 final class ShippingMethodDraftZoneRates extends TypedCollection

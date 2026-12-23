@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     AssociateRoleReference, AttributeGroupReference, BusinessUnitReference, CartDiscountReference, CartReference,
     CategoryReference, ChannelReference, CustomObjectReference, CustomerEmailTokenReference, CustomerGroupReference,
     CustomerPasswordTokenReference, CustomerReference, DirectDiscountReference, DiscountCodeReference,

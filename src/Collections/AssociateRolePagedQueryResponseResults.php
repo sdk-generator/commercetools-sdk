@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\AssociateRole;
+use \CommercetoolsSDK\DTOs\AssociateRole;
 use \TypedArray\TypedCollection;
 
 final class AssociateRolePagedQueryResponseResults extends TypedCollection

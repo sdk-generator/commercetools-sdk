@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{CustomLineItemReturnItem, LineItemReturnItem};
+use \CommercetoolsSDK\DTOs\{CustomLineItemReturnItem, LineItemReturnItem};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

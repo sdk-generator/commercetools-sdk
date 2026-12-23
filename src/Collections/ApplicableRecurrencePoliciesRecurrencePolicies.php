@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\RecurrencePolicyReference;
+use \CommercetoolsSDK\DTOs\RecurrencePolicyReference;
 use \TypedArray\TypedCollection;
 
 final class ApplicableRecurrencePoliciesRecurrencePolicies extends TypedCollection

@@ -1,8 +1,16 @@
 # commercetools SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Cart`](../src/DTOs/Cart.php) in this SDK.
+
+```php
+use \CommercetoolsSDK\DTOs\Cart;
+```
+
 ## Enum example
 
-For [`Cart`](../src/DTO/Cart.php), check that `origin` is set before comparing it with [`Origin`](../src/Enums/Origin.php). The following Runtime 4 example uses the wire value `Customer`.
+For [`Cart`](../src/DTOs/Cart.php), check that `origin` is set before comparing it with [`Origin`](../src/Enums/Origin.php). The following Runtime 4 example uses the wire value `Customer`.
 
 ```php
 use \CommercetoolsSDK\Enums\Origin;

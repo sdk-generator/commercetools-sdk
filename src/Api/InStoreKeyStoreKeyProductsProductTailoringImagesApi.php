@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\ProductTailoring;
+use \CommercetoolsSDK\DTOs\ProductTailoring;
 use \CommercetoolsSDK\Enums\PostByProjectKeyInStoreKeyStoreKeyProductsByProductIDProductTailoringImagesContentType;
 use \CommercetoolsSDK\Path\ProductIDProjectKeyStoreKeyPath;
 use \CommercetoolsSDK\Query\FilenameSkuStagedVariantQuery;

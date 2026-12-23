@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Cart, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{Cart, ErrorResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyInStoreKeyStoreKeyCartsCustomerIdCustomerIdResponse200Headers;
 use \CommercetoolsSDK\Path\CustomerIdProjectKeyStoreKeyPath97bd0833;
 use \CommercetoolsSDK\Query\ExpandQuery5747c32a;

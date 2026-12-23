@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{Company, Division};
+use \CommercetoolsSDK\DTOs\{Company, Division};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

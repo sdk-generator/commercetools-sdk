@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\McpServerType;
+use \CommercetoolsSDK\DTOs\McpServerType;
 use \TypedArray\TypedCollection;
 
 final class GetByProjectKeyMcpServersTypesResponse200 extends TypedCollection

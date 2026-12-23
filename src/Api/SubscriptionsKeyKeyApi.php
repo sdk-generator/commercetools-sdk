@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, Subscription, SubscriptionUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, Subscription, SubscriptionUpdate};
 use \CommercetoolsSDK\Headers\{
     DeleteByProjectKeySubscriptionsKeyKeyResponse200Headers, GetByProjectKeySubscriptionsKeyKeyResponse200Headers,
     HeadByProjectKeySubscriptionsKeyKeyResponse200Headers, PostByProjectKeySubscriptionsKeyKeyResponse200Headers

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\StoreKeyReference;
+use \CommercetoolsSDK\DTOs\StoreKeyReference;
 use \TypedArray\TypedCollection;
 
 final class CustomerStoresSetMessageStores extends TypedCollection

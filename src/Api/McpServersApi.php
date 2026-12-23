@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, McpServer, McpServerDraft, McpServerPagedQueryResponse, McpServerUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, McpServer, McpServerDraft, McpServerPagedQueryResponse, McpServerUpdate};
 use \CommercetoolsSDK\Headers\{
     DeleteByProjectKeyMcpServersByIDResponse200Headers, GetByProjectKeyMcpServersByIDResponse200Headers,
     GetByProjectKeyMcpServersResponse200Headers

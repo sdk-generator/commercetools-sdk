@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ItemShippingTarget;
+use \CommercetoolsSDK\DTOs\ItemShippingTarget;
 use \TypedArray\TypedCollection;
 
 final class MyCartApplyDeltaToLineItemShippingDetailsTargetsActionTargetsDelta extends TypedCollection

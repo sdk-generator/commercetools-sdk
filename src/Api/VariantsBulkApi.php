@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{VariantBulkUpdate, VariantBulkUpdateResponse};
+use \CommercetoolsSDK\DTOs\{VariantBulkUpdate, VariantBulkUpdateResponse};
 use \CommercetoolsSDK\Query\PostByProjectKeyVariantsBulkQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

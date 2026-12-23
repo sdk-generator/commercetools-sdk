@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     ApprovalRuleSetApproversAction, ApprovalRuleSetCustomFieldAction, ApprovalRuleSetCustomTypeAction,
     ApprovalRuleSetDescriptionAction, ApprovalRuleSetKeyAction, ApprovalRuleSetNameAction,
     ApprovalRuleSetPredicateAction, ApprovalRuleSetRequestersAction, ApprovalRuleSetStatusAction

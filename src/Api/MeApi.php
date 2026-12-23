@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Customer, ErrorResponse, MyCustomerUpdate};
+use \CommercetoolsSDK\DTOs\{Customer, ErrorResponse, MyCustomerUpdate};
 use \CommercetoolsSDK\Headers\{DeleteByProjectKeyMeResponse200Headers, GetByProjectKeyMeResponse200Headers};
 use \CommercetoolsSDK\Query\{VarAZAZ09ExpandLimitOffsetSortWhereWithTotalQueryaa2f095c, VersionQuery};
 use \Psr\Http\Message\ResponseInterface;

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     Customer, CustomerDraft, CustomerPagedQueryResponse, CustomerSignInResult, CustomerUpdate, ErrorResponse
 };
 use \CommercetoolsSDK\Headers\{

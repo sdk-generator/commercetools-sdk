@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\VariantAttributesChannelAvailability;
+use \CommercetoolsSDK\DTOs\VariantAttributesChannelAvailability;
 use \TypedArray\TypedMap;
 
 final class VariantAttributesChannelAvailabilityMap extends TypedMap

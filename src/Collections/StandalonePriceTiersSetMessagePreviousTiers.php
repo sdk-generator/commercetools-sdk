@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\PriceTier;
+use \CommercetoolsSDK\DTOs\PriceTier;
 use \TypedArray\TypedCollection;
 
 final class StandalonePriceTiersSetMessagePreviousTiers extends TypedCollection

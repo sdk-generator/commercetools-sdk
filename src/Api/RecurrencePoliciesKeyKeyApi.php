@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, RecurrencePolicy, RecurrencePolicyUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, RecurrencePolicy, RecurrencePolicyUpdate};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyRecurrencePoliciesKeyKeyResponse200Headers,
     PostByProjectKeyRecurrencePoliciesKeyKeyResponse200Headers

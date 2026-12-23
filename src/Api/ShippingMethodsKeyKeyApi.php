@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ShippingMethod, ShippingMethodUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ShippingMethod, ShippingMethodUpdate};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyShippingMethodsKeyKeyResponse200Headers, PostByProjectKeyShippingMethodsKeyKeyResponse200Headers
 };

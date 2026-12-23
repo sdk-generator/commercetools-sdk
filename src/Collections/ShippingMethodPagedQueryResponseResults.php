@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ShippingMethod;
+use \CommercetoolsSDK\DTOs\ShippingMethod;
 use \TypedArray\TypedCollection;
 
 final class ShippingMethodPagedQueryResponseResults extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Variant;
+use \CommercetoolsSDK\DTOs\Variant;
 use \TypedArray\TypedCollection;
 
 final class VariantPagedQueryResponseResults extends TypedCollection

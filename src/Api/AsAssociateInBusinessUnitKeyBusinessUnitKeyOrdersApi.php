@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, Order, OrderFromCartDraft, OrderPagedQueryResponse, OrderUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, Order, OrderFromCartDraft, OrderPagedQueryResponse, OrderUpdate};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyAsAssociateByAssociateIdInBusinessUnitKeyBusinessUnitKeyOrdersByIDResponse200Headers,
     GetByProjectKeyAsAssociateByAssociateIdInBusinessUnitKeyBusinessUnitKeyOrdersResponse200Headers,

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     CartDiscount, CartDiscountDraft, CartDiscountPagedQueryResponse, CartDiscountUpdate, ErrorResponse
 };
 use \CommercetoolsSDK\Headers\{

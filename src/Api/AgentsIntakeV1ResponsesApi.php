@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     AgentResponsesCartSuccess, AgentResponsesErrorResponse, AgentResponsesMultipartRequest,
     AgentResponsesQuoteRequestSuccess, AgentResponsesRequest, AgentResponsesShoppingListSuccess, AuthErrorResponse
 };

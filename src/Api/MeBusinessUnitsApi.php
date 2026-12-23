@@ -6,10 +6,10 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{
-    BusinessUnitPagedQueryResponse, Company, Division, ErrorResponse, MyBusinessUnitUpdate, MyCompanyDraft,
-    MyDivisionDraft
+use \CommercetoolsSDK\DTOs\{
+    BusinessUnitPagedQueryResponse, Company, Division, ErrorResponse, MyBusinessUnitUpdate, MyDivisionDraft
 };
+use \CommercetoolsSDK\DTOs\MyBusinessUnitDraft\Option2;
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyMeBusinessUnitsByIDResponse200Headers, GetByProjectKeyMeBusinessUnitsResponse200Headers,
     PostByProjectKeyMeBusinessUnitsByIDResponse200Headers, PostByProjectKeyMeBusinessUnitsResponse201Headers
@@ -86,7 +86,7 @@ final class MeBusinessUnitsApi extends CommercetoolsSDK
      */
     public static function postByProjectKey(
         string $projectKey,
-        MyDivisionDraft|MyCompanyDraft $body,
+        MyDivisionDraft|Option2 $body,
         string $scopeId,
         ?ExpandQuerydd534b31 $query = null,
         ?Closure $onResponse = null,

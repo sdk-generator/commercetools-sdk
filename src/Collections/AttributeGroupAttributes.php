@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\AttributeReference;
+use \CommercetoolsSDK\DTOs\AttributeReference;
 use \TypedArray\TypedCollection;
 
 final class AttributeGroupAttributes extends TypedCollection

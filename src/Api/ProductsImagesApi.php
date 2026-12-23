@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\Product;
+use \CommercetoolsSDK\DTOs\Product;
 use \CommercetoolsSDK\Enums\PostByProjectKeyProductsByIDImagesContentType;
 use \CommercetoolsSDK\Path\IDProjectKeyPathcad506d5;
 use \CommercetoolsSDK\Query\PostByProjectKeyProductsByIDImagesQuery;

@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, TaxCategory, TaxCategoryUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, TaxCategory, TaxCategoryUpdate};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyTaxCategoriesKeyKeyResponse200Headers, PostByProjectKeyTaxCategoriesKeyKeyResponse200Headers
 };

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ReturnItemDraft;
+use \CommercetoolsSDK\DTOs\ReturnItemDraft;
 use \TypedArray\TypedCollection;
 
 final class StagedOrderAddReturnInfoActionItems extends TypedCollection

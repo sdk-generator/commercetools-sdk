@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     ShoppingListAddLineItemAction, ShoppingListAddTextLineItemAction, ShoppingListChangeLineItemQuantityAction,
     ShoppingListChangeLineItemsOrderAction, ShoppingListChangeNameAction, ShoppingListChangeTextLineItemNameAction,
     ShoppingListChangeTextLineItemQuantityAction, ShoppingListChangeTextLineItemsOrderAction,

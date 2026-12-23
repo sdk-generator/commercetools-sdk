@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\AssetDraft;
+use \CommercetoolsSDK\DTOs\AssetDraft;
 use \TypedArray\TypedCollection;
 
 final class ProductVariantDraftAssets extends TypedCollection

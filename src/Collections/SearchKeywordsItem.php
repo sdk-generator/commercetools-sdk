@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\SearchKeyword;
+use \CommercetoolsSDK\DTOs\SearchKeyword;
 use \TypedArray\TypedCollection;
 
 final class SearchKeywordsItem extends TypedCollection

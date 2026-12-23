@@ -6,7 +6,7 @@ namespace SdkTests;
 
 use \CommercetoolsSDK\Api\ExtensionsValidateApi;
 use \CommercetoolsSDK\Collections\{ExtensionDraftTriggers, ExtensionTriggerActions};
-use \CommercetoolsSDK\DTO\{ExtensionDraft, ExtensionTrigger, HttpDestination};
+use \CommercetoolsSDK\DTOs\{ExtensionDraft, ExtensionTrigger, HttpDestination};
 use \CommercetoolsSDK\Enums\{ExtensionAction, ExtensionResourceTypeId};
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\TestCase;

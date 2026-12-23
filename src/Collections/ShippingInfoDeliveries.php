@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Delivery;
+use \CommercetoolsSDK\DTOs\Delivery;
 use \TypedArray\TypedCollection;
 
 final class ShippingInfoDeliveries extends TypedCollection

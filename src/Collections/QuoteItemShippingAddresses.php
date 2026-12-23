@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Address;
+use \CommercetoolsSDK\DTOs\Address;
 use \TypedArray\TypedCollection;
 
 final class QuoteItemShippingAddresses extends TypedCollection

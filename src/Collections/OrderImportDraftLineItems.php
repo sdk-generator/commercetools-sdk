@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\LineItemImportDraft;
+use \CommercetoolsSDK\DTOs\LineItemImportDraft;
 use \TypedArray\TypedCollection;
 
 final class OrderImportDraftLineItems extends TypedCollection

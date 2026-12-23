@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\StoreCountry;
+use \CommercetoolsSDK\DTOs\StoreCountry;
 use \TypedArray\TypedCollection;
 
 final class StoreCountriesChangedMessagePayloadRemovedCountries extends TypedCollection

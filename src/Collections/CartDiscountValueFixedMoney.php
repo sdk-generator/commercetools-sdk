@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{CentPrecisionMoney, HighPrecisionMoney};
+use \CommercetoolsSDK\DTOs\{CentPrecisionMoney, HighPrecisionMoney};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

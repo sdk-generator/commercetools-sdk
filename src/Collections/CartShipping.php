@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Shipping;
+use \CommercetoolsSDK\DTOs\Shipping;
 use \TypedArray\TypedCollection;
 
 final class CartShipping extends TypedCollection

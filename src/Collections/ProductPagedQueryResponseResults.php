@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Product;
+use \CommercetoolsSDK\DTOs\Product;
 use \TypedArray\TypedCollection;
 
 final class ProductPagedQueryResponseResults extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\AssociateRoleAssignmentDraft;
+use \CommercetoolsSDK\DTOs\AssociateRoleAssignmentDraft;
 use \TypedArray\TypedCollection;
 
 final class AssociateDraftAssociateRoleAssignments extends TypedCollection

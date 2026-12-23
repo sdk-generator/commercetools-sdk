@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\PriceTierDraft;
+use \CommercetoolsSDK\DTOs\PriceTierDraft;
 use \TypedArray\TypedCollection;
 
 final class QueryPriceTiers extends TypedCollection

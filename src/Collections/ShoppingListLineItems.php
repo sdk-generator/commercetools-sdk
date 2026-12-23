@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ShoppingListLineItem;
+use \CommercetoolsSDK\DTOs\ShoppingListLineItem;
 use \TypedArray\TypedCollection;
 
 final class ShoppingListLineItems extends TypedCollection

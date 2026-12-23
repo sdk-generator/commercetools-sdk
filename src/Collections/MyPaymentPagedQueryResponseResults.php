@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\MyPayment;
+use \CommercetoolsSDK\DTOs\MyPayment;
 use \TypedArray\TypedCollection;
 
 final class MyPaymentPagedQueryResponseResults extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\LineItem;
+use \CommercetoolsSDK\DTOs\LineItem;
 use \TypedArray\TypedCollection;
 
 final class QuoteLineItems extends TypedCollection

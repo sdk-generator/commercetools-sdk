@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ChangeSubscription;
+use \CommercetoolsSDK\DTOs\ChangeSubscription;
 use \TypedArray\TypedCollection;
 
 final class SubscriptionDraftChanges extends TypedCollection

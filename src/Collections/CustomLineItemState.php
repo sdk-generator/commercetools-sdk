@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ItemState;
+use \CommercetoolsSDK\DTOs\ItemState;
 use \TypedArray\TypedCollection;
 
 final class CustomLineItemState extends TypedCollection

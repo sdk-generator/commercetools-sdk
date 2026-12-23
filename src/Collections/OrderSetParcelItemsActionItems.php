@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\DeliveryItem;
+use \CommercetoolsSDK\DTOs\DeliveryItem;
 use \TypedArray\TypedCollection;
 
 final class OrderSetParcelItemsActionItems extends TypedCollection

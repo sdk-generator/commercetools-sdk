@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\AttributeDefinition;
+use \CommercetoolsSDK\DTOs\AttributeDefinition;
 use \TypedArray\TypedCollection;
 
 final class ProductTypeAttributes extends TypedCollection

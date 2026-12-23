@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\CustomFields;
+use \CommercetoolsSDK\DTOs\CustomFields;
 use \TypedArray\TypedCollection;
 
 final class PaymentInterfaceInteractions extends TypedCollection

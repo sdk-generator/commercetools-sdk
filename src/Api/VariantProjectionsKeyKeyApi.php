@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, VariantProjection};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, VariantProjection};
 use \CommercetoolsSDK\Headers\GetByProjectKeyVariantProjectionsKeyKeyResponse200Headers;
 use \CommercetoolsSDK\Path\KeyProjectKeyPathca02e423;
 use \CommercetoolsSDK\Query\{

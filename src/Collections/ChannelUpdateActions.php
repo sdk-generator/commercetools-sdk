@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     ChannelAddRolesAction, ChannelChangeDescriptionAction, ChannelChangeKeyAction, ChannelChangeNameAction,
     ChannelRemoveRolesAction, ChannelSetAddressAction, ChannelSetAddressCustomFieldAction,
     ChannelSetAddressCustomTypeAction, ChannelSetCustomFieldAction, ChannelSetCustomTypeAction,

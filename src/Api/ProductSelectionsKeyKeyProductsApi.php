@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ProductSelectionProductPagedQueryResponse};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ProductSelectionProductPagedQueryResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyProductSelectionsKeyKeyProductsResponse200Headers;
 use \CommercetoolsSDK\Path\KeyProjectKeyPath8c0d8ad8;
 use \CommercetoolsSDK\Query\ExpandLimitOffsetSortWhereWithTotalQuery;

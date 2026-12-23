@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Location;
+use \CommercetoolsSDK\DTOs\Location;
 use \TypedArray\TypedCollection;
 
 final class ZoneDraftLocations extends TypedCollection

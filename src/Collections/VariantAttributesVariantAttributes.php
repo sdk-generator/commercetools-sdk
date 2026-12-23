@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Attribute;
+use \CommercetoolsSDK\DTOs\Attribute;
 use \TypedArray\TypedCollection;
 
 final class VariantAttributesVariantAttributes extends TypedCollection

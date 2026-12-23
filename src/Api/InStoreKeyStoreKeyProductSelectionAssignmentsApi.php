@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ProductsInStorePagedQueryResponse};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ProductsInStorePagedQueryResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyInStoreKeyStoreKeyProductSelectionAssignmentsResponse200Headers;
 use \CommercetoolsSDK\Path\ProjectKeyStoreKeyPath;
 use \CommercetoolsSDK\Query\GetByProjectKeyInStoreKeyStoreKeyProductSelectionAssignmentsQuery;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\Api;
 
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ExtensionDraft};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ExtensionDraft};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;

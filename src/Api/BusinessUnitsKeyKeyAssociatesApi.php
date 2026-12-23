@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{BusinessUnitAssociateResponse, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{BusinessUnitAssociateResponse, ErrorResponse};
 use \CommercetoolsSDK\Headers\GetByProjectKeyBusinessUnitsKeyKeyAssociatesByAssociateIdResponse200Headers;
 use \CommercetoolsSDK\Path\AssociateIdKeyProjectKeyPathe3a68f73;
 use \Psr\Http\Message\ResponseInterface;

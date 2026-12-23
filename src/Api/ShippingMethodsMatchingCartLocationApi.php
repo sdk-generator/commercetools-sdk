@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, ShippingMethodPagedQueryResponse};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, ShippingMethodPagedQueryResponse};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyShippingMethodsMatchingCartLocationResponse200Headers,
     HeadByProjectKeyShippingMethodsMatchingCartLocationResponse200Headers

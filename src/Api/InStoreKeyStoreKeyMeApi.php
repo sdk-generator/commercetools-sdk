@@ -5,7 +5,7 @@ namespace CommercetoolsSDK\Api;
 
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{Customer, ErrorResponse, MyCustomerUpdate};
+use \CommercetoolsSDK\DTOs\{Customer, ErrorResponse, MyCustomerUpdate};
 use \CommercetoolsSDK\Path\ProjectKeyStoreKeyPath;
 use \CommercetoolsSDK\Query\{VarAZAZ09ExpandLimitOffsetSortWhereWithTotalQueryaa2f095c, VersionQuery};
 use \SDKClient\Methods;

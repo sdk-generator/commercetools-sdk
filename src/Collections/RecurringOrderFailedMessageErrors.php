@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\RecurringOrderFailureError;
+use \CommercetoolsSDK\DTOs\RecurringOrderFailureError;
 use \TypedArray\TypedCollection;
 
 final class RecurringOrderFailedMessageErrors extends TypedCollection

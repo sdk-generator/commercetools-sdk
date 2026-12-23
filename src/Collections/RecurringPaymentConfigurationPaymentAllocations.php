@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\RecurringPaymentAllocation;
+use \CommercetoolsSDK\DTOs\RecurringPaymentAllocation;
 use \TypedArray\TypedCollection;
 
 final class RecurringPaymentConfigurationPaymentAllocations extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{
+use \CommercetoolsSDK\DTOs\{
     StateAddRolesAction, StateChangeInitialAction, StateChangeKeyAction, StateChangeTypeAction, StateRemoveRolesAction,
     StateSetDescriptionAction, StateSetNameAction, StateSetRolesAction, StateSetTransitionsAction
 };

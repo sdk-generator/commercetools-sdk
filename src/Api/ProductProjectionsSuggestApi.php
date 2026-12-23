@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\Collections\SuggestionResult;
-use \CommercetoolsSDK\DTO\ErrorResponse;
+use \CommercetoolsSDK\DTOs\ErrorResponse;
 use \CommercetoolsSDK\Headers\GetByProjectKeyProductProjectionsSuggestResponse200Headers;
 use \CommercetoolsSDK\Query\GetByProjectKeyProductProjectionsSuggestQuery;
 use \Psr\Http\Message\ResponseInterface;

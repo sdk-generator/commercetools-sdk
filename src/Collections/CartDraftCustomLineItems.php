@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\CustomLineItemDraft;
+use \CommercetoolsSDK\DTOs\CustomLineItemDraft;
 use \TypedArray\TypedCollection;
 
 final class CartDraftCustomLineItems extends TypedCollection

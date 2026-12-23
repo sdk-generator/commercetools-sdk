@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ProductSearchFacetRangesFacetRange;
+use \CommercetoolsSDK\DTOs\ProductSearchFacetRangesFacetRange;
 use \TypedArray\TypedCollection;
 
 final class ProductSearchFacetRangesValueRanges extends TypedCollection

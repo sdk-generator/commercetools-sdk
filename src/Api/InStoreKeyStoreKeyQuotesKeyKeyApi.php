@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ErrorResponse, Quote, QuoteUpdate};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, Quote, QuoteUpdate};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyInStoreKeyStoreKeyQuotesKeyKeyResponse200Headers,
     PostByProjectKeyInStoreKeyStoreKeyQuotesKeyKeyResponse200Headers

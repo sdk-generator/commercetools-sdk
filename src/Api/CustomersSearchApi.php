@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{CustomerPagedSearchResponse, CustomerSearchRequest, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{CustomerPagedSearchResponse, CustomerSearchRequest, ErrorResponse};
 use \CommercetoolsSDK\Headers\HeadByProjectKeyCustomersSearchResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;

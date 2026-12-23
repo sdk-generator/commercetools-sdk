@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\Collections\GetByProjectKeyMcpServersTypesResponse200;
-use \CommercetoolsSDK\DTO\{ErrorResponse, McpServerType};
+use \CommercetoolsSDK\DTOs\{ErrorResponse, McpServerType};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyMcpServersTypesByMcpServerTypeResponse200Headers, GetByProjectKeyMcpServersTypesResponse200Headers
 };

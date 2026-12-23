@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{AssociateRole, AssociateRoleUpdate, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{AssociateRole, AssociateRoleUpdate, ErrorResponse};
 use \CommercetoolsSDK\Headers\{
     GetByProjectKeyAssociateRolesKeyKeyResponse200Headers, PostByProjectKeyAssociateRolesKeyKeyResponse200Headers
 };

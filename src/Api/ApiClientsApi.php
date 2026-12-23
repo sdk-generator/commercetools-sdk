@@ -6,7 +6,7 @@ namespace CommercetoolsSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
-use \CommercetoolsSDK\DTO\{ApiClient, ApiClientDraft, ApiClientPagedQueryResponse, ErrorResponse};
+use \CommercetoolsSDK\DTOs\{ApiClient, ApiClientDraft, ApiClientPagedQueryResponse, ErrorResponse};
 use \CommercetoolsSDK\Headers\{
     DeleteByProjectKeyApiClientsByIDResponse200Headers, GetByProjectKeyApiClientsByIDResponse200Headers,
     GetByProjectKeyApiClientsResponse200Headers, HeadByProjectKeyApiClientsByIDResponse200Headers,

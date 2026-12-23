@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\{VariantBulkUpdateFailResult, VariantBulkUpdateSuccessResult};
+use \CommercetoolsSDK\DTOs\{VariantBulkUpdateFailResult, VariantBulkUpdateSuccessResult};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

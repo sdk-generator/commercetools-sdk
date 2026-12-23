@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\ParameterOverride;
+use \CommercetoolsSDK\DTOs\ParameterOverride;
 use \TypedArray\TypedCollection;
 
 final class ToolCustomizationParameters extends TypedCollection

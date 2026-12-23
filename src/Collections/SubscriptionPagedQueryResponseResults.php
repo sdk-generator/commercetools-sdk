@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-use \CommercetoolsSDK\DTO\Subscription;
+use \CommercetoolsSDK\DTOs\Subscription;
 use \TypedArray\TypedCollection;
 
 final class SubscriptionPagedQueryResponseResults extends TypedCollection
