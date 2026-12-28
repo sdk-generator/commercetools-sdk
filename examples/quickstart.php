@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use CommercetoolsSDK\ByProjectKey\Categories;
-use CommercetoolsSDK\Client;
-use CommercetoolsSDK\CommercetoolsComposableCommerceAPISDK;
-use CommercetoolsSDK\Configuration;
-use CommercetoolsSDK\Params\Query\ByProjectKey\Categories\Get;
-use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options, SecurityCredentials};
+use \CommercetoolsSDK\Api\ByProjectKey\CategoriesApi;
+use \SDKClient\Authentication\OAuth2\ClientCredentials;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
 
+$project = getenv('CTP_PROJECT_KEY') ?: throw new RuntimeException('Set CTP_PROJECT_KEY.');
+$id = getenv('CTP_CLIENT_ID') ?: throw new RuntimeException('Set CTP_CLIENT_ID.');
+$secret = getenv('CTP_CLIENT_SECRET') ?: throw new RuntimeException('Set CTP_CLIENT_SECRET.');
 $region = 'europe-west1.gcp';
-$projectKey = getenv('CTP_PROJECT_KEY') ?: 'my-project';
+$tokens = new ClientCredentials(
+    "https://auth.$region.commercetools.com/oauth/token",
+    $id,
+    $secret,
+    scopes: ["view_categories:$project"],
+);
+$connector = new Connector(
+    "https://api.$region.commercetools.com",
+    http_errors: true,
+    security: new Security(['oauth_2_0' => new Bearer($tokens)]),
+);
 
-$configuration = new Configuration();
-$configuration->baseUrl = Client::serverUrl(variables: ['region' => $region]);
-$configuration->securityCredentials = new SecurityCredentials([
-    'oauth_2_0' => new OAuth2ClientCredentials(
-        new OAuth2Endpoints("https://auth.$region.commercetools.com/oauth/token"),
-        new OAuth2Client(getenv('CTP_CLIENT_ID') ?: '', getenv('CTP_CLIENT_SECRET') ?: ''),
-        new OAuth2Options(scopes: ["view_categories:$projectKey"]),
-    ),
-]);
-CommercetoolsComposableCommerceAPISDK::configure($configuration);
-
-$categories = Categories::get($projectKey, query: new Get(limit: 20));
-echo $categories->total ?? count($categories->results), " categories\n";
+$page = CategoriesApi::getByProjectKey($project, connector: $connector);
+echo count($page->results), " categories on this page\n";

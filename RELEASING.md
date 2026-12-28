@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Generate `src/` with sdk-generator 4.0.0 from the pinned RAML revision. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.
+- Generate `src/` with [SDK Generator 6.0.0](https://github.com/sdk-generator/sdk-generator/tree/v6.0.0) from the pinned contract. Confirm that `sdk-generator/sdk-runtime ^5.0`, `sdk-generator/sdk-client ^0.2.0` and `sdk-generator/typed-array ^2.0` are available from Packagist.
 
 ## Regenerating
 
@@ -19,7 +19,7 @@
 git clone https://github.com/commercetools/commercetools-api-reference ct && git -C ct checkout d77630ebeffc5fce15e4629c72deb3fbe6f80803
 git -C ct apply --check "$PWD/contract/categories-oauth-alternatives.patch"
 git -C ct apply "$PWD/contract/categories-oauth-alternatives.patch"
-git clone --branch v4.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
+git clone --branch v6.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
 php -d memory_limit=-1 sdk-generator/bin/generate-sdk.php --skip-unsupported ct/api-specs/api/api.raml build CommercetoolsSDK sdk-generator/commercetools-sdk
 # Review the generated diff, preserving custom files and checking for unintended removals.
 ```
