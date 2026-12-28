@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AssociateRolePermissions;
+use \CommercetoolsSDK\Collections\AssociateRole\Permissions;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -36,5 +36,5 @@ final class AssociateRole extends DTO
     public string $name;
 
     #[Required]
-    public AssociateRolePermissions $permissions;
+    public Permissions $permissions;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    LocalizedString, StoreCountries, StoreDistributionChannels, StoreProductSelections, StoreSupplyChannels, Strings
+    ChannelReferenceArray, LocalizedString, ProductSelectionSettingArray, StoreCountryArray, Strings
 };
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Store extends DTO
@@ -24,14 +24,14 @@ final class Store extends DTO
     public int $version;
 
     #[Required]
-    public StoreCountries $countries;
+    public StoreCountryArray $countries;
 
     public CreatedBy $createdBy;
 
     public CustomFields $custom;
 
-    #[Required, Items(max: 100)]
-    public StoreDistributionChannels $distributionChannels;
+    #[Required, Length(max: 100)]
+    public ChannelReferenceArray $distributionChannels;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -43,11 +43,11 @@ final class Store extends DTO
 
     public LocalizedString $name;
 
-    #[Required, Items(max: 100)]
-    public StoreProductSelections $productSelections;
+    #[Required, Length(max: 100)]
+    public ProductSelectionSettingArray $productSelections;
 
     public Storefront $storefront;
 
-    #[Required, Items(max: 100)]
-    public StoreSupplyChannels $supplyChannels;
+    #[Required, Length(max: 100)]
+    public ChannelReferenceArray $supplyChannels;
 }

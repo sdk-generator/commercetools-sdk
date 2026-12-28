@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \CommercetoolsSDK\CommercetoolsSDK;
 use \CommercetoolsSDK\DTOs\{ErrorResponse, Project, ProjectUpdate};
-use \CommercetoolsSDK\Headers\GetByProjectKeyResponse200Headers;
+use \CommercetoolsSDK\Headers\ByProjectKey\Get\Response200;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,7 +17,7 @@ final class RootApi extends CommercetoolsSDK
 {
     /**
      * @param (Closure(ResponseInterface): void)|null $onResponse
-     * @see GetByProjectKeyResponse200Headers::fromResponse() HTTP 200
+     * @see Response200::fromResponse() HTTP 200
      */
     public static function getByProjectKey(
         string $projectKey,

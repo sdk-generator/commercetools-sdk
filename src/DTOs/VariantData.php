@@ -3,16 +3,16 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{VariantDataAssets, VariantDataAttributes, VariantDataImages};
+use \CommercetoolsSDK\Collections\{AssetArray, AttributeArray, ImageArray};
 use \SDKRuntime\Models\DTO;
 
 final class VariantData extends DTO
 {
-    public VariantDataAssets $assets;
+    public AssetArray $assets;
 
-    public VariantDataAttributes $attributes;
+    public AttributeArray $attributes;
 
-    public VariantDataImages $images;
+    public ImageArray $images;
 
     public string $sku;
 }

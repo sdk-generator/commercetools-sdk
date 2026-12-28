@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ApprovalFlowPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ApprovalFlowArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ApprovalFlowPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ApprovalFlowPagedQueryResponseResults $results;
+    public ApprovalFlowArray $results;
 
     public int $total;
 }

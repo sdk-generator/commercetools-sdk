@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{OrderAddDeliveryActionItems, OrderAddDeliveryActionParcels};
+use \CommercetoolsSDK\Collections\{DeliveryItemArray, ParcelDraftArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,9 +18,9 @@ final class OrderAddDeliveryAction extends DTO
 
     public string $deliveryKey;
 
-    public OrderAddDeliveryActionItems $items;
+    public DeliveryItemArray $items;
 
-    public OrderAddDeliveryActionParcels $parcels;
+    public ParcelDraftArray $parcels;
 
     public string $shippingKey;
 }

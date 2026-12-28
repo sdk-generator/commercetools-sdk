@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MyQuoteRequestUpdateActions;
+use \CommercetoolsSDK\Collections\MyQuoteRequestUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MyQuoteRequestUpdate extends DTO
 {
     #[Required]
-    public MyQuoteRequestUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

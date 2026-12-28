@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitPagedSearchResponseResults;
+use \CommercetoolsSDK\Collections\BusinessUnitSearchResultArray;
 use \SDKRuntime\Attributes\{Format, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class BusinessUnitPagedSearchResponse extends DTO
     public int $offset;
 
     #[Required]
-    public BusinessUnitPagedSearchResponseResults $results;
+    public BusinessUnitSearchResultArray $results;
 
     #[Required, Range(min: 0)]
     public int $total;

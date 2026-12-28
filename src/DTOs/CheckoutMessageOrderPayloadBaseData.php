@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    CheckoutMessageOrderPayloadBaseDataErrors, CheckoutMessageOrderPayloadBaseDataPayments
-};
+use \CommercetoolsSDK\Collections\{ErrorObjectArray, PaymentReferenceArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,10 +13,10 @@ final class CheckoutMessageOrderPayloadBaseData extends DTO
     public CartReference $cart;
 
     #[Required]
-    public CheckoutMessageOrderPayloadBaseDataErrors $errors;
+    public ErrorObjectArray $errors;
 
     #[Required]
-    public CheckoutMessageOrderPayloadBaseDataPayments $payments;
+    public PaymentReferenceArray $payments;
 
     #[Required]
     public string $projectKey;

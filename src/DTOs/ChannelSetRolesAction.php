@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ChannelSetRolesActionRoles;
+use \CommercetoolsSDK\Collections\ChannelSetRolesAction\Roles;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ChannelSetRolesAction extends DTO
     public string $action;
 
     #[Required]
-    public ChannelSetRolesActionRoles $roles;
+    public Roles $roles;
 }

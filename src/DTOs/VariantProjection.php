@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CategoryOrderHints, LocalizedString, VariantProjectionAssets, VariantProjectionAttributes,
-    VariantProjectionCategories, VariantProjectionImages
+    AssetArray, AttributeArray, CategoryOrderHints, CategoryReferenceArray, ImageArray, LocalizedString
 };
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
@@ -13,13 +12,13 @@ use \SDKRuntime\Models\DTO;
 final class VariantProjection extends DTO
 {
     #[Required]
-    public VariantProjectionAssets $assets;
+    public AssetArray $assets;
 
     #[Required]
-    public VariantProjectionAttributes $attributes;
+    public AttributeArray $attributes;
 
     #[Required]
-    public VariantProjectionCategories $categories;
+    public CategoryReferenceArray $categories;
 
     public CategoryOrderHints $categoryOrderHints;
 
@@ -35,7 +34,7 @@ final class VariantProjection extends DTO
     public string $id;
 
     #[Required]
-    public VariantProjectionImages $images;
+    public ImageArray $images;
 
     public string $key;
 

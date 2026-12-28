@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductWarnings;
+use \CommercetoolsSDK\Collections\Product\Warnings;
 use \CommercetoolsSDK\Enums\ProductPriceMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -42,5 +42,5 @@ final class Product extends DTO
 
     public TaxCategoryReference $taxCategory;
 
-    public ProductWarnings $warnings;
+    public Warnings $warnings;
 }

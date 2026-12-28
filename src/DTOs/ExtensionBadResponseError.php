@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Collections\{ExtensionBadResponseErrorExtensionErrors, LocalizedString, NullableMixedMap};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\{ExtensionErrorArray, LocalizedString};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class ExtensionBadResponseError extends DTO
@@ -19,7 +19,7 @@ final class ExtensionBadResponseError extends DTO
     public string $extensionBody;
 
     #[Required]
-    public ExtensionBadResponseErrorExtensionErrors $extensionErrors;
+    public ExtensionErrorArray $extensionErrors;
 
     public stdClass $extensionExtraInfo;
 
@@ -31,7 +31,4 @@ final class ExtensionBadResponseError extends DTO
     public int $extensionStatusCode;
 
     public LocalizedString $localizedMessage;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

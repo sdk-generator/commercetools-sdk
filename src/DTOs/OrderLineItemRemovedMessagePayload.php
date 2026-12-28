@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\OrderLineItemRemovedMessagePayloadNewState;
+use \CommercetoolsSDK\Collections\ItemStateArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -25,7 +25,7 @@ final class OrderLineItemRemovedMessagePayload extends DTO
     public ItemShippingDetails $newShippingDetail;
 
     #[Required]
-    public OrderLineItemRemovedMessagePayloadNewState $newState;
+    public ItemStateArray $newState;
 
     public TaxedItemPrice $newTaxedPrice;
 

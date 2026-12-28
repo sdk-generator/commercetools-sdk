@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ApprovalRuleRequestersSetMessageOldRequesters, ApprovalRuleRequestersSetMessageRequesters
-};
+use \CommercetoolsSDK\Collections\RuleRequesterArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -42,8 +40,8 @@ final class ApprovalRuleRequestersSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public ApprovalRuleRequestersSetMessageOldRequesters $oldRequesters;
+    public RuleRequesterArray $oldRequesters;
 
     #[Required]
-    public ApprovalRuleRequestersSetMessageRequesters $requesters;
+    public RuleRequesterArray $requesters;
 }

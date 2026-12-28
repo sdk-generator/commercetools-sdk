@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AttributeGroupSetAttributesActionAttributes;
+use \CommercetoolsSDK\Collections\AttributeReferenceArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class AttributeGroupSetAttributesAction extends DTO
     public string $action;
 
     #[Required]
-    public AttributeGroupSetAttributesActionAttributes $attributes;
+    public AttributeReferenceArray $attributes;
 }

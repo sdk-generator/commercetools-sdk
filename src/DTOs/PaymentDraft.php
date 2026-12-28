@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{PaymentDraftInterfaceInteractions, PaymentDraftTransactions};
+use \CommercetoolsSDK\Collections\{CustomFieldsDraftArray, TransactionDraftArray};
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -30,7 +30,7 @@ final class PaymentDraft extends DTO
 
     public string $interfaceId;
 
-    public PaymentDraftInterfaceInteractions $interfaceInteractions;
+    public CustomFieldsDraftArray $interfaceInteractions;
 
     #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -39,5 +39,5 @@ final class PaymentDraft extends DTO
 
     public PaymentStatusDraft $paymentStatus;
 
-    public PaymentDraftTransactions $transactions;
+    public TransactionDraftArray $transactions;
 }

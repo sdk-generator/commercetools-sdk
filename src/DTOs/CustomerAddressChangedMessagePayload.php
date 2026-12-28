@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CustomerAddressChangedMessagePayloadAddressRoles;
+use \CommercetoolsSDK\Collections\CustomerAddressChangedMessagePayload\AddressRoles;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,5 +16,5 @@ final class CustomerAddressChangedMessagePayload extends DTO
     public Address $address;
 
     #[Required]
-    public CustomerAddressChangedMessagePayloadAddressRoles $addressRoles;
+    public AddressRoles $addressRoles;
 }

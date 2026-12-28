@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{NullableMixedMap, Strings};
-use \SDKRuntime\Attributes\{AdditionalProperties, Pattern, Required};
+use \CommercetoolsSDK\Collections\Strings;
+use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class CountryNotConfiguredInStoreError extends DTO
@@ -20,7 +20,4 @@ final class CountryNotConfiguredInStoreError extends DTO
 
     #[Required]
     public Strings $storeCountries;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

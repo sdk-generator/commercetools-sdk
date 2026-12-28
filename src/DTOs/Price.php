@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\PriceTiers;
+use \CommercetoolsSDK\Collections\PriceTierArray;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -28,7 +28,7 @@ final class Price extends DTO
 
     public RecurrencePolicyReference $recurrencePolicy;
 
-    public PriceTiers $tiers;
+    public PriceTierArray $tiers;
 
     public string $validFrom;
 

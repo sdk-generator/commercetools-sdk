@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, MyShoppingListDraftLineItems, MyShoppingListDraftTextLineItems};
+use \CommercetoolsSDK\Collections\{LocalizedString, ShoppingListLineItemDraftArray, TextLineItemDraftArray};
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -16,12 +16,12 @@ final class MyShoppingListDraft extends DTO
 
     public LocalizedString $description;
 
-    public MyShoppingListDraftLineItems $lineItems;
+    public ShoppingListLineItemDraftArray $lineItems;
 
     #[Required]
     public LocalizedString $name;
 
     public StoreResourceIdentifier $store;
 
-    public MyShoppingListDraftTextLineItems $textLineItems;
+    public TextLineItemDraftArray $textLineItems;
 }

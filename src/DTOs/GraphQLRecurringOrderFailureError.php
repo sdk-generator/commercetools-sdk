@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLRecurringOrderFailureError extends DTO
@@ -14,7 +13,4 @@ final class GraphQLRecurringOrderFailureError extends DTO
 
     #[Required, NullableField]
     public mixed $details;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

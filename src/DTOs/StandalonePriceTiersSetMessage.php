@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{StandalonePriceTiersSetMessagePreviousTiers, StandalonePriceTiersSetMessageTiers};
+use \CommercetoolsSDK\Collections\PriceTierArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,8 +40,8 @@ final class StandalonePriceTiersSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public StandalonePriceTiersSetMessagePreviousTiers $previousTiers;
+    public PriceTierArray $previousTiers;
 
     #[Required]
-    public StandalonePriceTiersSetMessageTiers $tiers;
+    public PriceTierArray $tiers;
 }

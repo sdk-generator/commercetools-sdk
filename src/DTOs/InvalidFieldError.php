@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{NullableMixedMap, NullableMixeds};
-use \SDKRuntime\Attributes\{AdditionalProperties, NullableField, Required};
+use \CommercetoolsSDK\Collections\NullableMixeds;
+use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class InvalidFieldError extends DTO
@@ -22,7 +22,4 @@ final class InvalidFieldError extends DTO
 
     #[Required, NullableField]
     public mixed $invalidValue;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

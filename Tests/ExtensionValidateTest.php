@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use \CommercetoolsSDK\Api\ExtensionsValidateApi;
-use \CommercetoolsSDK\Collections\{ExtensionDraftTriggers, ExtensionTriggerActions};
+use \CommercetoolsSDK\Api\ByProjectKey\Extensions\ValidateApi;
+use \CommercetoolsSDK\Collections\ExtensionTriggerArray;
+use \CommercetoolsSDK\Collections\ExtensionTrigger\Actions;
 use \CommercetoolsSDK\DTOs\{ExtensionDraft, ExtensionTrigger, HttpDestination};
 use \CommercetoolsSDK\Enums\{ExtensionAction, ExtensionResourceTypeId};
 use \GuzzleHttp\Psr7\Response;
@@ -46,11 +47,11 @@ final class ExtensionValidateTest extends TestCase
         $destination->url = 'https://receiver.example.test/extension';
         $trigger = new ExtensionTrigger();
         $trigger->resourceTypeId = ExtensionResourceTypeId::Cart;
-        $trigger->actions = new ExtensionTriggerActions([ExtensionAction::Create]);
+        $trigger->actions = new Actions([ExtensionAction::Create]);
         $draft = new ExtensionDraft();
         $draft->destination = $destination;
-        $draft->triggers = new ExtensionDraftTriggers([$trigger]);
+        $draft->triggers = new ExtensionTriggerArray([$trigger]);
 
-        ExtensionsValidateApi::postByProjectKey('fixture-project', $draft, connector: $connector);
+        ValidateApi::postByProjectKey('fixture-project', $draft, connector: $connector);
     }
 }

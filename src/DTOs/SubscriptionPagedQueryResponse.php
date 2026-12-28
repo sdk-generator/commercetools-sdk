@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\SubscriptionPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\SubscriptionArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class SubscriptionPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public SubscriptionPagedQueryResponseResults $results;
+    public SubscriptionArray $results;
 
     public int $total;
 }

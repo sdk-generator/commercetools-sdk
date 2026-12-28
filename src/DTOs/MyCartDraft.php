@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{MyCartDraftItemShippingAddresses, MyCartDraftLineItems, Strings};
-use \CommercetoolsSDK\Enums\{MyCartDraftInventoryMode, MyCartDraftShippingMode, MyCartDraftTaxMode};
+use \CommercetoolsSDK\Collections\{BaseAddressArray, MyLineItemDraftArray, Strings};
+use \CommercetoolsSDK\Enums\{InventoryMode, ShippingMode, TaxMode};
 use \SDKRuntime\Attributes\{Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -29,11 +29,11 @@ final class MyCartDraft extends DTO
 
     public Strings $discountCodes;
 
-    public MyCartDraftInventoryMode $inventoryMode;
+    public InventoryMode $inventoryMode;
 
-    public MyCartDraftItemShippingAddresses $itemShippingAddresses;
+    public BaseAddressArray $itemShippingAddresses;
 
-    public MyCartDraftLineItems $lineItems;
+    public MyLineItemDraftArray $lineItems;
 
     public string $locale;
 
@@ -41,9 +41,9 @@ final class MyCartDraft extends DTO
 
     public ShippingMethodResourceIdentifier $shippingMethod;
 
-    public MyCartDraftShippingMode $shippingMode;
+    public ShippingMode $shippingMode;
 
     public StoreResourceIdentifier $store;
 
-    public MyCartDraftTaxMode $taxMode;
+    public TaxMode $taxMode;
 }

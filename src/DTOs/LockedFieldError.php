@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class LockedFieldError extends DTO
@@ -17,7 +16,4 @@ final class LockedFieldError extends DTO
 
     #[Required]
     public string $field;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

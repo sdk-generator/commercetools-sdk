@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantSetAssetsActionAssets;
+use \CommercetoolsSDK\Collections\AssetDraftArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class VariantSetAssetsAction extends DTO
     public string $action;
 
     #[Required]
-    public VariantSetAssetsActionAssets $assets;
+    public AssetDraftArray $assets;
 
     public bool $staged;
 }

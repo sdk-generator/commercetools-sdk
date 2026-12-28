@@ -19,6 +19,8 @@ Use [`CartOrigin`](docs/OPERATIONS.md#enum-example) for `Cart::$origin`.
 
 The [category example](docs/OPERATIONS.md#runtime-4-preview) uses a project-scoped token. See the offline tests for [OAuth 2.0](Tests/CategoryOAuthTest.php) and [extension validation](Tests/ExtensionValidateTest.php).
 
+The Runtime 4 preview exposes all 834 operations in the main RAML. This includes the four image uploads and the form-encoded `POST /{projectKey}/product-projections/search`. The separate OAuth document is outside this count.
+
 The remaining sections describe the Runtime 3 package.
 
 ## Why this SDK

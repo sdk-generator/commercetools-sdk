@@ -4,18 +4,18 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CategoryOrderHints, LocalizedString, ProductDraftAttributes, ProductDraftCategories, ProductDraftVariants,
+    AttributeArray, CategoryOrderHints, CategoryResourceIdentifierArray, LocalizedString, ProductVariantDraftArray,
     SearchKeywords
 };
-use \CommercetoolsSDK\Enums\ProductDraftPriceMode;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Enums\ProductPriceMode;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductDraft extends DTO
 {
-    public ProductDraftAttributes $attributes;
+    public AttributeArray $attributes;
 
-    public ProductDraftCategories $categories;
+    public CategoryResourceIdentifierArray $categories;
 
     public CategoryOrderHints $categoryOrderHints;
 
@@ -34,7 +34,7 @@ final class ProductDraft extends DTO
     #[Required]
     public LocalizedString $name;
 
-    public ProductDraftPriceMode $priceMode;
+    public ProductPriceMode $priceMode;
 
     #[Required]
     public ProductTypeResourceIdentifier $productType;
@@ -50,6 +50,6 @@ final class ProductDraft extends DTO
 
     public TaxCategoryResourceIdentifier $taxCategory;
 
-    #[Items(max: 100)]
-    public ProductDraftVariants $variants;
+    #[Length(max: 100)]
+    public ProductVariantDraftArray $variants;
 }

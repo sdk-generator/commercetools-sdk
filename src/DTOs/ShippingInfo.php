@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ShippingInfoDeliveries;
+use \CommercetoolsSDK\Collections\DeliveryArray;
 use \CommercetoolsSDK\Enums\ShippingMethodState;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class ShippingInfo extends DTO
 {
-    public ShippingInfoDeliveries $deliveries;
+    public DeliveryArray $deliveries;
 
     public DiscountedLineItemPrice $discountedPrice;
 

@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    BusinessUnitStoreModeChangedMessageOldStores, BusinessUnitStoreModeChangedMessageStores
-};
+use \CommercetoolsSDK\Collections\StoreKeyReferenceArray;
 use \CommercetoolsSDK\Enums\BusinessUnitStoreMode;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
@@ -46,11 +44,11 @@ final class BusinessUnitStoreModeChangedMessage extends DTO
     public BusinessUnitStoreMode $oldStoreMode;
 
     #[Required]
-    public BusinessUnitStoreModeChangedMessageOldStores $oldStores;
+    public StoreKeyReferenceArray $oldStores;
 
     #[Required]
     public BusinessUnitStoreMode $storeMode;
 
     #[Required]
-    public BusinessUnitStoreModeChangedMessageStores $stores;
+    public StoreKeyReferenceArray $stores;
 }

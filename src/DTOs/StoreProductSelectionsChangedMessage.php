@@ -3,11 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    StoreProductSelectionsChangedMessageAddedProductSelections,
-    StoreProductSelectionsChangedMessageRemovedProductSelections,
-    StoreProductSelectionsChangedMessageUpdatedProductSelections
-};
+use \CommercetoolsSDK\Collections\ProductSelectionSettingArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -43,9 +39,9 @@ final class StoreProductSelectionsChangedMessage extends DTO
     #[Required]
     public string $type;
 
-    public StoreProductSelectionsChangedMessageAddedProductSelections $addedProductSelections;
+    public ProductSelectionSettingArray $addedProductSelections;
 
-    public StoreProductSelectionsChangedMessageRemovedProductSelections $removedProductSelections;
+    public ProductSelectionSettingArray $removedProductSelections;
 
-    public StoreProductSelectionsChangedMessageUpdatedProductSelections $updatedProductSelections;
+    public ProductSelectionSettingArray $updatedProductSelections;
 }

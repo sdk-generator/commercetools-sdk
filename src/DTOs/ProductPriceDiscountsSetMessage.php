@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductPriceDiscountsSetMessageUpdatedPrices;
+use \CommercetoolsSDK\Collections\ProductPriceDiscountsSetUpdatedPriceArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class ProductPriceDiscountsSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public ProductPriceDiscountsSetMessageUpdatedPrices $updatedPrices;
+    public ProductPriceDiscountsSetUpdatedPriceArray $updatedPrices;
 }

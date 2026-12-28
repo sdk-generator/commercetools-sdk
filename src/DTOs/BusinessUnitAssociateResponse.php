@@ -3,24 +3,22 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    BusinessUnitAssociateResponseAssociateRoles, BusinessUnitAssociateResponseInheritedAssociateRoles,
-    BusinessUnitAssociateResponsePermissions
-};
+use \CommercetoolsSDK\Collections\AssociateRoleArray;
+use \CommercetoolsSDK\Collections\BusinessUnitAssociateResponse\Permissions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class BusinessUnitAssociateResponse extends DTO
 {
     #[Required]
-    public BusinessUnitAssociateResponseAssociateRoles $associateRoles;
+    public AssociateRoleArray $associateRoles;
 
     #[Required]
     public CustomerReference $customer;
 
     #[Required]
-    public BusinessUnitAssociateResponseInheritedAssociateRoles $inheritedAssociateRoles;
+    public AssociateRoleArray $inheritedAssociateRoles;
 
     #[Required]
-    public BusinessUnitAssociateResponsePermissions $permissions;
+    public Permissions $permissions;
 }

@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{Integers, MyDivisionDraftAddresses};
+use \CommercetoolsSDK\Collections\{BaseAddressArray, Integers};
 use \CommercetoolsSDK\Enums\BusinessUnitType;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MyDivisionDraft extends DTO
 {
-    public MyDivisionDraftAddresses $addresses;
+    public BaseAddressArray $addresses;
 
     public Integers $billingAddresses;
 

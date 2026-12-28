@@ -4,26 +4,24 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    DivisionDraftAddresses, DivisionDraftAssociates, DivisionDraftCustomerGroupAssignments, DivisionDraftStores,
-    Integers
+    AssociateDraftArray, BaseAddressArray, CustomerGroupAssignmentDraftArray, Integers, StoreResourceIdentifierArray
 };
 use \CommercetoolsSDK\Enums\{
-    BusinessUnitType, DivisionDraftApprovalRuleMode, DivisionDraftAssociateMode, DivisionDraftStatus,
-    DivisionDraftStoreMode
+    BusinessUnitDraftStatus, BusinessUnitType, CompanyApprovalRuleMode, DivisionAssociateMode, DivisionStoreMode
 };
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class DivisionDraft extends DTO
 {
-    public DivisionDraftAddresses $addresses;
+    public BaseAddressArray $addresses;
 
-    public DivisionDraftApprovalRuleMode $approvalRuleMode;
+    public CompanyApprovalRuleMode $approvalRuleMode;
 
-    public DivisionDraftAssociateMode $associateMode;
+    public DivisionAssociateMode $associateMode;
 
-    #[Items(max: 2000)]
-    public DivisionDraftAssociates $associates;
+    #[Length(max: 2000)]
+    public AssociateDraftArray $associates;
 
     public Integers $billingAddresses;
 
@@ -31,7 +29,7 @@ final class DivisionDraft extends DTO
 
     public CustomFieldsDraft $custom;
 
-    public DivisionDraftCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentDraftArray $customerGroupAssignments;
 
     public int $defaultBillingAddress;
 
@@ -48,11 +46,11 @@ final class DivisionDraft extends DTO
 
     public Integers $shippingAddresses;
 
-    public DivisionDraftStatus $status;
+    public BusinessUnitDraftStatus $status;
 
-    public DivisionDraftStoreMode $storeMode;
+    public DivisionStoreMode $storeMode;
 
-    public DivisionDraftStores $stores;
+    public StoreResourceIdentifierArray $stores;
 
     #[Required]
     public BusinessUnitType $unitType;

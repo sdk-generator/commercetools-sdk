@@ -4,19 +4,18 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CategoryOrderHints, LocalizedString, ProductDataAttributes, ProductDataCategories, ProductDataVariants,
-    SearchKeywords
+    AttributeArray, CategoryOrderHints, CategoryReferenceArray, LocalizedString, ProductVariantArray, SearchKeywords
 };
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductData extends DTO
 {
     #[Required]
-    public ProductDataAttributes $attributes;
+    public AttributeArray $attributes;
 
     #[Required]
-    public ProductDataCategories $categories;
+    public CategoryReferenceArray $categories;
 
     public CategoryOrderHints $categoryOrderHints;
 
@@ -42,6 +41,6 @@ final class ProductData extends DTO
     #[Required]
     public LocalizedString $slug;
 
-    #[Required, Items(max: 100)]
-    public ProductDataVariants $variants;
+    #[Required, Length(max: 100)]
+    public ProductVariantArray $variants;
 }

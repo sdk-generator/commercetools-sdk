@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CustomerPagedSearchResponseResults;
+use \CommercetoolsSDK\Collections\CustomerSearchResultArray;
 use \SDKRuntime\Attributes\{Format, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class CustomerPagedSearchResponse extends DTO
     public int $offset;
 
     #[Required]
-    public CustomerPagedSearchResponseResults $results;
+    public CustomerSearchResultArray $results;
 
     #[Required, Range(min: 0)]
     public int $total;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{GraphQLErrorLocations, NullableMixeds};
+use \CommercetoolsSDK\Collections\{GraphQLErrorLocationArray, NullableMixeds};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class GraphQLError extends DTO
     public GraphQLErrorObject $extensions;
 
     #[Required]
-    public GraphQLErrorLocations $locations;
+    public GraphQLErrorLocationArray $locations;
 
     #[Required]
     public string $message;

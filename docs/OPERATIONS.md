@@ -23,7 +23,7 @@ $matches = isset($record->origin) && $record->origin === CartOrigin::Customer;
 Supply your region's API URL and token endpoint. The token needs only one accepted scope for this operation. This example requests `view_categories` for the selected project.
 
 ```php
-use \CommercetoolsSDK\Api\CategoriesApi;
+use \CommercetoolsSDK\Api\ByProjectKey\CategoriesApi;
 use \SDKClient\Authentication\{Bearer, Security};
 use \SDKClient\Authentication\OAuth2\ClientCredentials;
 use \SDKRuntime\Connector;

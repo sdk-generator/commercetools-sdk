@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{GraphQLAssociateMissingPermissionErrorPermissions, NullableMixedMap};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\GraphQLAssociateMissingPermissionError\Permissions;
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLAssociateMissingPermissionError extends DTO
@@ -21,8 +21,5 @@ final class GraphQLAssociateMissingPermissionError extends DTO
     public BusinessUnitResourceIdentifier $businessUnit;
 
     #[Required]
-    public GraphQLAssociateMissingPermissionErrorPermissions $permissions;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
+    public Permissions $permissions;
 }

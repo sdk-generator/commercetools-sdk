@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AgentResponsesCartSuccessWarnings;
+use \CommercetoolsSDK\Collections\AgentResponsesCartSuccess\Warnings;
 use \CommercetoolsSDK\Enums\AgentResponsesOutputType;
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AgentResponsesShoppingListSuccess extends DTO
@@ -16,8 +16,8 @@ final class AgentResponsesShoppingListSuccess extends DTO
     #[Required]
     public string $threadId;
 
-    #[Items(min: 1)]
-    public AgentResponsesCartSuccessWarnings $warnings;
+    #[Length(min: 1)]
+    public Warnings $warnings;
 
     #[Required]
     public ShoppingList $entity;

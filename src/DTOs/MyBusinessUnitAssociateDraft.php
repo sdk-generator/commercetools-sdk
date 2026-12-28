@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MyBusinessUnitAssociateDraftAssociateRoleAssignments;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\AssociateRoleAssignmentDraftArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MyBusinessUnitAssociateDraft extends DTO
 {
-    #[Required, Items(min: 1)]
-    public MyBusinessUnitAssociateDraftAssociateRoleAssignments $associateRoleAssignments;
+    #[Required, Length(min: 1)]
+    public AssociateRoleAssignmentDraftArray $associateRoleAssignments;
 
     #[Required]
     public MyCustomerDraft $customer;

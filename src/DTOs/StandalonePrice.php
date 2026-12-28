@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StandalonePriceTiers;
+use \CommercetoolsSDK\Collections\PriceTierArray;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -49,7 +49,7 @@ final class StandalonePrice extends DTO
 
     public StagedStandalonePrice $staged;
 
-    public StandalonePriceTiers $tiers;
+    public PriceTierArray $tiers;
 
     public string $validFrom;
 

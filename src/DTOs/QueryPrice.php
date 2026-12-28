@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\QueryPriceTiers;
+use \CommercetoolsSDK\Collections\PriceTierDraftArray;
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class QueryPrice extends DTO
 
     public string $id;
 
-    public QueryPriceTiers $tiers;
+    public PriceTierDraftArray $tiers;
 
     public string $validFrom;
 

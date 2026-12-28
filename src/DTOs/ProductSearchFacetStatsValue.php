@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Enums\{ProductSearchFacetStatsValueScope, SearchFieldType};
+use \CommercetoolsSDK\Enums\{ProductSearchFacetCountValueScope, SearchFieldType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -20,5 +20,5 @@ final class ProductSearchFacetStatsValue extends DTO
     #[Required]
     public string $name;
 
-    public ProductSearchFacetStatsValueScope $scope;
+    public ProductSearchFacetCountValueScope $scope;
 }

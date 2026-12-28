@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\OrderAddReturnInfoActionItems;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\ReturnItemDraftArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class OrderAddReturnInfoAction extends DTO
@@ -12,8 +12,8 @@ final class OrderAddReturnInfoAction extends DTO
     #[Required]
     public string $action;
 
-    #[Required, Items(min: 1)]
-    public OrderAddReturnInfoActionItems $items;
+    #[Required, Length(min: 1)]
+    public ReturnItemDraftArray $items;
 
     public string $returnDate;
 

@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{ChannelDraftRoles, LocalizedString};
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \CommercetoolsSDK\Collections\ChannelDraft\Roles;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -23,5 +24,5 @@ final class ChannelDraft extends DTO
 
     public LocalizedString $name;
 
-    public ChannelDraftRoles $roles;
+    public Roles $roles;
 }

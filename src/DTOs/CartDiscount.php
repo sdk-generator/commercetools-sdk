@@ -3,11 +3,12 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CartDiscountReferences, CartDiscountStores, LocalizedString};
+use \CommercetoolsSDK\Collections\{LocalizedString, StoreKeyReferenceArray};
+use \CommercetoolsSDK\Collections\CartDiscount\References;
 use \CommercetoolsSDK\DTOs\CartDiscountTarget\{Option6, Option7};
 use \CommercetoolsSDK\DTOs\RecurringOrderScope\{Option2, Option3, Option4};
-use \CommercetoolsSDK\Enums\CartDiscountStackingMode;
-use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Required};
+use \CommercetoolsSDK\Enums\StackingMode;
+use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class CartDiscount extends DTO
@@ -50,7 +51,7 @@ final class CartDiscount extends DTO
     public ApplicableRecurrencePolicies|Option2|Option3|Option4 $recurringOrderScope;
 
     #[Required]
-    public CartDiscountReferences $references;
+    public References $references;
 
     #[Required]
     public bool $requiresDiscountCode;
@@ -59,10 +60,10 @@ final class CartDiscount extends DTO
     public string $sortOrder;
 
     #[Required]
-    public CartDiscountStackingMode $stackingMode;
+    public StackingMode $stackingMode;
 
-    #[Required, Items(max: 500)]
-    public CartDiscountStores $stores;
+    #[Required, Length(max: 500)]
+    public StoreKeyReferenceArray $stores;
 
     #[Discriminator('type', ['customLineItems' => CartDiscountCustomLineItemsTarget::class, 'lineItems' => CartDiscountLineItemsTarget::class, 'multiBuyCustomLineItems' => MultiBuyCustomLineItemsTarget::class, 'multiBuyLineItems' => MultiBuyLineItemsTarget::class, 'pattern' => CartDiscountPatternTarget::class, 'shipping' => Option6::class, 'totalPrice' => Option7::class])]
     public CartDiscountCustomLineItemsTarget|CartDiscountLineItemsTarget|CartDiscountPatternTarget|MultiBuyCustomLineItemsTarget|MultiBuyLineItemsTarget|Option6|Option7 $target;

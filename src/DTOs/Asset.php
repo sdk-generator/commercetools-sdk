@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{AssetSources, LocalizedString, Strings};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \CommercetoolsSDK\Collections\{AssetSourceArray, LocalizedString, Strings};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Asset extends DTO
@@ -22,8 +22,8 @@ final class Asset extends DTO
     #[Required]
     public LocalizedString $name;
 
-    #[Required, Items(min: 1)]
-    public AssetSources $sources;
+    #[Required, Length(min: 1)]
+    public AssetSourceArray $sources;
 
     public Strings $tags;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{PaymentInterfaceInteractions, PaymentTransactions};
+use \CommercetoolsSDK\Collections\{CustomFieldsArray, TransactionArray};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -48,7 +48,7 @@ final class Payment extends DTO
     public string $interfaceId;
 
     #[Required]
-    public PaymentInterfaceInteractions $interfaceInteractions;
+    public CustomFieldsArray $interfaceInteractions;
 
     #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -62,5 +62,5 @@ final class Payment extends DTO
     public PaymentStatus $paymentStatus;
 
     #[Required]
-    public PaymentTransactions $transactions;
+    public TransactionArray $transactions;
 }

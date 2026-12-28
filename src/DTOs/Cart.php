@@ -4,15 +4,16 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CartCustomLineItems, CartDirectDiscounts, CartDiscountCodes, CartItemShippingAddresses, CartLineItems,
-    CartRefusedGifts, CartShipping, CartWarnings
+    AddressArray, CartDiscountReferenceArray, CustomLineItemArray, DirectDiscountArray, DiscountCodeInfoArray,
+    LineItemArray, ShippingArray
 };
+use \CommercetoolsSDK\Collections\Cart\Warnings;
 use \CommercetoolsSDK\DTOs\DiscountTypeCombination\Option2;
 use \CommercetoolsSDK\Enums\{
-    CartCartState, CartFreezeStrategy, CartInventoryMode, CartOrigin, CartPriceRoundingMode, CartShippingMode,
-    CartTaxCalculationMode, CartTaxMode, CartTaxRoundingMode
+    CartOrigin, CartPriceRoundingMode, CartState, CartTaxRoundingMode, FreezeStrategy, InventoryMode, ShippingMode,
+    TaxCalculationMode, TaxMode
 };
-use \SDKRuntime\Attributes\{Discriminator, Items, Length, Pattern, Range, Required};
+use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Cart extends DTO
@@ -36,7 +37,7 @@ final class Cart extends DTO
     public BusinessUnitKeyReference $businessUnit;
 
     #[Required]
-    public CartCartState $cartState;
+    public CartState $cartState;
 
     #[Pattern('^[A-Z]{2}$')]
     public string $country;
@@ -46,7 +47,7 @@ final class Cart extends DTO
     public CustomFields $custom;
 
     #[Required]
-    public CartCustomLineItems $customLineItems;
+    public CustomLineItemArray $customLineItems;
 
     public string $customerEmail;
 
@@ -58,25 +59,25 @@ final class Cart extends DTO
     public int $deleteDaysAfterLastModification;
 
     #[Required]
-    public CartDirectDiscounts $directDiscounts;
+    public DirectDiscountArray $directDiscounts;
 
     public bool $directDiscountsIgnoreCartDiscounts;
 
-    #[Required, Items(max: 10)]
-    public CartDiscountCodes $discountCodes;
+    #[Required, Length(max: 10)]
+    public DiscountCodeInfoArray $discountCodes;
 
     public DiscountOnTotalPrice $discountOnTotalPrice;
 
     #[Discriminator('type', ['BestDeal' => BestDeal::class, 'Stacking' => Option2::class])]
     public BestDeal|Option2 $discountTypeCombination;
 
-    public CartFreezeStrategy $freezeStrategy;
+    public FreezeStrategy $freezeStrategy;
 
     #[Required]
-    public CartInventoryMode $inventoryMode;
+    public InventoryMode $inventoryMode;
 
     #[Required]
-    public CartItemShippingAddresses $itemShippingAddresses;
+    public AddressArray $itemShippingAddresses;
 
     #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -84,7 +85,7 @@ final class Cart extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public CartLineItems $lineItems;
+    public LineItemArray $lineItems;
 
     public string $locale;
 
@@ -103,10 +104,10 @@ final class Cart extends DTO
     public RecurringPaymentConfiguration $recurringPaymentConfiguration;
 
     #[Required]
-    public CartRefusedGifts $refusedGifts;
+    public CartDiscountReferenceArray $refusedGifts;
 
     #[Required]
-    public CartShipping $shipping;
+    public ShippingArray $shipping;
 
     public Address $shippingAddress;
 
@@ -117,7 +118,7 @@ final class Cart extends DTO
     public string $shippingKey;
 
     #[Required]
-    public CartShippingMode $shippingMode;
+    public ShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInput::class, 'Score' => ScoreShippingRateInput::class])]
     public ClassificationShippingRateInput|ScoreShippingRateInput $shippingRateInput;
@@ -125,10 +126,10 @@ final class Cart extends DTO
     public StoreKeyReference $store;
 
     #[Required]
-    public CartTaxCalculationMode $taxCalculationMode;
+    public TaxCalculationMode $taxCalculationMode;
 
     #[Required]
-    public CartTaxMode $taxMode;
+    public TaxMode $taxMode;
 
     #[Required]
     public CartTaxRoundingMode $taxRoundingMode;
@@ -142,5 +143,5 @@ final class Cart extends DTO
     #[Required]
     public CentPrecisionMoney $totalPrice;
 
-    public CartWarnings $warnings;
+    public Warnings $warnings;
 }

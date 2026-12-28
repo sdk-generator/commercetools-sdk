@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\TermFacetResultTerms;
+use \CommercetoolsSDK\Collections\FacetTermArray;
 use \CommercetoolsSDK\Enums\{FacetTypes, TermFacetResultType};
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class TermFacetResult extends DTO
@@ -22,8 +22,8 @@ final class TermFacetResult extends DTO
     #[Required]
     public int $other;
 
-    #[Required, Items(max: 200)]
-    public TermFacetResultTerms $terms;
+    #[Required, Length(max: 200)]
+    public FacetTermArray $terms;
 
     #[Required]
     public int $total;

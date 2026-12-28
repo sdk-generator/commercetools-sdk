@@ -7,5 +7,5 @@ use \TypedArray\TypedMap;
 
 final class SuggestionResult extends TypedMap
 {
-    protected SuggestionResultItem $type;
+    protected SuggestionArray $type;
 }

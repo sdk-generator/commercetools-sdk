@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\PaymentMethodPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\PaymentMethodArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class PaymentMethodPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public PaymentMethodPagedQueryResponseResults $results;
+    public PaymentMethodArray $results;
 
     public int $total;
 }

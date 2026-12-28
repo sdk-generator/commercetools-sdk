@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ZoneLocations;
+use \CommercetoolsSDK\Collections\LocationArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -31,7 +31,7 @@ final class Zone extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public ZoneLocations $locations;
+    public LocationArray $locations;
 
     #[Required]
     public string $name;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ShippingMethodPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ShippingMethodArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ShippingMethodPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ShippingMethodPagedQueryResponseResults $results;
+    public ShippingMethodArray $results;
 
     public int $total;
 }

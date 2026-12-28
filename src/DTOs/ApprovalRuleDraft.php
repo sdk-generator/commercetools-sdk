@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ApprovalRuleDraftRequesters;
+use \CommercetoolsSDK\Collections\RuleRequesterDraftArray;
 use \CommercetoolsSDK\Enums\ApprovalRuleStatus;
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"requesters":{"uniqueItems":true}}}')]
 final class ApprovalRuleDraft extends DTO
 {
     #[Required]
@@ -25,8 +24,8 @@ final class ApprovalRuleDraft extends DTO
     #[Required]
     public string $predicate;
 
-    #[Required, Items(min: 1)]
-    public ApprovalRuleDraftRequesters $requesters;
+    #[Required, Length(min: 1)]
+    public RuleRequesterDraftArray $requesters;
 
     #[Required]
     public ApprovalRuleStatus $status;

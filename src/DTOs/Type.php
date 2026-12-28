@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, TypeFieldDefinitions, TypeResourceTypeIds};
+use \CommercetoolsSDK\Collections\{FieldDefinitionArray, LocalizedString};
+use \CommercetoolsSDK\Collections\Type\ResourceTypeIds;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -26,7 +27,7 @@ final class Type extends DTO
     public LocalizedString $description;
 
     #[Required]
-    public TypeFieldDefinitions $fieldDefinitions;
+    public FieldDefinitionArray $fieldDefinitions;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -37,5 +38,5 @@ final class Type extends DTO
     public LocalizedString $name;
 
     #[Required]
-    public TypeResourceTypeIds $resourceTypeIds;
+    public ResourceTypeIds $resourceTypeIds;
 }

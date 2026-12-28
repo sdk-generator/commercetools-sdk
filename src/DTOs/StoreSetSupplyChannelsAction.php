@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StoreSetSupplyChannelsActionSupplyChannels;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\ChannelResourceIdentifierArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class StoreSetSupplyChannelsAction extends DTO
@@ -12,6 +12,6 @@ final class StoreSetSupplyChannelsAction extends DTO
     #[Required]
     public string $action;
 
-    #[Items(max: 100)]
-    public StoreSetSupplyChannelsActionSupplyChannels $supplyChannels;
+    #[Length(max: 100)]
+    public ChannelResourceIdentifierArray $supplyChannels;
 }

@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MyShoppingListUpdateActions;
+use \CommercetoolsSDK\Collections\MyShoppingListUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MyShoppingListUpdate extends DTO
 {
     #[Required]
-    public MyShoppingListUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

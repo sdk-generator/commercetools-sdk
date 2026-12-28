@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{DeliveryItems, DeliveryParcels};
+use \CommercetoolsSDK\Collections\{DeliveryItemArray, ParcelArray};
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -20,11 +20,11 @@ final class Delivery extends DTO
     public string $id;
 
     #[Required]
-    public DeliveryItems $items;
+    public DeliveryItemArray $items;
 
     #[Pattern('^[a-zA-Z0-9_-]'), Length(min: 2, max: 256)]
     public string $key;
 
     #[Required]
-    public DeliveryParcels $parcels;
+    public ParcelArray $parcels;
 }

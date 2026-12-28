@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\McpServerPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\McpServerArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class McpServerPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public McpServerPagedQueryResponseResults $results;
+    public McpServerArray $results;
 
     public int $total;
 }

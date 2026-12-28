@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Format, Required};
+use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
 final class BulkOperationMaxItemsExceededError extends DTO
@@ -20,7 +19,4 @@ final class BulkOperationMaxItemsExceededError extends DTO
 
     #[Required, Format('int32')]
     public int $provided;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

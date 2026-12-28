@@ -4,13 +4,14 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Collections\{ProductSearchRequestFacets, ProductSearchRequestSort};
+use \CommercetoolsSDK\Collections\SearchSortingArray;
+use \CommercetoolsSDK\Collections\ProductSearchRequest\Facets;
 use \SDKRuntime\Attributes\{Format, Range};
 use \SDKRuntime\Models\DTO;
 
 final class ProductSearchRequest extends DTO
 {
-    public ProductSearchRequestFacets $facets;
+    public Facets $facets;
 
     #[Format('int32'), Range(min: 0, max: 100)]
     public int $limit;
@@ -26,5 +27,5 @@ final class ProductSearchRequest extends DTO
 
     public stdClass $query;
 
-    public ProductSearchRequestSort $sort;
+    public SearchSortingArray $sort;
 }

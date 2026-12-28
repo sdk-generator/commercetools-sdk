@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StagedOrderImportCustomLineItemStateActionState;
+use \CommercetoolsSDK\Collections\ItemStateArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -17,5 +17,5 @@ final class StagedOrderImportCustomLineItemStateAction extends DTO
     public string $customLineItemKey;
 
     #[Required]
-    public StagedOrderImportCustomLineItemStateActionState $state;
+    public ItemStateArray $state;
 }

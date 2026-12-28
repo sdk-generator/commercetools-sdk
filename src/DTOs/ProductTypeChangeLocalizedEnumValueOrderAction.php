@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductTypeChangeLocalizedEnumValueOrderActionValues;
+use \CommercetoolsSDK\Collections\AttributeLocalizedEnumValueArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -16,5 +16,5 @@ final class ProductTypeChangeLocalizedEnumValueOrderAction extends DTO
     public string $attributeName;
 
     #[Required]
-    public ProductTypeChangeLocalizedEnumValueOrderActionValues $values;
+    public AttributeLocalizedEnumValueArray $values;
 }

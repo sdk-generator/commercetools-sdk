@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, StoreNameSetMessageNameAllLocales};
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \CommercetoolsSDK\Collections\StoreNameSetMessage\NameAllLocales;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -41,5 +42,5 @@ final class StoreNameSetMessage extends DTO
 
     public LocalizedString $name;
 
-    public StoreNameSetMessageNameAllLocales $nameAllLocales;
+    public NameAllLocales $nameAllLocales;
 }

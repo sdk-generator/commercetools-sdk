@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantBulkUpdateFailResultErrors;
+use \CommercetoolsSDK\Collections\ErrorObjectArray;
 use \CommercetoolsSDK\Enums\VariantBulkUpdateFailResultStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -18,5 +18,5 @@ final class VariantBulkUpdateFailResult extends DTO
     public VariantBulkUpdateFailResultStatus $status;
 
     #[Required]
-    public VariantBulkUpdateFailResultErrors $errors;
+    public ErrorObjectArray $errors;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ApiClientPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ApiClientArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ApiClientPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ApiClientPagedQueryResponseResults $results;
+    public ApiClientArray $results;
 
     public int $total;
 }

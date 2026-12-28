@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantWarnings;
+use \CommercetoolsSDK\Collections\Variant\Warnings;
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -41,5 +41,5 @@ final class Variant extends DTO
     #[Required, Format('int32')]
     public int $variantId;
 
-    public VariantWarnings $warnings;
+    public Warnings $warnings;
 }

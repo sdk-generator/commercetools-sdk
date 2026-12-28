@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ApproverConjunctionDraftAnd;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\ApproverDisjunctionDraftArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ApproverConjunctionDraft extends DTO
 {
-    #[Required, Items(min: 1, max: 10)]
-    public ApproverConjunctionDraftAnd $and;
+    #[Required, Length(min: 1, max: 10)]
+    public ApproverDisjunctionDraftArray $and;
 }

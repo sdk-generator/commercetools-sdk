@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    LocalizedString, ProductTailoringCreatedMessagePayloadAttributes, ProductTailoringCreatedMessagePayloadVariants
-};
+use \CommercetoolsSDK\Collections\{LocalizedString, ProductTailoringAttributeArray, ProductVariantTailoringArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +12,7 @@ final class ProductTailoringCreatedMessagePayload extends DTO
     #[Required]
     public string $type;
 
-    public ProductTailoringCreatedMessagePayloadAttributes $attributes;
+    public ProductTailoringAttributeArray $attributes;
 
     public LocalizedString $description;
 
@@ -41,5 +39,5 @@ final class ProductTailoringCreatedMessagePayload extends DTO
     #[Required]
     public StoreKeyReference $store;
 
-    public ProductTailoringCreatedMessagePayloadVariants $variants;
+    public ProductVariantTailoringArray $variants;
 }

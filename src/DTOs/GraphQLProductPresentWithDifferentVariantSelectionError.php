@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Discriminator, Required};
+use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLProductPresentWithDifferentVariantSelectionError extends DTO
@@ -17,7 +16,4 @@ final class GraphQLProductPresentWithDifferentVariantSelectionError extends DTO
 
     #[Required]
     public ProductReference $product;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ProductTailoringAddVariantActionAssets, ProductTailoringAddVariantActionAttributes,
-    ProductTailoringAddVariantActionImages
-};
+use \CommercetoolsSDK\Collections\{AssetDraftArray, ImageArray, ProductTailoringAttributeArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,13 +12,13 @@ final class ProductTailoringAddVariantAction extends DTO
     #[Required]
     public string $action;
 
-    public ProductTailoringAddVariantActionAssets $assets;
+    public AssetDraftArray $assets;
 
-    public ProductTailoringAddVariantActionAttributes $attributes;
+    public ProductTailoringAttributeArray $attributes;
 
     public int $id;
 
-    public ProductTailoringAddVariantActionImages $images;
+    public ImageArray $images;
 
     public string $sku;
 

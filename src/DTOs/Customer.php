@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CustomerAddresses, CustomerCustomerGroupAssignments, CustomerStores, Strings};
-use \CommercetoolsSDK\Enums\CustomerAuthenticationMode;
+use \CommercetoolsSDK\Collections\{AddressArray, CustomerGroupAssignmentArray, StoreKeyReferenceArray, Strings};
+use \CommercetoolsSDK\Enums\AuthenticationMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -23,10 +23,10 @@ final class Customer extends DTO
     public int $version;
 
     #[Required]
-    public CustomerAddresses $addresses;
+    public AddressArray $addresses;
 
     #[Required]
-    public CustomerAuthenticationMode $authenticationMode;
+    public AuthenticationMode $authenticationMode;
 
     #[Required]
     public Strings $billingAddressIds;
@@ -40,7 +40,7 @@ final class Customer extends DTO
     public CustomerGroupReference $customerGroup;
 
     #[Required]
-    public CustomerCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentArray $customerGroupAssignments;
 
     public string $customerNumber;
 
@@ -79,7 +79,7 @@ final class Customer extends DTO
     public Strings $shippingAddressIds;
 
     #[Required]
-    public CustomerStores $stores;
+    public StoreKeyReferenceArray $stores;
 
     public string $title;
 

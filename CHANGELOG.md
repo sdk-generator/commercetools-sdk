@@ -2,9 +2,8 @@
 
 ## Unreleased
 
-- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-example) when upgrading.
+- Reuse matching inline enums and parameter groups in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-example) when upgrading.
 - Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
-- Use `Origin` for `Cart::$origin`. The wire values are unchanged.
 - Use a Runtime 4 connector to list categories with one project-scoped permission.
 - Test the typed extension draft, its serialized triggers and the empty validation response.
 

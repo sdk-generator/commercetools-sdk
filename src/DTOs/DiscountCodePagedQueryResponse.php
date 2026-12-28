@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\DiscountCodePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\DiscountCodeArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class DiscountCodePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public DiscountCodePagedQueryResponseResults $results;
+    public DiscountCodeArray $results;
 
     public int $total;
 }

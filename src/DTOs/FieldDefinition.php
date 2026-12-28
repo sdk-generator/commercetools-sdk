@@ -5,13 +5,13 @@ namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\LocalizedString;
 use \CommercetoolsSDK\DTOs\FieldType\{Option10, Option11, Option12, Option5, Option6, Option7, Option8, Option9};
-use \CommercetoolsSDK\Enums\FieldDefinitionInputHint;
+use \CommercetoolsSDK\Enums\AttributeDefinitionDraftInputHint;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class FieldDefinition extends DTO
 {
-    public FieldDefinitionInputHint $inputHint;
+    public AttributeDefinitionDraftInputHint $inputHint;
 
     #[Required]
     public LocalizedString $label;

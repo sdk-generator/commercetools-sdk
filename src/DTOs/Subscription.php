@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{SubscriptionChanges, SubscriptionEvents, SubscriptionMessages};
+use \CommercetoolsSDK\Collections\{ChangeSubscriptionArray, EventSubscriptionArray, MessageSubscriptionArray};
 use \CommercetoolsSDK\DTOs\DeliveryFormat\Option2;
 use \CommercetoolsSDK\Enums\SubscriptionHealthStatus;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
@@ -24,7 +24,7 @@ final class Subscription extends DTO
     public int $version;
 
     #[Required]
-    public SubscriptionChanges $changes;
+    public ChangeSubscriptionArray $changes;
 
     public CreatedBy $createdBy;
 
@@ -32,7 +32,7 @@ final class Subscription extends DTO
     public AzureEventGridDestination|AzureServiceBusDestination|ConfluentCloudDestination|EventBridgeDestination|GoogleCloudPubSubDestination|IronMqDestination|SnsDestination|SqsDestination $destination;
 
     #[Required]
-    public SubscriptionEvents $events;
+    public EventSubscriptionArray $events;
 
     #[Discriminator('type', ['CloudEvents' => CloudEventsFormat::class, 'Platform' => Option2::class]), Required]
     public CloudEventsFormat|Option2 $format;
@@ -43,7 +43,7 @@ final class Subscription extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public SubscriptionMessages $messages;
+    public MessageSubscriptionArray $messages;
 
     #[Required]
     public SubscriptionHealthStatus $status;

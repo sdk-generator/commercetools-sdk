@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ApprovalFlowApprovals, ApprovalFlowCurrentTierPendingApprovers, ApprovalFlowEligibleApprovers,
-    ApprovalFlowPendingApprovers, ApprovalFlowRules
-};
+use \CommercetoolsSDK\Collections\{ApprovalFlowApprovalArray, ApprovalRuleArray, RuleApproverArray};
 use \CommercetoolsSDK\Enums\ApprovalFlowStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -26,7 +23,7 @@ final class ApprovalFlow extends DTO
     public int $version;
 
     #[Required]
-    public ApprovalFlowApprovals $approvals;
+    public ApprovalFlowApprovalArray $approvals;
 
     #[Required]
     public BusinessUnitKeyReference $businessUnit;
@@ -34,12 +31,12 @@ final class ApprovalFlow extends DTO
     public CreatedBy $createdBy;
 
     #[Required]
-    public ApprovalFlowCurrentTierPendingApprovers $currentTierPendingApprovers;
+    public RuleApproverArray $currentTierPendingApprovers;
 
     public CustomFields $custom;
 
     #[Required]
-    public ApprovalFlowEligibleApprovers $eligibleApprovers;
+    public RuleApproverArray $eligibleApprovers;
 
     public LastModifiedBy $lastModifiedBy;
 
@@ -47,12 +44,12 @@ final class ApprovalFlow extends DTO
     public OrderReference $order;
 
     #[Required]
-    public ApprovalFlowPendingApprovers $pendingApprovers;
+    public RuleApproverArray $pendingApprovers;
 
     public ApprovalFlowRejection $rejection;
 
     #[Required]
-    public ApprovalFlowRules $rules;
+    public ApprovalRuleArray $rules;
 
     #[Required]
     public ApprovalFlowStatus $status;

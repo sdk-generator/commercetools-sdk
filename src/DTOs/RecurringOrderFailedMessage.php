@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\RecurringOrderFailedMessageErrors;
+use \CommercetoolsSDK\Collections\RecurringOrderFailureErrorArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -42,7 +42,7 @@ final class RecurringOrderFailedMessage extends DTO
     #[Required]
     public string $cartId;
 
-    public RecurringOrderFailedMessageErrors $errors;
+    public RecurringOrderFailureErrorArray $errors;
 
     #[Required]
     public string $failedAt;

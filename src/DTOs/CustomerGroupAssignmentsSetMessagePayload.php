@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    CustomerGroupAssignmentsSetMessagePayloadCustomerGroupAssignments,
-    CustomerGroupAssignmentsSetMessagePayloadOldCustomerGroupAssignments
-};
+use \CommercetoolsSDK\Collections\CustomerGroupAssignmentArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,8 +13,8 @@ final class CustomerGroupAssignmentsSetMessagePayload extends DTO
     public string $type;
 
     #[Required]
-    public CustomerGroupAssignmentsSetMessagePayloadCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentArray $customerGroupAssignments;
 
     #[Required]
-    public CustomerGroupAssignmentsSetMessagePayloadOldCustomerGroupAssignments $oldCustomerGroupAssignments;
+    public CustomerGroupAssignmentArray $oldCustomerGroupAssignments;
 }

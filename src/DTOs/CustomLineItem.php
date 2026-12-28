@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CustomLineItemDiscountedPricePerQuantity, CustomLineItemPerMethodTaxRate, CustomLineItemState,
-    CustomLineItemTaxedPricePortions, LocalizedString
+    DiscountedLineItemPriceForQuantityArray, ItemStateArray, LocalizedString, MethodTaxRateArray, MethodTaxedPriceArray
 };
 use \CommercetoolsSDK\Enums\CustomLineItemPriceMode;
 use \SDKRuntime\Attributes\{Discriminator, Required};
@@ -16,7 +15,7 @@ final class CustomLineItem extends DTO
     public CustomFields $custom;
 
     #[Required]
-    public CustomLineItemDiscountedPricePerQuantity $discountedPricePerQuantity;
+    public DiscountedLineItemPriceForQuantityArray $discountedPricePerQuantity;
 
     #[Required]
     public string $id;
@@ -30,7 +29,7 @@ final class CustomLineItem extends DTO
     public LocalizedString $name;
 
     #[Required]
-    public CustomLineItemPerMethodTaxRate $perMethodTaxRate;
+    public MethodTaxRateArray $perMethodTaxRate;
 
     #[Required]
     public CustomLineItemPriceMode $priceMode;
@@ -46,7 +45,7 @@ final class CustomLineItem extends DTO
     public string $slug;
 
     #[Required]
-    public CustomLineItemState $state;
+    public ItemStateArray $state;
 
     public TaxCategoryReference $taxCategory;
 
@@ -55,7 +54,7 @@ final class CustomLineItem extends DTO
     public TaxedItemPrice $taxedPrice;
 
     #[Required]
-    public CustomLineItemTaxedPricePortions $taxedPricePortions;
+    public MethodTaxedPriceArray $taxedPricePortions;
 
     #[Required]
     public CentPrecisionMoney $totalPrice;

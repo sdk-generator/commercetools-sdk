@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductProjectionPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ProductProjectionArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ProductProjectionPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ProductProjectionPagedQueryResponseResults $results;
+    public ProductProjectionArray $results;
 
     public int $total;
 }

@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    VariantCreatedMessageAssets, VariantCreatedMessageAttributes, VariantCreatedMessageImages
-};
+use \CommercetoolsSDK\Collections\{AssetArray, AttributeArray, ImageArray};
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -41,11 +39,11 @@ final class VariantCreatedMessage extends DTO
     #[Required]
     public string $type;
 
-    public VariantCreatedMessageAssets $assets;
+    public AssetArray $assets;
 
-    public VariantCreatedMessageAttributes $attributes;
+    public AttributeArray $attributes;
 
-    public VariantCreatedMessageImages $images;
+    public ImageArray $images;
 
     public string $key;
 

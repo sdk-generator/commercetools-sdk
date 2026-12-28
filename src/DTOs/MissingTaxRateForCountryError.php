@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Pattern, Required};
+use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class MissingTaxRateForCountryError extends DTO
@@ -22,7 +21,4 @@ final class MissingTaxRateForCountryError extends DTO
 
     #[Required]
     public string $taxCategoryId;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

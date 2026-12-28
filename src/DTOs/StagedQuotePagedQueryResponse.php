@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StagedQuotePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\StagedQuoteArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class StagedQuotePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public StagedQuotePagedQueryResponseResults $results;
+    public StagedQuoteArray $results;
 
     public int $total;
 }

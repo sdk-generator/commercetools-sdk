@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CategorySetAssetSourcesActionSources;
+use \CommercetoolsSDK\Collections\AssetSourceArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -17,5 +17,5 @@ final class CategorySetAssetSourcesAction extends DTO
     public string $assetKey;
 
     #[Required]
-    public CategorySetAssetSourcesActionSources $sources;
+    public AssetSourceArray $sources;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\OrderEditStagedActions;
+use \CommercetoolsSDK\Collections\OrderEdit\StagedActions;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -39,5 +39,5 @@ final class OrderEdit extends DTO
     public OrderEditApplied|OrderEditNotProcessed|OrderEditPreviewFailure|OrderEditPreviewSuccess $result;
 
     #[Required]
-    public OrderEditStagedActions $stagedActions;
+    public StagedActions $stagedActions;
 }

@@ -3,20 +3,18 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ProductVariantTailoringDraftAssets, ProductVariantTailoringDraftAttributes, ProductVariantTailoringDraftImages
-};
+use \CommercetoolsSDK\Collections\{AssetArray, ImageArray, ProductTailoringAttributeArray};
 use \SDKRuntime\Models\DTO;
 
 final class ProductVariantTailoringDraft extends DTO
 {
-    public ProductVariantTailoringDraftAssets $assets;
+    public AssetArray $assets;
 
-    public ProductVariantTailoringDraftAttributes $attributes;
+    public ProductTailoringAttributeArray $attributes;
 
     public int $id;
 
-    public ProductVariantTailoringDraftImages $images;
+    public ImageArray $images;
 
     public string $sku;
 }

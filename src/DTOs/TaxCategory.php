@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\TaxCategoryRates;
+use \CommercetoolsSDK\Collections\TaxRateArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -34,5 +34,5 @@ final class TaxCategory extends DTO
     public string $name;
 
     #[Required]
-    public TaxCategoryRates $rates;
+    public TaxRateArray $rates;
 }

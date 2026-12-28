@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CustomerStoresSetMessageOldStores, CustomerStoresSetMessageStores};
+use \CommercetoolsSDK\Collections\StoreKeyReferenceArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,8 +40,8 @@ final class CustomerStoresSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public CustomerStoresSetMessageOldStores $oldStores;
+    public StoreKeyReferenceArray $oldStores;
 
     #[Required]
-    public CustomerStoresSetMessageStores $stores;
+    public StoreKeyReferenceArray $stores;
 }

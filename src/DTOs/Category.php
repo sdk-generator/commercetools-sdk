@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    CategoryAncestors, CategoryAssets, CategoryStores, CategoryWarnings, LocalizedString
-};
+use \CommercetoolsSDK\Collections\{AssetArray, CategoryReferenceArray, LocalizedString, StoreKeyReferenceArray};
+use \CommercetoolsSDK\Collections\Category\Warnings;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -24,9 +23,9 @@ final class Category extends DTO
     public int $version;
 
     #[Required]
-    public CategoryAncestors $ancestors;
+    public CategoryReferenceArray $ancestors;
 
-    public CategoryAssets $assets;
+    public AssetArray $assets;
 
     public CreatedBy $createdBy;
 
@@ -59,7 +58,7 @@ final class Category extends DTO
     public LocalizedString $slug;
 
     #[Required]
-    public CategoryStores $stores;
+    public StoreKeyReferenceArray $stores;
 
-    public CategoryWarnings $warnings;
+    public Warnings $warnings;
 }

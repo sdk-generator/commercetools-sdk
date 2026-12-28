@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\CustomerSigninAnonymousCartSignInMode;
+use \CommercetoolsSDK\Enums\AnonymousCartSignInMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class CustomerSignin extends DTO
 
     public string $anonymousCartId;
 
-    public CustomerSigninAnonymousCartSignInMode $anonymousCartSignInMode;
+    public AnonymousCartSignInMode $anonymousCartSignInMode;
 
     public string $anonymousId;
 

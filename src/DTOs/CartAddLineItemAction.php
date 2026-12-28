@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartAddLineItemActionPerMethodExternalTaxRate;
+use \CommercetoolsSDK\Collections\MethodExternalTaxRateDraftArray;
 use \CommercetoolsSDK\Enums\InventoryMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -30,7 +30,7 @@ final class CartAddLineItemAction extends DTO
     #[Pattern('^[a-zA-Z0-9_-]'), Length(min: 2, max: 256)]
     public string $key;
 
-    public CartAddLineItemActionPerMethodExternalTaxRate $perMethodExternalTaxRate;
+    public MethodExternalTaxRateDraftArray $perMethodExternalTaxRate;
 
     public string $productId;
 

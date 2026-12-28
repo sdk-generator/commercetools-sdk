@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{DuplicateAttributeValuesErrorAttributes, NullableMixedMap};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\AttributeArray;
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class DuplicateAttributeValuesError extends DTO
@@ -16,8 +16,5 @@ final class DuplicateAttributeValuesError extends DTO
     public string $message;
 
     #[Required]
-    public DuplicateAttributeValuesErrorAttributes $attributes;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
+    public AttributeArray $attributes;
 }

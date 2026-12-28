@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\DiscountOnTotalPriceIncludedDiscounts;
+use \CommercetoolsSDK\Collections\DiscountedTotalPricePortionArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,5 +19,5 @@ final class DiscountOnTotalPrice extends DTO
     public HighPrecisionMoney|CentPrecisionMoney $discountedNetAmount;
 
     #[Required]
-    public DiscountOnTotalPriceIncludedDiscounts $includedDiscounts;
+    public DiscountedTotalPricePortionArray $includedDiscounts;
 }

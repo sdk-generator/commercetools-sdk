@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\TypeUpdateActions;
+use \CommercetoolsSDK\Collections\TypeUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class TypeUpdate extends DTO
 {
     #[Required]
-    public TypeUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

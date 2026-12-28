@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\OrderEditDraftStagedActions;
+use \CommercetoolsSDK\Collections\OrderEditDraft\StagedActions;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,5 +21,5 @@ final class OrderEditDraft extends DTO
     #[Required]
     public OrderReference $resource;
 
-    public OrderEditDraftStagedActions $stagedActions;
+    public StagedActions $stagedActions;
 }

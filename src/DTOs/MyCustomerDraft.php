@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{MyCustomerDraftAddresses, MyCustomerDraftStores};
+use \CommercetoolsSDK\Collections\{BaseAddressArray, StoreResourceIdentifierArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MyCustomerDraft extends DTO
 {
-    public MyCustomerDraftAddresses $addresses;
+    public BaseAddressArray $addresses;
 
     public string $companyName;
 
@@ -37,7 +37,7 @@ final class MyCustomerDraft extends DTO
 
     public string $salutation;
 
-    public MyCustomerDraftStores $stores;
+    public StoreResourceIdentifierArray $stores;
 
     public string $title;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StagedOrderSetDirectDiscountsActionDiscounts;
+use \CommercetoolsSDK\Collections\DirectDiscountDraftArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class StagedOrderSetDirectDiscountsAction extends DTO
     public string $action;
 
     #[Required]
-    public StagedOrderSetDirectDiscountsActionDiscounts $discounts;
+    public DirectDiscountDraftArray $discounts;
 }

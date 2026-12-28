@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitAssociatesSetMessageAssociates;
+use \CommercetoolsSDK\Collections\AssociateArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class BusinessUnitAssociatesSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public BusinessUnitAssociatesSetMessageAssociates $associates;
+    public AssociateArray $associates;
 }

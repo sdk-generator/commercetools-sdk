@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\RecurrencePolicyUpdateActions;
+use \CommercetoolsSDK\Collections\RecurrencePolicyUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class RecurrencePolicyUpdate extends DTO
 {
     #[Required]
-    public RecurrencePolicyUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

@@ -4,26 +4,25 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    BusinessUnitDraftAddresses, BusinessUnitDraftAssociates, BusinessUnitDraftCustomerGroupAssignments,
-    BusinessUnitDraftStores, Integers
+    AssociateDraftArray, BaseAddressArray, CustomerGroupAssignmentDraftArray, Integers, StoreResourceIdentifierArray
 };
 use \CommercetoolsSDK\Enums\{
     BusinessUnitApprovalRuleMode, BusinessUnitAssociateMode, BusinessUnitDraftStatus, BusinessUnitStoreMode,
     BusinessUnitType
 };
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class BusinessUnitDraft extends DTO
 {
-    public BusinessUnitDraftAddresses $addresses;
+    public BaseAddressArray $addresses;
 
     public BusinessUnitApprovalRuleMode $approvalRuleMode;
 
     public BusinessUnitAssociateMode $associateMode;
 
-    #[Items(max: 2000)]
-    public BusinessUnitDraftAssociates $associates;
+    #[Length(max: 2000)]
+    public AssociateDraftArray $associates;
 
     public Integers $billingAddresses;
 
@@ -31,7 +30,7 @@ final class BusinessUnitDraft extends DTO
 
     public CustomFieldsDraft $custom;
 
-    public BusinessUnitDraftCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentDraftArray $customerGroupAssignments;
 
     public int $defaultBillingAddress;
 
@@ -49,7 +48,7 @@ final class BusinessUnitDraft extends DTO
 
     public BusinessUnitStoreMode $storeMode;
 
-    public BusinessUnitDraftStores $stores;
+    public StoreResourceIdentifierArray $stores;
 
     #[Required]
     public BusinessUnitType $unitType;

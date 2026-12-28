@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitAddressRemovedMessageAddressRoles;
+use \CommercetoolsSDK\Collections\BusinessUnitAddressRemovedMessage\AddressRoles;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -43,5 +43,5 @@ final class BusinessUnitAddressRemovedMessage extends DTO
     public Address $address;
 
     #[Required]
-    public BusinessUnitAddressRemovedMessageAddressRoles $addressRoles;
+    public AddressRoles $addressRoles;
 }

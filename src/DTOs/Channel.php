@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{ChannelRoles, LocalizedString};
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \CommercetoolsSDK\Collections\Channel\Roles;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -42,5 +43,5 @@ final class Channel extends DTO
     public ReviewRatingStatistics $reviewRatingStatistics;
 
     #[Required]
-    public ChannelRoles $roles;
+    public Roles $roles;
 }

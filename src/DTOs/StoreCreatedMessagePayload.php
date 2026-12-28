@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    LocalizedString, StoreCreatedMessagePayloadCountries, StoreCreatedMessagePayloadDistributionChannels,
-    StoreCreatedMessagePayloadProductSelections, StoreCreatedMessagePayloadSupplyChannels, Strings
+    ChannelReferenceArray, LocalizedString, ProductSelectionSettingArray, StoreCountryArray, Strings
 };
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -15,20 +14,20 @@ final class StoreCreatedMessagePayload extends DTO
     #[Required]
     public string $type;
 
-    public StoreCreatedMessagePayloadCountries $countries;
+    public StoreCountryArray $countries;
 
     public CustomFields $custom;
 
     #[Required]
-    public StoreCreatedMessagePayloadDistributionChannels $distributionChannels;
+    public ChannelReferenceArray $distributionChannels;
 
     public Strings $languages;
 
     public LocalizedString $name;
 
     #[Required]
-    public StoreCreatedMessagePayloadProductSelections $productSelections;
+    public ProductSelectionSettingArray $productSelections;
 
     #[Required]
-    public StoreCreatedMessagePayloadSupplyChannels $supplyChannels;
+    public ChannelReferenceArray $supplyChannels;
 }

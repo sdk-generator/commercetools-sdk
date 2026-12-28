@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    StoreSupplyChannelsChangedMessageAddedSupplyChannels, StoreSupplyChannelsChangedMessageRemovedSupplyChannels
-};
+use \CommercetoolsSDK\Collections\ChannelReferenceArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -41,7 +39,7 @@ final class StoreSupplyChannelsChangedMessage extends DTO
     #[Required]
     public string $type;
 
-    public StoreSupplyChannelsChangedMessageAddedSupplyChannels $addedSupplyChannels;
+    public ChannelReferenceArray $addedSupplyChannels;
 
-    public StoreSupplyChannelsChangedMessageRemovedSupplyChannels $removedSupplyChannels;
+    public ChannelReferenceArray $removedSupplyChannels;
 }

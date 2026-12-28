@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AssociateRolePermissionsSetMessagePermissions;
+use \CommercetoolsSDK\Collections\AssociateRolePermissionsSetMessage\Permissions;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class AssociateRolePermissionsSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public AssociateRolePermissionsSetMessagePermissions $permissions;
+    public Permissions $permissions;
 }

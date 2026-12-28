@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\{OrderFromQuoteDraftOrderState, PaymentState, ShipmentState};
+use \CommercetoolsSDK\Enums\{OrderState, PaymentState, ShipmentState};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -11,7 +11,7 @@ final class OrderFromQuoteDraft extends DTO
 {
     public string $orderNumber;
 
-    public OrderFromQuoteDraftOrderState $orderState;
+    public OrderState $orderState;
 
     public PaymentState $paymentState;
 

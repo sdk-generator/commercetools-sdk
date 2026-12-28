@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CategorySetStoresWithDescendantsActionStores;
+use \CommercetoolsSDK\Collections\StoreResourceIdentifierArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class CategorySetStoresWithDescendantsAction extends DTO
     public string $action;
 
     #[Required]
-    public CategorySetStoresWithDescendantsActionStores $stores;
+    public StoreResourceIdentifierArray $stores;
 }

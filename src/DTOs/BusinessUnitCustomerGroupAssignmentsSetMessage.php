@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    BusinessUnitCustomerGroupAssignmentsSetMessageCustomerGroupAssignments,
-    BusinessUnitCustomerGroupAssignmentsSetMessageOldCustomerGroupAssignments
-};
+use \CommercetoolsSDK\Collections\CustomerGroupAssignmentArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -42,7 +39,7 @@ final class BusinessUnitCustomerGroupAssignmentsSetMessage extends DTO
     #[Required]
     public string $type;
 
-    public BusinessUnitCustomerGroupAssignmentsSetMessageCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentArray $customerGroupAssignments;
 
-    public BusinessUnitCustomerGroupAssignmentsSetMessageOldCustomerGroupAssignments $oldCustomerGroupAssignments;
+    public CustomerGroupAssignmentArray $oldCustomerGroupAssignments;
 }

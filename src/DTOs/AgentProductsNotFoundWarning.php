@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\Strings;
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AgentProductsNotFoundWarning extends DTO
@@ -15,6 +15,6 @@ final class AgentProductsNotFoundWarning extends DTO
     #[Required]
     public string $message;
 
-    #[Required, Items(min: 1)]
+    #[Required, Length(min: 1)]
     public Strings $products;
 }

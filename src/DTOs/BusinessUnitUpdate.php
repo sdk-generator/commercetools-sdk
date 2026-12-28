@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitUpdateActions;
+use \CommercetoolsSDK\Collections\BusinessUnitUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class BusinessUnitUpdate extends DTO
 {
     #[Required]
-    public BusinessUnitUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

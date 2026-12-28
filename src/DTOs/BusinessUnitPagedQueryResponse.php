@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\BusinessUnitPagedQueryResponse\Results;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class BusinessUnitPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public BusinessUnitPagedQueryResponseResults $results;
+    public Results $results;
 
     public int $total;
 }

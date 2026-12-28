@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ZonePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ZoneArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ZonePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ZonePagedQueryResponseResults $results;
+    public ZoneArray $results;
 
     public int $total;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartDiscountValueFixedMoney;
+use \CommercetoolsSDK\Collections\CartDiscountValueFixed\Money;
 use \CommercetoolsSDK\Enums\CartDiscountValueFixedApplicationMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -16,5 +16,5 @@ final class CartDiscountValueFixed extends DTO
     public CartDiscountValueFixedApplicationMode $applicationMode;
 
     #[Required]
-    public CartDiscountValueFixedMoney $money;
+    public Money $money;
 }

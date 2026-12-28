@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductPriceDiscountsSetMessagePayloadUpdatedPrices;
+use \CommercetoolsSDK\Collections\ProductPriceDiscountsSetUpdatedPriceArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ProductPriceDiscountsSetMessagePayload extends DTO
     public string $type;
 
     #[Required]
-    public ProductPriceDiscountsSetMessagePayloadUpdatedPrices $updatedPrices;
+    public ProductPriceDiscountsSetUpdatedPriceArray $updatedPrices;
 }

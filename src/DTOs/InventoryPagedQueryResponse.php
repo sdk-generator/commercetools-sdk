@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\InventoryPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\InventoryEntryArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class InventoryPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public InventoryPagedQueryResponseResults $results;
+    public InventoryEntryArray $results;
 
     public int $total;
 }

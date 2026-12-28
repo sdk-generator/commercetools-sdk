@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantSetImagesActionImages;
+use \CommercetoolsSDK\Collections\ImageArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class VariantSetImagesAction extends DTO
     public string $action;
 
     #[Required]
-    public VariantSetImagesActionImages $images;
+    public ImageArray $images;
 
     public bool $staged;
 }

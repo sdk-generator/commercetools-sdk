@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Discriminator, NullableField, Required};
+use \SDKRuntime\Attributes\{Discriminator, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 
 final class DuplicateFieldWithConflictingResourceError extends DTO
@@ -23,7 +22,4 @@ final class DuplicateFieldWithConflictingResourceError extends DTO
 
     #[Required]
     public string $field;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\DiscountedLineItemPriceDraftIncludedDiscounts;
+use \CommercetoolsSDK\Collections\DiscountedLineItemPortionDraftArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class DiscountedLineItemPriceDraft extends DTO
 {
     #[Required]
-    public DiscountedLineItemPriceDraftIncludedDiscounts $includedDiscounts;
+    public DiscountedLineItemPortionDraftArray $includedDiscounts;
 
     #[Required]
     public Money $value;

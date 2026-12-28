@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Collections\BusinessUnitSearchRequestSort;
+use \CommercetoolsSDK\Collections\SearchSortingArray;
 use \SDKRuntime\Attributes\{Format, Range};
 use \SDKRuntime\Models\DTO;
 
@@ -18,5 +18,5 @@ final class BusinessUnitSearchRequest extends DTO
 
     public stdClass $query;
 
-    public BusinessUnitSearchRequestSort $sort;
+    public SearchSortingArray $sort;
 }

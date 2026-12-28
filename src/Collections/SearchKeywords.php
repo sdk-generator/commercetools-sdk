@@ -7,5 +7,5 @@ use \TypedArray\TypedMap;
 
 final class SearchKeywords extends TypedMap
 {
-    protected SearchKeywordsItem $type;
+    protected SearchKeywordArray $type;
 }

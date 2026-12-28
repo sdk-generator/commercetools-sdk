@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, ProductDiscountReferences};
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \CommercetoolsSDK\Collections\ProductDiscount\References;
 use \CommercetoolsSDK\DTOs\ProductDiscountValue\Option3;
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -41,7 +42,7 @@ final class ProductDiscount extends DTO
     public string $predicate;
 
     #[Required]
-    public ProductDiscountReferences $references;
+    public References $references;
 
     #[Required]
     public string $sortOrder;

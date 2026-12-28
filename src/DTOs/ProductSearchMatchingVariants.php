@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductSearchMatchingVariantsMatchedVariants;
+use \CommercetoolsSDK\Collections\ProductSearchMatchingVariantEntryArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ProductSearchMatchingVariants extends DTO
     public bool $allMatched;
 
     #[Required]
-    public ProductSearchMatchingVariantsMatchedVariants $matchedVariants;
+    public ProductSearchMatchingVariantEntryArray $matchedVariants;
 }

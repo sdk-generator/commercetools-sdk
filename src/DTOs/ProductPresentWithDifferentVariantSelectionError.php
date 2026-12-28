@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Discriminator, Required};
+use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductPresentWithDifferentVariantSelectionError extends DTO
@@ -20,7 +19,4 @@ final class ProductPresentWithDifferentVariantSelectionError extends DTO
 
     #[Required]
     public ProductReference $product;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

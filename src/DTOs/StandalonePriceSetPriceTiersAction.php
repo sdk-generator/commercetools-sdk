@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StandalonePriceSetPriceTiersActionTiers;
+use \CommercetoolsSDK\Collections\PriceTierDraftArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class StandalonePriceSetPriceTiersAction extends DTO
     public string $action;
 
     #[Required]
-    public StandalonePriceSetPriceTiersActionTiers $tiers;
+    public PriceTierDraftArray $tiers;
 }

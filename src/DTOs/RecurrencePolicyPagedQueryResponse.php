@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\RecurrencePolicyPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\RecurrencePolicyArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class RecurrencePolicyPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public RecurrencePolicyPagedQueryResponseResults $results;
+    public RecurrencePolicyArray $results;
 
     public int $total;
 }

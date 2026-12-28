@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AgentResponsesMultipartRequestFiles;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\AgentResponsesMultipartRequest\Files;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AgentResponsesMultipartRequest extends DTO
 {
-    #[Items(min: 1, max: 3)]
-    public AgentResponsesMultipartRequestFiles $files;
+    #[Length(min: 1, max: 3)]
+    public Files $files;
 
     #[Required]
     public AgentResponsesPayload $payload;

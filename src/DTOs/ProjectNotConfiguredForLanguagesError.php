@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{NullableMixedMap, Strings};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\Strings;
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class ProjectNotConfiguredForLanguagesError extends DTO
@@ -16,7 +16,4 @@ final class ProjectNotConfiguredForLanguagesError extends DTO
     public string $message;
 
     public Strings $languages;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{ProductTailoringImagesSetMessageImages, ProductTailoringImagesSetMessageOldImages};
+use \CommercetoolsSDK\Collections\ImageArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -39,9 +39,9 @@ final class ProductTailoringImagesSetMessage extends DTO
     #[Required]
     public string $type;
 
-    public ProductTailoringImagesSetMessageImages $images;
+    public ImageArray $images;
 
-    public ProductTailoringImagesSetMessageOldImages $oldImages;
+    public ImageArray $oldImages;
 
     #[Required]
     public ProductReference $product;

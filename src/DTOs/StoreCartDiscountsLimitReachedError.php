@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{NullableMixedMap, StoreCartDiscountsLimitReachedErrorStores};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\StoreKeyReferenceArray;
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class StoreCartDiscountsLimitReachedError extends DTO
@@ -16,8 +16,5 @@ final class StoreCartDiscountsLimitReachedError extends DTO
     public string $message;
 
     #[Required]
-    public StoreCartDiscountsLimitReachedErrorStores $stores;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
+    public StoreKeyReferenceArray $stores;
 }

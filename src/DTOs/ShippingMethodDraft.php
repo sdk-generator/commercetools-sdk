@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, ShippingMethodDraftStores, ShippingMethodDraftZoneRates};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \CommercetoolsSDK\Collections\{LocalizedString, StoreResourceIdentifierArray, ZoneRateDraftArray};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ShippingMethodDraft extends DTO
@@ -32,12 +32,12 @@ final class ShippingMethodDraft extends DTO
 
     public string $predicate;
 
-    #[Items(max: 100)]
-    public ShippingMethodDraftStores $stores;
+    #[Length(max: 100)]
+    public StoreResourceIdentifierArray $stores;
 
     #[Required]
     public TaxCategoryResourceIdentifier $taxCategory;
 
     #[Required]
-    public ShippingMethodDraftZoneRates $zoneRates;
+    public ZoneRateDraftArray $zoneRates;
 }

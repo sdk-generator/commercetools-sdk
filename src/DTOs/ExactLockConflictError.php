@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Pattern, Required};
+use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ExactLockConflictError extends DTO
@@ -33,7 +32,4 @@ final class ExactLockConflictError extends DTO
     public string $validFrom;
 
     public string $validUntil;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

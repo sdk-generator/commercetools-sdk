@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use \CommercetoolsSDK\Api\CategoriesApi;
+use \CommercetoolsSDK\Api\ByProjectKey\CategoriesApi;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\TestCase;
 use \Psr\Http\Message\RequestInterface;

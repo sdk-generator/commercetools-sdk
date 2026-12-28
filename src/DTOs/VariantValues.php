@@ -3,17 +3,17 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{VariantValuesAttributes, VariantValuesPrices};
+use \CommercetoolsSDK\Collections\{AttributeArray, PriceDraftArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class VariantValues extends DTO
 {
     #[Required]
-    public VariantValuesAttributes $attributes;
+    public AttributeArray $attributes;
 
     #[Required]
-    public VariantValuesPrices $prices;
+    public PriceDraftArray $prices;
 
     public string $sku;
 }

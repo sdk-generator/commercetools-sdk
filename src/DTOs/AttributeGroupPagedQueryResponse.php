@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AttributeGroupPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\AttributeGroupArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class AttributeGroupPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public AttributeGroupPagedQueryResponseResults $results;
+    public AttributeGroupArray $results;
 
     public int $total;
 }

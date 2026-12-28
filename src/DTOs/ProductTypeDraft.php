@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductTypeDraftAttributes;
+use \CommercetoolsSDK\Collections\AttributeDefinitionDraftArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductTypeDraft extends DTO
 {
-    public ProductTypeDraftAttributes $attributes;
+    public AttributeDefinitionDraftArray $attributes;
 
     #[Required]
     public string $description;

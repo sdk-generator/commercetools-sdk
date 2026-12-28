@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartAddShippingMethodActionDeliveries;
+use \CommercetoolsSDK\Collections\DeliveryDraftArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +14,7 @@ final class CartAddShippingMethodAction extends DTO
 
     public CustomFieldsDraft $custom;
 
-    public CartAddShippingMethodActionDeliveries $deliveries;
+    public DeliveryDraftArray $deliveries;
 
     public EstimatedDelivery $estimatedDelivery;
 

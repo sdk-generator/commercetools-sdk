@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class LineItemQuantityAboveLimitError extends DTO
@@ -22,7 +21,4 @@ final class LineItemQuantityAboveLimitError extends DTO
 
     #[Required]
     public int $quantity;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

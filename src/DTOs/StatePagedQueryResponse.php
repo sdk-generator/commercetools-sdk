@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StatePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\StateArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class StatePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public StatePagedQueryResponseResults $results;
+    public StateArray $results;
 
     public int $total;
 }

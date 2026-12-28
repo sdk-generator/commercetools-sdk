@@ -3,10 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    OrderLineItemDiscountSetMessagePayloadDiscountedPricePerQuantity,
-    OrderLineItemDiscountSetMessagePayloadTaxedPricePortions
-};
+use \CommercetoolsSDK\Collections\{DiscountedLineItemPriceForQuantityArray, MethodTaxedPriceArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +13,7 @@ final class OrderLineItemDiscountSetMessagePayload extends DTO
     public string $type;
 
     #[Required]
-    public OrderLineItemDiscountSetMessagePayloadDiscountedPricePerQuantity $discountedPricePerQuantity;
+    public DiscountedLineItemPriceForQuantityArray $discountedPricePerQuantity;
 
     #[Required]
     public string $lineItemId;
@@ -26,7 +23,7 @@ final class OrderLineItemDiscountSetMessagePayload extends DTO
     public TaxedItemPrice $taxedPrice;
 
     #[Required]
-    public OrderLineItemDiscountSetMessagePayloadTaxedPricePortions $taxedPricePortions;
+    public MethodTaxedPriceArray $taxedPricePortions;
 
     #[Required]
     public CentPrecisionMoney $totalPrice;

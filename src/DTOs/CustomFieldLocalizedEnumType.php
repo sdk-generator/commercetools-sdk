@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CustomFieldLocalizedEnumTypeValues;
+use \CommercetoolsSDK\Collections\CustomFieldLocalizedEnumValueArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class CustomFieldLocalizedEnumType extends DTO
     public string $name;
 
     #[Required]
-    public CustomFieldLocalizedEnumTypeValues $values;
+    public CustomFieldLocalizedEnumValueArray $values;
 }

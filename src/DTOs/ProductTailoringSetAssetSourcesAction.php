@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductTailoringSetAssetSourcesActionSources;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\AssetSourceArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductTailoringSetAssetSourcesAction extends DTO
@@ -18,8 +18,8 @@ final class ProductTailoringSetAssetSourcesAction extends DTO
 
     public string $sku;
 
-    #[Required, Items(min: 1)]
-    public ProductTailoringSetAssetSourcesActionSources $sources;
+    #[Required, Length(min: 1)]
+    public AssetSourceArray $sources;
 
     public bool $staged;
 

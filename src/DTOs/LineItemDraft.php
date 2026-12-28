@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\LineItemDraftPerMethodExternalTaxRate;
+use \CommercetoolsSDK\Collections\MethodExternalTaxRateDraftArray;
 use \CommercetoolsSDK\Enums\InventoryMode;
 use \SDKRuntime\Attributes\{Length, Pattern};
 use \SDKRuntime\Models\DTO;
@@ -27,7 +27,7 @@ final class LineItemDraft extends DTO
     #[Pattern('^[a-zA-Z0-9_-]'), Length(min: 2, max: 256)]
     public string $key;
 
-    public LineItemDraftPerMethodExternalTaxRate $perMethodExternalTaxRate;
+    public MethodExternalTaxRateDraftArray $perMethodExternalTaxRate;
 
     public string $productId;
 

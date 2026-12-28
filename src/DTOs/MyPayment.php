@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MyPaymentTransactions;
+use \CommercetoolsSDK\Collections\TransactionArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -25,7 +25,7 @@ final class MyPayment extends DTO
     public PaymentMethodInfo $paymentMethodInfo;
 
     #[Required]
-    public MyPaymentTransactions $transactions;
+    public TransactionArray $transactions;
 
     #[Required]
     public int $version;

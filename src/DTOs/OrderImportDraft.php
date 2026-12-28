@@ -3,13 +3,10 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    OrderImportDraftCustomLineItems, OrderImportDraftItemShippingAddresses, OrderImportDraftLineItems
-};
+use \CommercetoolsSDK\Collections\{BaseAddressArray, CustomLineItemImportDraftArray, LineItemImportDraftArray};
 use \CommercetoolsSDK\Enums\{
-    OrderImportDraftInventoryMode, OrderImportDraftOrderState, OrderImportDraftOrigin,
-    OrderImportDraftPriceRoundingMode, OrderImportDraftTaxCalculationMode, OrderImportDraftTaxRoundingMode,
-    PaymentState, ShipmentState
+    CartOrigin, CartPriceRoundingMode, CartTaxRoundingMode, InventoryMode, OrderState, PaymentState, ShipmentState,
+    TaxCalculationMode
 };
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -27,7 +24,7 @@ final class OrderImportDraft extends DTO
 
     public CustomFieldsDraft $custom;
 
-    public OrderImportDraftCustomLineItems $customLineItems;
+    public CustomLineItemImportDraftArray $customLineItems;
 
     public string $customerEmail;
 
@@ -35,23 +32,23 @@ final class OrderImportDraft extends DTO
 
     public string $customerId;
 
-    public OrderImportDraftInventoryMode $inventoryMode;
+    public InventoryMode $inventoryMode;
 
-    public OrderImportDraftItemShippingAddresses $itemShippingAddresses;
+    public BaseAddressArray $itemShippingAddresses;
 
-    public OrderImportDraftLineItems $lineItems;
+    public LineItemImportDraftArray $lineItems;
 
     public string $orderNumber;
 
-    public OrderImportDraftOrderState $orderState;
+    public OrderState $orderState;
 
-    public OrderImportDraftOrigin $origin;
+    public CartOrigin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public OrderImportDraftPriceRoundingMode $priceRoundingMode;
+    public CartPriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -65,9 +62,9 @@ final class OrderImportDraft extends DTO
 
     public StoreResourceIdentifier $store;
 
-    public OrderImportDraftTaxCalculationMode $taxCalculationMode;
+    public TaxCalculationMode $taxCalculationMode;
 
-    public OrderImportDraftTaxRoundingMode $taxRoundingMode;
+    public CartTaxRoundingMode $taxRoundingMode;
 
     public TaxedPriceDraft $taxedPrice;
 

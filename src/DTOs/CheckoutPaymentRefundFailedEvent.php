@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Enums\{CheckoutPaymentRefundFailedEventResourceType, EventType};
+use \CommercetoolsSDK\Enums\{CheckoutOrderCreationFailedEventResourceType, EventType};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class CheckoutPaymentRefundFailedEvent extends DTO
     public const string NOTIFICATIONTYPE = 'Event';
 
     #[Required]
-    public CheckoutPaymentRefundFailedEventResourceType $resourceType;
+    public CheckoutOrderCreationFailedEventResourceType $resourceType;
 
     #[Required]
     public EventType $type;

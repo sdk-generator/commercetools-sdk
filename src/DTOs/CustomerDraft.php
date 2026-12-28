@@ -4,15 +4,15 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CustomerDraftAddresses, CustomerDraftCustomerGroupAssignments, CustomerDraftStores, Integers
+    BaseAddressArray, CustomerGroupAssignmentDraftArray, Integers, StoreResourceIdentifierArray
 };
-use \CommercetoolsSDK\Enums\CustomerDraftAuthenticationMode;
+use \CommercetoolsSDK\Enums\AuthenticationMode;
 use \SDKRuntime\Attributes\{Format, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class CustomerDraft extends DTO
 {
-    public CustomerDraftAddresses $addresses;
+    public BaseAddressArray $addresses;
 
     public CartResourceIdentifier $anonymousCart;
 
@@ -20,7 +20,7 @@ final class CustomerDraft extends DTO
 
     public string $anonymousId;
 
-    public CustomerDraftAuthenticationMode $authenticationMode;
+    public AuthenticationMode $authenticationMode;
 
     public Integers $billingAddresses;
 
@@ -30,7 +30,7 @@ final class CustomerDraft extends DTO
 
     public CustomerGroupResourceIdentifier $customerGroup;
 
-    public CustomerDraftCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentDraftArray $customerGroupAssignments;
 
     public string $customerNumber;
 
@@ -66,7 +66,7 @@ final class CustomerDraft extends DTO
 
     public Integers $shippingAddresses;
 
-    public CustomerDraftStores $stores;
+    public StoreResourceIdentifierArray $stores;
 
     public string $title;
 

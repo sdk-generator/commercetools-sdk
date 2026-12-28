@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    QuoteCustomLineItems, QuoteDirectDiscounts, QuoteItemShippingAddresses, QuoteLineItems
-};
+use \CommercetoolsSDK\Collections\{AddressArray, CustomLineItemArray, DirectDiscountArray, LineItemArray};
 use \CommercetoolsSDK\Enums\{InventoryMode, QuoteState, RoundingMode, TaxCalculationMode, TaxMode};
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -38,19 +36,19 @@ final class Quote extends DTO
     public CustomFields $custom;
 
     #[Required]
-    public QuoteCustomLineItems $customLineItems;
+    public CustomLineItemArray $customLineItems;
 
     public CustomerReference $customer;
 
     public CustomerGroupReference $customerGroup;
 
-    public QuoteDirectDiscounts $directDiscounts;
+    public DirectDiscountArray $directDiscounts;
 
     public bool $directDiscountsIgnoreCartDiscounts;
 
     public InventoryMode $inventoryMode;
 
-    public QuoteItemShippingAddresses $itemShippingAddresses;
+    public AddressArray $itemShippingAddresses;
 
     #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -58,7 +56,7 @@ final class Quote extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public QuoteLineItems $lineItems;
+    public LineItemArray $lineItems;
 
     public PaymentInfo $paymentInfo;
 

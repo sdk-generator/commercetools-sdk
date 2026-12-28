@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductTypeChangePlainEnumValueOrderActionValues;
+use \CommercetoolsSDK\Collections\AttributePlainEnumValueArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -16,5 +16,5 @@ final class ProductTypeChangePlainEnumValueOrderAction extends DTO
     public string $attributeName;
 
     #[Required]
-    public ProductTypeChangePlainEnumValueOrderActionValues $values;
+    public AttributePlainEnumValueArray $values;
 }

@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, StateRoles, StateTransitions};
+use \CommercetoolsSDK\Collections\{LocalizedString, StateReferenceArray};
+use \CommercetoolsSDK\Collections\State\Roles;
 use \CommercetoolsSDK\Enums\StateTypeEnum;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -39,9 +40,9 @@ final class State extends DTO
 
     public LocalizedString $name;
 
-    public StateRoles $roles;
+    public Roles $roles;
 
-    public StateTransitions $transitions;
+    public StateReferenceArray $transitions;
 
     #[Required]
     public StateTypeEnum $type;

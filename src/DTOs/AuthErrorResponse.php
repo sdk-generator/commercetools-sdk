@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AuthErrorResponseErrors;
+use \CommercetoolsSDK\Collections\ErrorObjectArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class AuthErrorResponse extends DTO
     public string $error_description;
 
     #[Required]
-    public AuthErrorResponseErrors $errors;
+    public ErrorObjectArray $errors;
 
     #[Required]
     public string $message;

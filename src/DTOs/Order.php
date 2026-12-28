@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    OrderCustomLineItems, OrderDirectDiscounts, OrderDiscountCodes, OrderItemShippingAddresses, OrderLineItems,
-    OrderRefusedGifts, OrderReturnInfo, OrderShipping, OrderSyncInfo
+    AddressArray, CartDiscountReferenceArray, CustomLineItemArray, DirectDiscountArray, DiscountCodeInfoArray,
+    LineItemArray, ReturnInfoArray, ShippingArray, SyncInfoArray
 };
 use \CommercetoolsSDK\DTOs\DiscountTypeCombination\Option2;
 use \CommercetoolsSDK\Enums\{
-    OrderInventoryMode, OrderOrigin, OrderPriceRoundingMode, OrderShippingMode, OrderState, OrderTaxCalculationMode,
-    OrderTaxMode, OrderTaxRoundingMode, PaymentState, ShipmentState
+    CartOrigin, CartPriceRoundingMode, CartTaxRoundingMode, InventoryMode, OrderState, PaymentState, ShipmentState,
+    ShippingMode, TaxCalculationMode, TaxMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -47,7 +47,7 @@ final class Order extends DTO
     public CustomFields $custom;
 
     #[Required]
-    public OrderCustomLineItems $customLineItems;
+    public CustomLineItemArray $customLineItems;
 
     public string $customerEmail;
 
@@ -55,27 +55,27 @@ final class Order extends DTO
 
     public string $customerId;
 
-    public OrderDirectDiscounts $directDiscounts;
+    public DirectDiscountArray $directDiscounts;
 
     public bool $directDiscountsIgnoreCartDiscounts;
 
-    public OrderDiscountCodes $discountCodes;
+    public DiscountCodeInfoArray $discountCodes;
 
     public DiscountOnTotalPrice $discountOnTotalPrice;
 
     #[Discriminator('type', ['BestDeal' => BestDeal::class, 'Stacking' => Option2::class])]
     public BestDeal|Option2 $discountTypeCombination;
 
-    public OrderInventoryMode $inventoryMode;
+    public InventoryMode $inventoryMode;
 
-    public OrderItemShippingAddresses $itemShippingAddresses;
+    public AddressArray $itemShippingAddresses;
 
     public int $lastMessageSequenceNumber;
 
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public OrderLineItems $lineItems;
+    public LineItemArray $lineItems;
 
     public string $locale;
 
@@ -85,13 +85,13 @@ final class Order extends DTO
     public OrderState $orderState;
 
     #[Required]
-    public OrderOrigin $origin;
+    public CartOrigin $origin;
 
     public PaymentInfo $paymentInfo;
 
     public PaymentState $paymentState;
 
-    public OrderPriceRoundingMode $priceRoundingMode;
+    public CartPriceRoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
@@ -100,14 +100,14 @@ final class Order extends DTO
     public RecurringOrderReference $recurringOrder;
 
     #[Required]
-    public OrderRefusedGifts $refusedGifts;
+    public CartDiscountReferenceArray $refusedGifts;
 
-    public OrderReturnInfo $returnInfo;
+    public ReturnInfoArray $returnInfo;
 
     public ShipmentState $shipmentState;
 
     #[Required]
-    public OrderShipping $shipping;
+    public ShippingArray $shipping;
 
     public Address $shippingAddress;
 
@@ -118,7 +118,7 @@ final class Order extends DTO
     public string $shippingKey;
 
     #[Required]
-    public OrderShippingMode $shippingMode;
+    public ShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInput::class, 'Score' => ScoreShippingRateInput::class])]
     public ClassificationShippingRateInput|ScoreShippingRateInput $shippingRateInput;
@@ -128,13 +128,13 @@ final class Order extends DTO
     public StoreKeyReference $store;
 
     #[Required]
-    public OrderSyncInfo $syncInfo;
+    public SyncInfoArray $syncInfo;
 
-    public OrderTaxCalculationMode $taxCalculationMode;
+    public TaxCalculationMode $taxCalculationMode;
 
-    public OrderTaxMode $taxMode;
+    public TaxMode $taxMode;
 
-    public OrderTaxRoundingMode $taxRoundingMode;
+    public CartTaxRoundingMode $taxRoundingMode;
 
     public TaxedPrice $taxedPrice;
 

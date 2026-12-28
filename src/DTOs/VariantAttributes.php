@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{VariantAttributesAttributes, VariantAttributesVariants};
+use \CommercetoolsSDK\Collections\{VariantAttributesAttributeMetadataArray, VariantAttributesVariantArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class VariantAttributes extends DTO
 {
     #[Required]
-    public VariantAttributesAttributes $attributes;
+    public VariantAttributesAttributeMetadataArray $attributes;
 
     #[Required]
     public string $productId;
@@ -18,5 +18,5 @@ final class VariantAttributes extends DTO
     public string $productKey;
 
     #[Required]
-    public VariantAttributesVariants $variants;
+    public VariantAttributesVariantArray $variants;
 }

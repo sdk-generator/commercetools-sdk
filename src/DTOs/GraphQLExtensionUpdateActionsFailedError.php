@@ -4,10 +4,8 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Collections\{
-    GraphQLExtensionUpdateActionsFailedErrorExtensionErrors, LocalizedString, NullableMixedMap
-};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\{ExtensionErrorArray, LocalizedString};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLExtensionUpdateActionsFailedError extends DTO
@@ -16,12 +14,9 @@ final class GraphQLExtensionUpdateActionsFailedError extends DTO
     public string $code;
 
     #[Required]
-    public GraphQLExtensionUpdateActionsFailedErrorExtensionErrors $extensionErrors;
+    public ExtensionErrorArray $extensionErrors;
 
     public stdClass $extensionExtraInfo;
 
     public LocalizedString $localizedMessage;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

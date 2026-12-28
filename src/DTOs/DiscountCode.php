@@ -3,10 +3,9 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    DiscountCodeCartDiscounts, DiscountCodeReferences, DiscountCodeStores, LocalizedString, Strings
-};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \CommercetoolsSDK\Collections\{CartDiscountReferenceArray, LocalizedString, StoreKeyReferenceArray, Strings};
+use \CommercetoolsSDK\Collections\DiscountCode\References;
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class DiscountCode extends DTO
@@ -25,8 +24,8 @@ final class DiscountCode extends DTO
 
     public int $applicationVersion;
 
-    #[Required, Items(min: 1, max: 10)]
-    public DiscountCodeCartDiscounts $cartDiscounts;
+    #[Required, Length(min: 1, max: 10)]
+    public CartDiscountReferenceArray $cartDiscounts;
 
     public string $cartPredicate;
 
@@ -57,10 +56,10 @@ final class DiscountCode extends DTO
     public LocalizedString $name;
 
     #[Required]
-    public DiscountCodeReferences $references;
+    public References $references;
 
     #[Required]
-    public DiscountCodeStores $stores;
+    public StoreKeyReferenceArray $stores;
 
     public string $validFrom;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{ParcelItemsUpdatedMessageItems, ParcelItemsUpdatedMessageOldItems};
+use \CommercetoolsSDK\Collections\DeliveryItemArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -43,10 +43,10 @@ final class ParcelItemsUpdatedMessage extends DTO
     public string $deliveryId;
 
     #[Required]
-    public ParcelItemsUpdatedMessageItems $items;
+    public DeliveryItemArray $items;
 
     #[Required]
-    public ParcelItemsUpdatedMessageOldItems $oldItems;
+    public DeliveryItemArray $oldItems;
 
     #[Required]
     public string $parcelId;

@@ -3,20 +3,18 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ProductVariantImportDraftAttributes, ProductVariantImportDraftImages, ProductVariantImportDraftPrices
-};
+use \CommercetoolsSDK\Collections\{AttributeArray, ImageArray, PriceDraftArray};
 use \SDKRuntime\Models\DTO;
 
 final class ProductVariantImportDraft extends DTO
 {
-    public ProductVariantImportDraftAttributes $attributes;
+    public AttributeArray $attributes;
 
     public int $id;
 
-    public ProductVariantImportDraftImages $images;
+    public ImageArray $images;
 
-    public ProductVariantImportDraftPrices $prices;
+    public PriceDraftArray $prices;
 
     public string $sku;
 }

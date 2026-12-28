@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartDiscountValueAbsoluteMoney;
+use \CommercetoolsSDK\Collections\CentPrecisionMoneyArray;
 use \CommercetoolsSDK\Enums\DiscountApplicationMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -16,5 +16,5 @@ final class CartDiscountValueAbsolute extends DTO
     public DiscountApplicationMode $applicationMode;
 
     #[Required]
-    public CartDiscountValueAbsoluteMoney $money;
+    public CentPrecisionMoneyArray $money;
 }

@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartDiscountValueFixedDraftMoney;
-use \CommercetoolsSDK\Enums\CartDiscountValueFixedDraftApplicationMode;
+use \CommercetoolsSDK\Collections\TypedMoneyDraftArray;
+use \CommercetoolsSDK\Enums\CartDiscountValueFixedApplicationMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,8 +13,8 @@ final class CartDiscountValueFixedDraft extends DTO
     #[Required]
     public string $type;
 
-    public CartDiscountValueFixedDraftApplicationMode $applicationMode;
+    public CartDiscountValueFixedApplicationMode $applicationMode;
 
     #[Required]
-    public CartDiscountValueFixedDraftMoney $money;
+    public TypedMoneyDraftArray $money;
 }

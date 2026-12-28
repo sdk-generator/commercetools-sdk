@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantSetAttributesActionAttributes;
+use \CommercetoolsSDK\Collections\AttributeArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class VariantSetAttributesAction extends DTO
     public string $action;
 
     #[Required]
-    public VariantSetAttributesActionAttributes $attributes;
+    public AttributeArray $attributes;
 
     public bool $staged;
 }

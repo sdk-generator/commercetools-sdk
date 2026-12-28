@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\TaxCategoryUpdateActions;
+use \CommercetoolsSDK\Collections\TaxCategoryUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class TaxCategoryUpdate extends DTO
 {
     #[Required]
-    public TaxCategoryUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

@@ -4,19 +4,18 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CompanyAddresses, CompanyAssociates, CompanyCustomerGroupAssignments, CompanyInheritedAssociates,
-    CompanyInheritedStores, CompanyStores, Strings
+    AddressArray, AssociateArray, CustomerGroupAssignmentArray, InheritedAssociateArray, StoreKeyReferenceArray, Strings
 };
 use \CommercetoolsSDK\Enums\{
     BusinessUnitAssociateMode, BusinessUnitStatus, BusinessUnitStoreMode, BusinessUnitType, CompanyApprovalRuleMode
 };
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Company extends DTO
 {
     #[Required]
-    public CompanyAddresses $addresses;
+    public AddressArray $addresses;
 
     #[Required]
     public CompanyApprovalRuleMode $approvalRuleMode;
@@ -24,8 +23,8 @@ final class Company extends DTO
     #[Required]
     public BusinessUnitAssociateMode $associateMode;
 
-    #[Required, Items(max: 2000)]
-    public CompanyAssociates $associates;
+    #[Required, Length(max: 2000)]
+    public AssociateArray $associates;
 
     #[Required]
     public Strings $billingAddressIds;
@@ -39,7 +38,7 @@ final class Company extends DTO
 
     public CustomFields $custom;
 
-    public CompanyCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentArray $customerGroupAssignments;
 
     public string $defaultBillingAddressId;
 
@@ -48,9 +47,9 @@ final class Company extends DTO
     #[Required]
     public string $id;
 
-    public CompanyInheritedAssociates $inheritedAssociates;
+    public InheritedAssociateArray $inheritedAssociates;
 
-    public CompanyInheritedStores $inheritedStores;
+    public StoreKeyReferenceArray $inheritedStores;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -74,7 +73,7 @@ final class Company extends DTO
     #[Required]
     public BusinessUnitStoreMode $storeMode;
 
-    public CompanyStores $stores;
+    public StoreKeyReferenceArray $stores;
 
     #[Required]
     public BusinessUnitKeyReference $topLevelUnit;

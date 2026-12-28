@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\PaymentUpdateActions;
+use \CommercetoolsSDK\Collections\PaymentUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class PaymentUpdate extends DTO
 {
     #[Required]
-    public PaymentUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

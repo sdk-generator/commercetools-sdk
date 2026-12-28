@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductSelectionProductPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\AssignedProductReferenceArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ProductSelectionProductPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ProductSelectionProductPagedQueryResponseResults $results;
+    public AssignedProductReferenceArray $results;
 
     public int $total;
 }

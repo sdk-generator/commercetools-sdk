@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartApplyDeltaToLineItemShippingDetailsTargetsActionTargetsDelta;
+use \CommercetoolsSDK\Collections\ItemShippingTargetArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -17,5 +17,5 @@ final class CartApplyDeltaToLineItemShippingDetailsTargetsAction extends DTO
     public string $lineItemKey;
 
     #[Required]
-    public CartApplyDeltaToLineItemShippingDetailsTargetsActionTargetsDelta $targetsDelta;
+    public ItemShippingTargetArray $targetsDelta;
 }

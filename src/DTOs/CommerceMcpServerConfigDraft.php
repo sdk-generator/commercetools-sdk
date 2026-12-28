@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CommerceMcpServerConfigDraftToolCustomizations, CommerceMcpServerConfigDraftTools};
-use \CommercetoolsSDK\Enums\{CommerceMcpServerConfigDraftMajorVersion, McpServerToolOutputFormatting};
+use \CommercetoolsSDK\Collections\ToolCustomizationArray;
+use \CommercetoolsSDK\Collections\CommerceMcpServerConfigDraft\Tools;
+use \CommercetoolsSDK\Enums\{CommerceMcpServerConfigMajorVersion, McpServerToolOutputFormatting};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -16,12 +17,12 @@ final class CommerceMcpServerConfigDraft extends DTO
     public McpServerJsonOutputFiltering $jsonOutputFiltering;
 
     #[Required]
-    public CommerceMcpServerConfigDraftMajorVersion $majorVersion;
+    public CommerceMcpServerConfigMajorVersion $majorVersion;
 
-    public CommerceMcpServerConfigDraftToolCustomizations $toolCustomizations;
+    public ToolCustomizationArray $toolCustomizations;
 
     public McpServerToolOutputFormatting $toolOutputFormatting;
 
     #[Required]
-    public CommerceMcpServerConfigDraftTools $tools;
+    public Tools $tools;
 }

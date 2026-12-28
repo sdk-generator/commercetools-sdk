@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{AttributeGroupDraftAttributes, LocalizedString};
+use \CommercetoolsSDK\Collections\{AttributeReferenceArray, LocalizedString};
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AttributeGroupDraft extends DTO
 {
     #[Required]
-    public AttributeGroupDraftAttributes $attributes;
+    public AttributeReferenceArray $attributes;
 
     public LocalizedString $description;
 

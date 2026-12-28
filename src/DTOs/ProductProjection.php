@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CategoryOrderHints, LocalizedString, ProductProjectionAttributes, ProductProjectionCategories,
-    ProductProjectionVariants, SearchKeywords
+    AttributeArray, CategoryOrderHints, CategoryReferenceArray, LocalizedString, ProductVariantArray, SearchKeywords
 };
 use \CommercetoolsSDK\Enums\ProductPriceModeEnum;
 use \SDKRuntime\Attributes\Required;
@@ -26,10 +25,10 @@ final class ProductProjection extends DTO
     public int $version;
 
     #[Required]
-    public ProductProjectionAttributes $attributes;
+    public AttributeArray $attributes;
 
     #[Required]
-    public ProductProjectionCategories $categories;
+    public CategoryReferenceArray $categories;
 
     public CategoryOrderHints $categoryOrderHints;
 
@@ -70,5 +69,5 @@ final class ProductProjection extends DTO
     public TaxCategoryReference $taxCategory;
 
     #[Required]
-    public ProductProjectionVariants $variants;
+    public ProductVariantArray $variants;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ShippingDraftDeliveries;
+use \CommercetoolsSDK\Collections\DeliveryDraftArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -11,7 +11,7 @@ final class ShippingDraft extends DTO
 {
     public CustomFieldsDraft $custom;
 
-    public ShippingDraftDeliveries $deliveries;
+    public DeliveryDraftArray $deliveries;
 
     public ExternalTaxRateDraft $externalTaxRate;
 

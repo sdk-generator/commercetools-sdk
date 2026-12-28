@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \stdClass;
-use \CommercetoolsSDK\Collections\{GraphQLExtensionBadResponseErrorExtensionErrors, LocalizedString, NullableMixedMap};
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \CommercetoolsSDK\Collections\{ExtensionErrorArray, LocalizedString};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLExtensionBadResponseError extends DTO
@@ -16,7 +16,7 @@ final class GraphQLExtensionBadResponseError extends DTO
     public string $extensionBody;
 
     #[Required]
-    public GraphQLExtensionBadResponseErrorExtensionErrors $extensionErrors;
+    public ExtensionErrorArray $extensionErrors;
 
     public stdClass $extensionExtraInfo;
 
@@ -28,7 +28,4 @@ final class GraphQLExtensionBadResponseError extends DTO
     public int $extensionStatusCode;
 
     public LocalizedString $localizedMessage;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

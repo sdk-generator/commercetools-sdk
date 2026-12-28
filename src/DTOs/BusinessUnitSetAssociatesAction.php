@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\BusinessUnitSetAssociatesActionAssociates;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\AssociateDraftArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class BusinessUnitSetAssociatesAction extends DTO
@@ -12,6 +12,6 @@ final class BusinessUnitSetAssociatesAction extends DTO
     #[Required]
     public string $action;
 
-    #[Required, Items(max: 2000)]
-    public BusinessUnitSetAssociatesActionAssociates $associates;
+    #[Required, Length(max: 2000)]
+    public AssociateDraftArray $associates;
 }

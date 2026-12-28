@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StandalonePricePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\StandalonePriceArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class StandalonePricePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public StandalonePricePagedQueryResponseResults $results;
+    public StandalonePriceArray $results;
 
     public int $total;
 }

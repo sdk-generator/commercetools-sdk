@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Pattern, Required};
+use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ValidityLockConflictError extends DTO
@@ -29,7 +28,4 @@ final class ValidityLockConflictError extends DTO
 
     #[Required]
     public string $sku;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

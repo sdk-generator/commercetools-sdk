@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\CartDiscountStoresSetMessageStores;
+use \CommercetoolsSDK\Collections\StoreKeyReferenceArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -40,5 +40,5 @@ final class CartDiscountStoresSetMessage extends DTO
     public string $type;
 
     #[Required]
-    public CartDiscountStoresSetMessageStores $stores;
+    public StoreKeyReferenceArray $stores;
 }

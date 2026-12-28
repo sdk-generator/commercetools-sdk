@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ReturnInfoSetMessageReturnInfo;
+use \CommercetoolsSDK\Collections\ReturnInfoArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -39,5 +39,5 @@ final class ReturnInfoSetMessage extends DTO
     #[Required]
     public string $type;
 
-    public ReturnInfoSetMessageReturnInfo $returnInfo;
+    public ReturnInfoArray $returnInfo;
 }

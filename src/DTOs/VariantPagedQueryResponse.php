@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\VariantArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class VariantPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public VariantPagedQueryResponseResults $results;
+    public VariantArray $results;
 
     public int $total;
 }

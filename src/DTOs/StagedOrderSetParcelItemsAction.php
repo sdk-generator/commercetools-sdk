@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StagedOrderSetParcelItemsActionItems;
+use \CommercetoolsSDK\Collections\DeliveryItemArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class StagedOrderSetParcelItemsAction extends DTO
     public string $action;
 
     #[Required]
-    public StagedOrderSetParcelItemsActionItems $items;
+    public DeliveryItemArray $items;
 
     public string $parcelId;
 

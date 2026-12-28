@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LineItemImportDraftState, LocalizedString};
+use \CommercetoolsSDK\Collections\{ItemStateArray, LocalizedString};
 use \CommercetoolsSDK\Enums\InventoryMode;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -32,7 +32,7 @@ final class LineItemImportDraft extends DTO
 
     public ItemShippingDetailsDraft $shippingDetails;
 
-    public LineItemImportDraftState $state;
+    public ItemStateArray $state;
 
     public ChannelResourceIdentifier $supplyChannel;
 

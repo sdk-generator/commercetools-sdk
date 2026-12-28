@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\AssociateRolePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\AssociateRoleArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class AssociateRolePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public AssociateRolePagedQueryResponseResults $results;
+    public AssociateRoleArray $results;
 
     public int $total;
 }

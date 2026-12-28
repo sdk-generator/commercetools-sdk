@@ -4,28 +4,27 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    DivisionAddresses, DivisionAssociates, DivisionCustomerGroupAssignments, DivisionInheritedAssociates,
-    DivisionInheritedStores, DivisionStores, Strings
+    AddressArray, AssociateArray, CustomerGroupAssignmentArray, InheritedAssociateArray, StoreKeyReferenceArray, Strings
 };
 use \CommercetoolsSDK\Enums\{
-    BusinessUnitStatus, BusinessUnitType, DivisionApprovalRuleMode, DivisionAssociateMode, DivisionStoreMode
+    BusinessUnitStatus, BusinessUnitType, CompanyApprovalRuleMode, DivisionAssociateMode, DivisionStoreMode
 };
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Division extends DTO
 {
     #[Required]
-    public DivisionAddresses $addresses;
+    public AddressArray $addresses;
 
     #[Required]
-    public DivisionApprovalRuleMode $approvalRuleMode;
+    public CompanyApprovalRuleMode $approvalRuleMode;
 
     #[Required]
     public DivisionAssociateMode $associateMode;
 
-    #[Required, Items(max: 2000)]
-    public DivisionAssociates $associates;
+    #[Required, Length(max: 2000)]
+    public AssociateArray $associates;
 
     #[Required]
     public Strings $billingAddressIds;
@@ -39,7 +38,7 @@ final class Division extends DTO
 
     public CustomFields $custom;
 
-    public DivisionCustomerGroupAssignments $customerGroupAssignments;
+    public CustomerGroupAssignmentArray $customerGroupAssignments;
 
     public string $defaultBillingAddressId;
 
@@ -48,9 +47,9 @@ final class Division extends DTO
     #[Required]
     public string $id;
 
-    public DivisionInheritedAssociates $inheritedAssociates;
+    public InheritedAssociateArray $inheritedAssociates;
 
-    public DivisionInheritedStores $inheritedStores;
+    public StoreKeyReferenceArray $inheritedStores;
 
     #[Required, Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
@@ -75,7 +74,7 @@ final class Division extends DTO
     #[Required]
     public DivisionStoreMode $storeMode;
 
-    public DivisionStores $stores;
+    public StoreKeyReferenceArray $stores;
 
     #[Required]
     public BusinessUnitKeyReference $topLevelUnit;

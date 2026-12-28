@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductSearchFacetResultBucketBuckets;
+use \CommercetoolsSDK\Collections\ProductSearchFacetResultBucketEntryArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ProductSearchFacetResultBucket extends DTO
     public string $name;
 
     #[Required]
-    public ProductSearchFacetResultBucketBuckets $buckets;
+    public ProductSearchFacetResultBucketEntryArray $buckets;
 }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ReviewPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ReviewArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ReviewPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ReviewPagedQueryResponseResults $results;
+    public ReviewArray $results;
 
     public int $total;
 }

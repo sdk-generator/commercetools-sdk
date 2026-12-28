@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\TaxCategoryPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\TaxCategoryArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class TaxCategoryPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public TaxCategoryPagedQueryResponseResults $results;
+    public TaxCategoryArray $results;
 
     public int $total;
 }

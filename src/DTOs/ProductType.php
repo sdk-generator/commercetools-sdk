@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ProductTypeAttributes;
+use \CommercetoolsSDK\Collections\AttributeDefinitionArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class ProductType extends DTO
     #[Required]
     public int $version;
 
-    public ProductTypeAttributes $attributes;
+    public AttributeDefinitionArray $attributes;
 
     public CreatedBy $createdBy;
 

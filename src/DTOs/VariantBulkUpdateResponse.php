@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantBulkUpdateResponseResults;
+use \CommercetoolsSDK\Collections\VariantBulkUpdateResponse\Results;
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class VariantBulkUpdateResponse extends DTO
     public int $failureCount;
 
     #[Required]
-    public VariantBulkUpdateResponseResults $results;
+    public Results $results;
 
     #[Required, Format('int32')]
     public int $successCount;

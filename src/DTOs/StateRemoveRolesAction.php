@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StateRemoveRolesActionRoles;
+use \CommercetoolsSDK\Collections\StateRemoveRolesAction\Roles;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class StateRemoveRolesAction extends DTO
     public string $action;
 
     #[Required]
-    public StateRemoveRolesActionRoles $roles;
+    public Roles $roles;
 }

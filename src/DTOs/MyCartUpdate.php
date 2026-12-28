@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MyCartUpdateActions;
+use \CommercetoolsSDK\Collections\MyCartUpdate\Actions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class MyCartUpdate extends DTO
 {
     #[Required]
-    public MyCartUpdateActions $actions;
+    public Actions $actions;
 
     #[Required]
     public int $version;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CartDiscountPatternTargetTargetPattern, CartDiscountPatternTargetTriggerPattern};
+use \CommercetoolsSDK\Collections\CartDiscountPatternTarget\{TargetPattern, TriggerPattern};
 use \CommercetoolsSDK\Enums\SelectionMode;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -19,8 +19,8 @@ final class CartDiscountPatternTarget extends DTO
     public SelectionMode $selectionMode;
 
     #[Required]
-    public CartDiscountPatternTargetTargetPattern $targetPattern;
+    public TargetPattern $targetPattern;
 
     #[Required]
-    public CartDiscountPatternTargetTriggerPattern $triggerPattern;
+    public TriggerPattern $triggerPattern;
 }

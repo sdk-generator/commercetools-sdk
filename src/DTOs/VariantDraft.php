@@ -3,17 +3,17 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{VariantDraftAssets, VariantDraftAttributes, VariantDraftImages};
+use \CommercetoolsSDK\Collections\{AssetDraftArray, AttributeArray, ImageArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class VariantDraft extends DTO
 {
-    public VariantDraftAssets $assets;
+    public AssetDraftArray $assets;
 
-    public VariantDraftAttributes $attributes;
+    public AttributeArray $attributes;
 
-    public VariantDraftImages $images;
+    public ImageArray $images;
 
     public string $key;
 

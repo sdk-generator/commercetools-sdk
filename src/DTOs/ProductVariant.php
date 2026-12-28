@@ -3,25 +3,22 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    ProductVariantAssets, ProductVariantAttributes, ProductVariantImages, ProductVariantPrices,
-    ProductVariantRecurrencePrices
-};
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\{AssetArray, AttributeArray, ImageArray, PriceArray};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class ProductVariant extends DTO
 {
-    public ProductVariantAssets $assets;
+    public AssetArray $assets;
 
-    public ProductVariantAttributes $attributes;
+    public AttributeArray $attributes;
 
     public ProductVariantAvailability $availability;
 
     #[Required]
     public int $id;
 
-    public ProductVariantImages $images;
+    public ImageArray $images;
 
     public bool $isMatchingVariant;
 
@@ -29,10 +26,10 @@ final class ProductVariant extends DTO
 
     public Price $price;
 
-    #[Items(max: 100)]
-    public ProductVariantPrices $prices;
+    #[Length(max: 100)]
+    public PriceArray $prices;
 
-    public ProductVariantRecurrencePrices $recurrencePrices;
+    public PriceArray $recurrencePrices;
 
     public ScopedPrice $scopedPrice;
 

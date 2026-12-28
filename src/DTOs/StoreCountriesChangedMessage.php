@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    StoreCountriesChangedMessageAddedCountries, StoreCountriesChangedMessageRemovedCountries
-};
+use \CommercetoolsSDK\Collections\StoreCountryArray;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -41,7 +39,7 @@ final class StoreCountriesChangedMessage extends DTO
     #[Required]
     public string $type;
 
-    public StoreCountriesChangedMessageAddedCountries $addedCountries;
+    public StoreCountryArray $addedCountries;
 
-    public StoreCountriesChangedMessageRemovedCountries $removedCountries;
+    public StoreCountryArray $removedCountries;
 }

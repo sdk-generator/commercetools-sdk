@@ -4,12 +4,11 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    CartDraftCustomLineItems, CartDraftCustomShipping, CartDraftItemShippingAddresses, CartDraftLineItems,
-    CartDraftShipping, Strings
+    BaseAddressArray, CustomLineItemDraftArray, CustomShippingDraftArray, LineItemDraftArray, ShippingDraftArray,
+    Strings
 };
 use \CommercetoolsSDK\Enums\{
-    CartDraftInventoryMode, CartDraftOrigin, CartDraftShippingMode, CartDraftTaxCalculationMode, CartDraftTaxMode,
-    CartDraftTaxRoundingMode, RoundingMode
+    CartOrigin, CartTaxRoundingMode, InventoryMode, RoundingMode, ShippingMode, TaxCalculationMode, TaxMode
 };
 use \SDKRuntime\Attributes\{Discriminator, Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
@@ -30,9 +29,9 @@ final class CartDraft extends DTO
 
     public CustomFieldsDraft $custom;
 
-    public CartDraftCustomLineItems $customLineItems;
+    public CustomLineItemDraftArray $customLineItems;
 
-    public CartDraftCustomShipping $customShipping;
+    public CustomShippingDraftArray $customShipping;
 
     public string $customerEmail;
 
@@ -49,39 +48,39 @@ final class CartDraft extends DTO
 
     public ExternalTaxRateDraft $externalTaxRateForShippingMethod;
 
-    public CartDraftInventoryMode $inventoryMode;
+    public InventoryMode $inventoryMode;
 
-    public CartDraftItemShippingAddresses $itemShippingAddresses;
+    public BaseAddressArray $itemShippingAddresses;
 
     #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
     public string $key;
 
-    public CartDraftLineItems $lineItems;
+    public LineItemDraftArray $lineItems;
 
     public string $locale;
 
-    public CartDraftOrigin $origin;
+    public CartOrigin $origin;
 
     public RoundingMode $priceRoundingMode;
 
     public string $purchaseOrderNumber;
 
-    public CartDraftShipping $shipping;
+    public ShippingDraftArray $shipping;
 
     public BaseAddress $shippingAddress;
 
     public ShippingMethodResourceIdentifier $shippingMethod;
 
-    public CartDraftShippingMode $shippingMode;
+    public ShippingMode $shippingMode;
 
     #[Discriminator('type', ['Classification' => ClassificationShippingRateInputDraft::class, 'Score' => ScoreShippingRateInputDraft::class])]
     public ClassificationShippingRateInputDraft|ScoreShippingRateInputDraft $shippingRateInput;
 
     public StoreResourceIdentifier $store;
 
-    public CartDraftTaxCalculationMode $taxCalculationMode;
+    public TaxCalculationMode $taxCalculationMode;
 
-    public CartDraftTaxMode $taxMode;
+    public TaxMode $taxMode;
 
-    public CartDraftTaxRoundingMode $taxRoundingMode;
+    public CartTaxRoundingMode $taxRoundingMode;
 }

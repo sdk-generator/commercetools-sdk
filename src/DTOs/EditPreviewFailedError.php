@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class EditPreviewFailedError extends DTO
@@ -17,7 +16,4 @@ final class EditPreviewFailedError extends DTO
 
     #[Required]
     public OrderEditPreviewFailure $result;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

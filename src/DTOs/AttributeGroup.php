@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{AttributeGroupAttributes, LocalizedString};
+use \CommercetoolsSDK\Collections\{AttributeReferenceArray, LocalizedString};
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -22,7 +22,7 @@ final class AttributeGroup extends DTO
     public int $version;
 
     #[Required]
-    public AttributeGroupAttributes $attributes;
+    public AttributeReferenceArray $attributes;
 
     public CreatedBy $createdBy;
 

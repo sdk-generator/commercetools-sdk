@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\StandalonePriceDraftTiers;
+use \CommercetoolsSDK\Collections\PriceTierDraftArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -32,7 +32,7 @@ final class StandalonePriceDraft extends DTO
 
     public StagedPriceDraft $staged;
 
-    public StandalonePriceDraftTiers $tiers;
+    public PriceTierDraftArray $tiers;
 
     public string $validFrom;
 

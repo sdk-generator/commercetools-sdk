@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{LocalizedString, ShoppingListLineItems, ShoppingListTextLineItems};
+use \CommercetoolsSDK\Collections\{LocalizedString, ShoppingListLineItemArray, TextLineItemArray};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -42,7 +42,7 @@ final class ShoppingList extends DTO
     public LastModifiedBy $lastModifiedBy;
 
     #[Required]
-    public ShoppingListLineItems $lineItems;
+    public ShoppingListLineItemArray $lineItems;
 
     #[Required]
     public LocalizedString $name;
@@ -52,5 +52,5 @@ final class ShoppingList extends DTO
     public StoreKeyReference $store;
 
     #[Required]
-    public ShoppingListTextLineItems $textLineItems;
+    public TextLineItemArray $textLineItems;
 }

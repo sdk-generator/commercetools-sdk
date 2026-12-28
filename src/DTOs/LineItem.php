@@ -4,10 +4,9 @@ declare(strict_types=1);
 namespace CommercetoolsSDK\DTOs;
 
 use \CommercetoolsSDK\Collections\{
-    LineItemDiscountedPricePerQuantity, LineItemPerMethodTaxRate, LineItemState, LineItemTaxedPricePortions,
-    LocalizedString
+    DiscountedLineItemPriceForQuantityArray, ItemStateArray, LocalizedString, MethodTaxRateArray, MethodTaxedPriceArray
 };
-use \CommercetoolsSDK\Enums\{InventoryMode, LineItemLineItemMode, LineItemPriceMode};
+use \CommercetoolsSDK\Enums\{InventoryMode, LineItemMode, LineItemPriceMode};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +17,7 @@ final class LineItem extends DTO
     public CustomFields $custom;
 
     #[Required]
-    public LineItemDiscountedPricePerQuantity $discountedPricePerQuantity;
+    public DiscountedLineItemPriceForQuantityArray $discountedPricePerQuantity;
 
     public ChannelReference $distributionChannel;
 
@@ -32,13 +31,13 @@ final class LineItem extends DTO
     public string $lastModifiedAt;
 
     #[Required]
-    public LineItemLineItemMode $lineItemMode;
+    public LineItemMode $lineItemMode;
 
     #[Required]
     public LocalizedString $name;
 
     #[Required]
-    public LineItemPerMethodTaxRate $perMethodTaxRate;
+    public MethodTaxRateArray $perMethodTaxRate;
 
     #[Required]
     public Price $price;
@@ -66,7 +65,7 @@ final class LineItem extends DTO
     public ItemShippingDetails $shippingDetails;
 
     #[Required]
-    public LineItemState $state;
+    public ItemStateArray $state;
 
     public ChannelReference $supplyChannel;
 
@@ -75,7 +74,7 @@ final class LineItem extends DTO
     public TaxedItemPrice $taxedPrice;
 
     #[Required]
-    public LineItemTaxedPricePortions $taxedPricePortions;
+    public MethodTaxedPriceArray $taxedPricePortions;
 
     #[Required]
     public CentPrecisionMoney $totalPrice;

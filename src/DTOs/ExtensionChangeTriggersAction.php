@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ExtensionChangeTriggersActionTriggers;
+use \CommercetoolsSDK\Collections\ExtensionTriggerArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class ExtensionChangeTriggersAction extends DTO
     public string $action;
 
     #[Required]
-    public ExtensionChangeTriggersActionTriggers $triggers;
+    public ExtensionTriggerArray $triggers;
 }

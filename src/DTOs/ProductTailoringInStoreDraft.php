@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{
-    LocalizedString, ProductTailoringInStoreDraftAttributes, ProductTailoringInStoreDraftVariants
-};
+use \CommercetoolsSDK\Collections\{LocalizedString, ProductTailoringAttributeArray, ProductVariantTailoringDraftArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class ProductTailoringInStoreDraft extends DTO
 {
-    public ProductTailoringInStoreDraftAttributes $attributes;
+    public ProductTailoringAttributeArray $attributes;
 
     public LocalizedString $description;
 
@@ -32,5 +30,5 @@ final class ProductTailoringInStoreDraft extends DTO
 
     public LocalizedString $slug;
 
-    public ProductTailoringInStoreDraftVariants $variants;
+    public ProductVariantTailoringDraftArray $variants;
 }

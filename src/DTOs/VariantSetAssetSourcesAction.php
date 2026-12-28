@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\VariantSetAssetSourcesActionSources;
-use \SDKRuntime\Attributes\{Items, Required};
+use \CommercetoolsSDK\Collections\AssetSourceArray;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class VariantSetAssetSourcesAction extends DTO
@@ -16,8 +16,8 @@ final class VariantSetAssetSourcesAction extends DTO
 
     public string $assetKey;
 
-    #[Required, Items(min: 1)]
-    public VariantSetAssetSourcesActionSources $sources;
+    #[Required, Length(min: 1)]
+    public AssetSourceArray $sources;
 
     public bool $staged;
 }

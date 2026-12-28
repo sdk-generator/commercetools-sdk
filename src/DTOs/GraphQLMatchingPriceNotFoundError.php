@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Pattern, Required};
+use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLMatchingPriceNotFoundError extends DTO
@@ -27,7 +26,4 @@ final class GraphQLMatchingPriceNotFoundError extends DTO
 
     #[Required]
     public int $variantId;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

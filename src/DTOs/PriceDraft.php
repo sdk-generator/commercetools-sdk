@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\PriceDraftTiers;
+use \CommercetoolsSDK\Collections\PriceTierDraftArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -25,7 +25,7 @@ final class PriceDraft extends DTO
 
     public RecurrencePolicyResourceIdentifier $recurrencePolicy;
 
-    public PriceDraftTiers $tiers;
+    public PriceTierDraftArray $tiers;
 
     public string $validFrom;
 

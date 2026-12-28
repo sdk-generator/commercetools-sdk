@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{DiscountCodeDraftCartDiscounts, LocalizedString, Strings};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \CommercetoolsSDK\Collections\{CartDiscountResourceIdentifierArray, LocalizedString, Strings};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class DiscountCodeDraft extends DTO
 {
-    #[Required, Items(min: 1, max: 10)]
-    public DiscountCodeDraftCartDiscounts $cartDiscounts;
+    #[Required, Length(min: 1, max: 10)]
+    public CartDiscountResourceIdentifierArray $cartDiscounts;
 
     public string $cartPredicate;
 

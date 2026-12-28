@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\ChannelPagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\ChannelArray;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class ChannelPagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public ChannelPagedQueryResponseResults $results;
+    public ChannelArray $results;
 
     public int $total;
 }

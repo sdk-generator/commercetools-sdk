@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\{CategoryDraftAssets, CategoryDraftStores, LocalizedString};
+use \CommercetoolsSDK\Collections\{AssetDraftArray, LocalizedString, StoreResourceIdentifierArray};
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class CategoryDraft extends DTO
 {
-    public CategoryDraftAssets $assets;
+    public AssetDraftArray $assets;
 
     public CustomFieldsDraft $custom;
 
@@ -36,5 +36,5 @@ final class CategoryDraft extends DTO
     #[Required]
     public LocalizedString $slug;
 
-    public CategoryDraftStores $stores;
+    public StoreResourceIdentifierArray $stores;
 }

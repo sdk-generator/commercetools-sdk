@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\MessagePagedQueryResponseResults;
+use \CommercetoolsSDK\Collections\MessagePagedQueryResponse\Results;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class MessagePagedQueryResponse extends DTO
     public int $offset;
 
     #[Required]
-    public MessagePagedQueryResponseResults $results;
+    public Results $results;
 
     public int $total;
 }

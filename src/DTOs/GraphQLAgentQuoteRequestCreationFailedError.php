@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\NullableMixedMap;
-use \SDKRuntime\Attributes\{AdditionalProperties, Required};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class GraphQLAgentQuoteRequestCreationFailedError extends DTO
@@ -14,7 +13,4 @@ final class GraphQLAgentQuoteRequestCreationFailedError extends DTO
 
     #[Required]
     public string $cartId;
-
-    #[AdditionalProperties]
-    public NullableMixedMap $additionalProperties;
 }

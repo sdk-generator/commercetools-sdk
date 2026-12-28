@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-use \CommercetoolsSDK\Collections\OrderCustomLineItemDiscountSetMessagePayloadDiscountedPricePerQuantity;
+use \CommercetoolsSDK\Collections\DiscountedLineItemPriceForQuantityArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +18,7 @@ final class OrderCustomLineItemDiscountSetMessagePayload extends DTO
     public string $customLineItemKey;
 
     #[Required]
-    public OrderCustomLineItemDiscountSetMessagePayloadDiscountedPricePerQuantity $discountedPricePerQuantity;
+    public DiscountedLineItemPriceForQuantityArray $discountedPricePerQuantity;
 
     public TaxedItemPrice $taxedPrice;
 }
