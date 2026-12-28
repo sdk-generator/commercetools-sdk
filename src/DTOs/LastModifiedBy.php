@@ -1,26 +1,25 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class LastModifiedBy extends \CommercetoolsSDK\DTOs\ClientLogging
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+
+final class LastModifiedBy extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public string $anonymousId;
 
-    protected const array VALIDATION = [
-        'externalUserId' => [
-            'maxLength' => 128,
-        ],
-    ];
+    public CustomerReference $associate;
 
-    public \CommercetoolsSDK\DTOs\Attribution $attributedTo;
+    public string $clientId;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'attributedTo' => $value instanceof \stdClass ? $this->attributedTo = new \CommercetoolsSDK\DTOs\Attribution($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public CustomerReference $customer;
+
+    #[Length(max: 128)]
+    public string $externalUserId;
+
+    public bool $isPlatformClient;
+
+    public Attribution $attributedTo;
 }

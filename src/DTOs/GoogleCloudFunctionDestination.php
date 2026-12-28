@@ -1,29 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class GoogleCloudFunctionDestination extends \CommercetoolsSDK\DTOs\Extension\Destination
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class GoogleCloudFunctionDestination extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'type',
-        'url',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    /**
-     * URL to the target function.
-     */
+    #[Required]
     public string $url;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

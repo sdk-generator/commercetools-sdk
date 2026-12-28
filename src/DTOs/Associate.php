@@ -1,42 +1,20 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class Associate extends \SDKGenerator\Runtime\DTO
+use \CommercetoolsSDK\Collections\AssociateRoleAssignmentArray;
+use \CommercetoolsSDK\Collections\Associate\Roles;
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Associate extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'associateRoleAssignments',
-        'customer',
-    ];
+    #[Required, Length(max: 5)]
+    public AssociateRoleAssignmentArray $associateRoleAssignments;
 
-    protected const array VALIDATION = [
-        'associateRoleAssignments' => [
-            'maxItems' => 5,
-        ],
-    ];
+    #[Required]
+    public CustomerReference $customer;
 
-    /**
-     * Roles assigned to the Associate within a Business Unit.
-     */
-    public \CommercetoolsSDK\Collections\AssociateRole\AssignmentArray $associateRoleAssignments {
-        set {
-            $this->assigning('associateRoleAssignments', $value);
-            $this->associateRoleAssignments = $value;
-        }
-    }
-    public \CommercetoolsSDK\DTOs\Customer\Reference $customer;
-    /**
-     * Deprecated type. Use `associateRoleAssignments` instead.
-     */
-    public \CommercetoolsSDK\Collections\DeprecatedEnumArray $roles;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'associateRoleAssignments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->associateRoleAssignments = new \CommercetoolsSDK\Collections\AssociateRole\AssignmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\AssociateRole\Assignment::class)) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public Roles $roles;
 }

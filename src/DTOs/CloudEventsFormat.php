@@ -1,23 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class CloudEventsFormat extends \CommercetoolsSDK\DTOs\Delivery\Format
+use \SDKRuntime\Attributes\{Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class CloudEventsFormat extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'cloudEventsVersion',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    public \CommercetoolsSDK\Enums\CloudEventsVersionEnum $cloudEventsVersion;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'cloudEventsVersion' => is_string($value) ? $this->cloudEventsVersion = \CommercetoolsSDK\Enums\CloudEventsVersionEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('cloudEventsVersion')]
+    public const string CLOUDEVENTSVERSION = '1.0';
 }

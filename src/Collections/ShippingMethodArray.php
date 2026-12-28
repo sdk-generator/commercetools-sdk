@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ShippingMethod> */
-final class ShippingMethodArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ShippingMethod;
+use \TypedArray\TypedCollection;
+
+final class ShippingMethodArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ShippingMethod::class;
+    protected ShippingMethod $type;
 }

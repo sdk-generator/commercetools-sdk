@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\Address> */
-final class AddressArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\Address;
+use \TypedArray\TypedCollection;
+
+final class AddressArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\Address::class;
+    protected Address $type;
 }

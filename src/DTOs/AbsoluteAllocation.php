@@ -1,18 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class AbsoluteAllocation extends \CommercetoolsSDK\DTOs\Allocation
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class AbsoluteAllocation extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'amount',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    public \CommercetoolsSDK\DTOs\HighPrecisionMoney $amount;
+    #[Required]
+    public HighPrecisionMoney $amount;
 }

@@ -1,78 +1,25 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-/**
- * [PagedQueryResult](/general-concepts#pagedqueryresult) containing an array of [ProductSelectionAssignment](ctp:api:type:ProductSelectionAssignment).
- */
-final class ProductsInStorePagedQueryResponse extends \SDKGenerator\Runtime\DTO
+use \CommercetoolsSDK\Collections\ProductSelectionAssignmentArray;
+use \SDKRuntime\Attributes\{Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class ProductsInStorePagedQueryResponse extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'count',
-        'limit',
-        'offset',
-        'results',
-    ];
-
-    protected const array VALIDATION = [
-        'limit' => [
-            'minimum' => 0,
-            'maximum' => 500,
-        ],
-        'offset' => [
-            'maximum' => 10000,
-        ],
-    ];
-
-    /**
-     * Actual number of results returned.
-     * Format: int64
-     */
+    #[Required]
     public int $count;
-    /**
-     * Number of [results requested](/api/general-concepts#limit).
-     * Format: int64
-     */
-    public int $limit {
-        set {
-            $this->assigning('limit', $value);
-            $this->limit = $value;
-        }
-    }
-    /**
-     * Number of [elements skipped](/api/general-concepts#offset).
-     * Format: int64
-     */
-    public int $offset {
-        set {
-            $this->assigning('offset', $value);
-            $this->offset = $value;
-        }
-    }
-    /**
-     * ProductSelectionAssignments matching the query.
-     */
-    public \CommercetoolsSDK\Collections\Product\SelectionAssignmentArray $results;
-    /**
-     * Total number of results matching the query.
-     * Present only when the `withTotal` query parameter is set to `true`.
-     * This number is an estimation that is not [strongly consistent](/api/general-concepts#strong-consistency).
-     * When the results are filtered with a [Query Predicate](/api/predicates/query), `total` is subject to a [limit](/api/limits#queries).
-     * Format: int64
-     */
-    public int $total;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
-            'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
-            'offset' => is_int($value) ? $this->offset = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \CommercetoolsSDK\Collections\Product\SelectionAssignmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Product\SelectionAssignment::class)) : parent::assignMember($name, $value),
-            'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Range(min: 0, max: 500)]
+    public int $limit;
+
+    #[Required, Range(max: 10000)]
+    public int $offset;
+
+    #[Required]
+    public ProductSelectionAssignmentArray $results;
+
+    public int $total;
 }

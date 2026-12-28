@@ -1,18 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ReservationReference extends \CommercetoolsSDK\DTOs\Reference
+use \CommercetoolsSDK\Enums\ReferenceTypeId;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ReservationReference extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'typeId',
-    ];
+    #[Required]
+    public string $id;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
+    #[Required]
+    public ReferenceTypeId $typeId;
 
-    public \CommercetoolsSDK\DTOs\Reservation $obj;
+    public Reservation $obj;
 }

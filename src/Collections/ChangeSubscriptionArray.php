@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ChangeSubscription> */
-final class ChangeSubscriptionArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ChangeSubscription;
+use \TypedArray\TypedCollection;
+
+final class ChangeSubscriptionArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ChangeSubscription::class;
+    protected ChangeSubscription $type;
 }

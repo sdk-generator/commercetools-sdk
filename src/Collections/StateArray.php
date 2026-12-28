@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\State> */
-final class StateArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\State;
+use \TypedArray\TypedCollection;
+
+final class StateArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\State::class;
+    protected State $type;
 }

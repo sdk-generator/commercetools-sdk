@@ -1,23 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ReferenceExistsError extends \CommercetoolsSDK\DTOs\ErrorObject
+use \CommercetoolsSDK\Enums\ReferenceTypeId;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ReferenceExistsError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'message',
-    ];
+    #[Required]
+    public string $code;
 
-    public \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum $referencedBy;
+    #[Required]
+    public string $message;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'referencedBy' => is_string($value) ? $this->referencedBy = \CommercetoolsSDK\Enums\ReferenceTypeId\ReferenceTypeIdEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public ReferenceTypeId $referencedBy;
 }

@@ -1,32 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-/**
- * Assigns a share of the Order total to a specific [PaymentMethod](ctp:api:type:PaymentMethod).
- */
-final class RecurringPaymentAllocation extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Discriminator, Required};
+use \SDKRuntime\Models\DTO;
+
+final class RecurringPaymentAllocation extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'allocation',
-        'id',
-        'paymentMethod',
-    ];
+    #[Discriminator('type', ['Absolute' => AbsoluteAllocation::class, 'Relative' => RelativeAllocation::class]), Required]
+    public AbsoluteAllocation|RelativeAllocation $allocation;
 
-    public \CommercetoolsSDK\DTOs\Allocation $allocation;
-    /**
-     * Unique identifier of the RecurringPaymentAllocation within the [RecurringPaymentConfiguration](ctp:api:type:RecurringPaymentConfiguration). Use it to remove the allocation with the [Remove RecurringPaymentAllocation](ctp:api:type:CartRemoveRecurringPaymentAllocationAction) update action.
-     */
+    #[Required]
     public string $id;
-    public \CommercetoolsSDK\DTOs\Payment\MethodReference $paymentMethod;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public PaymentMethodReference $paymentMethod;
 }

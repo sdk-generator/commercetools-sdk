@@ -1,33 +1,23 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class OutOfStockError extends \CommercetoolsSDK\DTOs\ErrorObject
+use \CommercetoolsSDK\Collections\Strings;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class OutOfStockError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'lineItems',
-        'message',
-        'skus',
-    ];
+    #[Required]
+    public string $code;
 
-    /**
-     * Unique identifiers of the Line Items that are out of stock.
-     */
-    public \TypedArray\StringArray $lineItems;
-    /**
-     * SKUs of the Line Items that are out of stock.
-     */
-    public \TypedArray\StringArray $skus;
+    #[Required]
+    public string $message;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'lineItems' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->lineItems = $list : parent::assignMember($name, $value),
-            'skus' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->skus = $list : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public Strings $lineItems;
+
+    #[Required]
+    public Strings $skus;
 }

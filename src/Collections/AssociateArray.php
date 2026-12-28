@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\Associate> */
-final class AssociateArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\Associate;
+use \TypedArray\TypedCollection;
+
+final class AssociateArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\Associate::class;
+    protected Associate $type;
 }

@@ -1,30 +1,64 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class Address extends \CommercetoolsSDK\DTOs\Base\Address
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Address extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'country',
-    ];
+    public string $additionalAddressInfo;
 
-    protected const array VALIDATION = [
-        'key' => [
-            'minLength' => 2,
-            'maxLength' => 256,
-            'pattern' => '^[A-Za-z0-9_-]+$',
-        ],
-    ];
+    public string $additionalStreetInfo;
 
-    public \CommercetoolsSDK\DTOs\Custom\Fields $custom;
+    public string $apartment;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $building;
+
+    public string $city;
+
+    public string $company;
+
+    #[Required, Pattern('^[A-Z]{2}$')]
+    public string $country;
+
+    public string $department;
+
+    public string $email;
+
+    public string $externalId;
+
+    public string $fax;
+
+    public string $firstName;
+
+    public string $id;
+
+    #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
+    public string $key;
+
+    public string $lastName;
+
+    public string $mobile;
+
+    public string $pOBox;
+
+    public string $phone;
+
+    public string $postalCode;
+
+    public string $region;
+
+    public string $salutation;
+
+    public string $state;
+
+    public string $streetName;
+
+    public string $streetNumber;
+
+    public string $title;
+
+    public CustomFields $custom;
 }

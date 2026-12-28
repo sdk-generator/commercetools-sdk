@@ -1,22 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class UpdateAction extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class UpdateAction extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'action',
-    ];
-
+    #[Required]
     public string $action;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'action' => is_string($value) ? $this->action = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

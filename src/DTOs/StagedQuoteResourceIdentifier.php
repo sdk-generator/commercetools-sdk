@@ -1,10 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class StagedQuoteResourceIdentifier extends \CommercetoolsSDK\DTOs\Resource\Identifier
+use \CommercetoolsSDK\Enums\ReferenceTypeId;
+use \SDKRuntime\Models\DTO;
+
+final class StagedQuoteResourceIdentifier extends DTO
 {
-    public const array REQUIRED_FIELDS = [];
+    public string $id;
+
+    public string $key;
+
+    public ReferenceTypeId $typeId;
 }

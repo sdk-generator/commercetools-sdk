@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ShoppingList> */
-final class ShoppingListArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ShoppingList;
+use \TypedArray\TypedCollection;
+
+final class ShoppingListArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ShoppingList::class;
+    protected ShoppingList $type;
 }

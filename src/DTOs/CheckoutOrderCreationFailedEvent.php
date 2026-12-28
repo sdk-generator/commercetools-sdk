@@ -1,50 +1,29 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-/**
- * Generated when an order creation attempt fails in Checkout. This event includes information about why the order could not be created.
- */
-final class CheckoutOrderCreationFailedEvent extends \SDKGenerator\Runtime\DTO
+use \CommercetoolsSDK\Enums\{CheckoutOrderCreationFailedEventResourceType, EventType};
+use \SDKRuntime\Attributes\{Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class CheckoutOrderCreationFailedEvent extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'createdAt',
-        'data',
-        'id',
-        'notificationType',
-        'resourceType',
-        'type',
-    ];
-
-    /**
-     * Date and time (UTC) the Event was generated.
-     * Format: date-time
-     */
+    #[Required]
     public string $createdAt;
-    public \CommercetoolsSDK\DTOs\CheckoutMessageOrderPayloadBaseData $data;
-    /**
-     * Unique identifier of the Event.
-     */
-    public string $id;
-    public \CommercetoolsSDK\Enums\NotificationTypeEnum $notificationType;
-    /**
-     * Resource types supported by [EventSubscriptions](ctp:api:type:EventSubscription).
-     */
-    public \CommercetoolsSDK\Enums\SubscriptionResourceTypeId\EventEnum $resourceType;
-    public \CommercetoolsSDK\Enums\Type\EventEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'createdAt' => is_string($value) ? $this->createdAt = $value : parent::assignMember($name, $value),
-            'data' => $value instanceof \stdClass ? $this->data = new \CommercetoolsSDK\DTOs\CheckoutMessageOrderPayloadBaseData($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'notificationType' => is_string($value) ? $this->notificationType = \CommercetoolsSDK\Enums\NotificationTypeEnum::from($value) : parent::assignMember($name, $value),
-            'resourceType' => is_string($value) ? $this->resourceType = \CommercetoolsSDK\Enums\SubscriptionResourceTypeId\EventEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \CommercetoolsSDK\Enums\Type\EventEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public CheckoutMessageOrderPayloadBaseData $data;
+
+    #[Required]
+    public string $id;
+
+    #[Wire('notificationType')]
+    public const string NOTIFICATIONTYPE = 'Event';
+
+    #[Required]
+    public CheckoutOrderCreationFailedEventResourceType $resourceType;
+
+    #[Required]
+    public EventType $type;
 }

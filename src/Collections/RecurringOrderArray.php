@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\RecurringOrder> */
-final class RecurringOrderArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\RecurringOrder;
+use \TypedArray\TypedCollection;
+
+final class RecurringOrderArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\RecurringOrder::class;
+    protected RecurringOrder $type;
 }

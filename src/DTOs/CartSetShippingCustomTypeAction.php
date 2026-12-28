@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTOs;
+
+use \CommercetoolsSDK\Collections\FieldContainer;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class CartSetShippingCustomTypeAction extends DTO
+{
+    #[Required]
+    public string $action;
+
+    public FieldContainer $fields;
+
+    public string $shippingKey;
+
+    public TypeResourceIdentifier $type;
+}

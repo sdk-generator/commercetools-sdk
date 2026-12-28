@@ -1,18 +1,18 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class IndividualExclusionProductSelectionType extends \CommercetoolsSDK\DTOs\Product\SelectionType
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \CommercetoolsSDK\Enums\ProductSelectionTypeEnum;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class IndividualExclusionProductSelectionType extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'name',
-        'type',
-    ];
+    #[Required]
+    public ProductSelectionTypeEnum $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    public \CommercetoolsSDK\DTOs\LocalizedString $name;
+    #[Required]
+    public LocalizedString $name;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ParameterOverride> */
-final class ParameterOverrideArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ParameterOverride;
+use \TypedArray\TypedCollection;
+
+final class ParameterOverrideArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ParameterOverride::class;
+    protected ParameterOverride $type;
 }

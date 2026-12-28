@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ToolCustomization> */
-final class ToolCustomizationArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ToolCustomization;
+use \TypedArray\TypedCollection;
+
+final class ToolCustomizationArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ToolCustomization::class;
+    protected ToolCustomization $type;
 }

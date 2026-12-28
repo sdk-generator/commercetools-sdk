@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+
+namespace CommercetoolsSDK\DTOs;
+
+use \SDKRuntime\Attributes\{Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class GraphQLMatchingPriceNotFoundError extends DTO
+{
+    #[Required]
+    public string $code;
+
+    public ChannelReference $channel;
+
+    #[Pattern('^[A-Z]{2}$')]
+    public string $country;
+
+    #[Pattern('^[A-Z]{3}0?$')]
+    public string $currency;
+
+    public CustomerGroupReference $customerGroup;
+
+    #[Required]
+    public string $productId;
+
+    #[Required]
+    public int $variantId;
+}

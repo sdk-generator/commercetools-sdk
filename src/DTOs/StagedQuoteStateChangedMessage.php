@@ -1,36 +1,47 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class StagedQuoteStateChangedMessage extends \CommercetoolsSDK\DTOs\Message
+use \CommercetoolsSDK\Enums\StagedQuoteState;
+use \SDKRuntime\Attributes\{Discriminator, Required};
+use \SDKRuntime\Models\DTO;
+
+final class StagedQuoteStateChangedMessage extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'createdAt',
-        'id',
-        'lastModifiedAt',
-        'oldStagedQuoteState',
-        'resource',
-        'resourceVersion',
-        'sequenceNumber',
-        'stagedQuoteState',
-        'type',
-        'version',
-    ];
+    #[Required]
+    public string $createdAt;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
+    #[Required]
+    public string $id;
 
-    public \CommercetoolsSDK\Enums\StagedQuoteStateEnum $oldStagedQuoteState;
-    public \CommercetoolsSDK\Enums\StagedQuoteStateEnum $stagedQuoteState;
+    #[Required]
+    public string $lastModifiedAt;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'oldStagedQuoteState' => is_string($value) ? $this->oldStagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteStateEnum::from($value) : parent::assignMember($name, $value),
-            'stagedQuoteState' => is_string($value) ? $this->stagedQuoteState = \CommercetoolsSDK\Enums\StagedQuoteStateEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public int $version;
+
+    public CreatedBy $createdBy;
+
+    public LastModifiedBy $lastModifiedBy;
+
+    #[Discriminator('typeId', ['associate-role' => AssociateRoleReference::class, 'attribute-group' => AttributeGroupReference::class, 'business-unit' => BusinessUnitReference::class, 'cart' => CartReference::class, 'cart-discount' => CartDiscountReference::class, 'category' => CategoryReference::class, 'channel' => ChannelReference::class, 'customer' => CustomerReference::class, 'customer-email-token' => CustomerEmailTokenReference::class, 'customer-group' => CustomerGroupReference::class, 'customer-password-token' => CustomerPasswordTokenReference::class, 'direct-discount' => DirectDiscountReference::class, 'discount-code' => DiscountCodeReference::class, 'discount-group' => DiscountGroupReference::class, 'extension' => ExtensionReference::class, 'inventory-entry' => InventoryEntryReference::class, 'key-value-document' => CustomObjectReference::class, 'order' => OrderReference::class, 'order-edit' => OrderEditReference::class, 'payment' => PaymentReference::class, 'payment-method' => PaymentMethodReference::class, 'product' => ProductReference::class, 'product-discount' => ProductDiscountReference::class, 'product-selection' => ProductSelectionReference::class, 'product-tailoring' => ProductTailoringReference::class, 'product-type' => ProductTypeReference::class, 'quote' => QuoteReference::class, 'quote-request' => QuoteRequestReference::class, 'recurrence-policy' => RecurrencePolicyReference::class, 'recurring-order' => RecurringOrderReference::class, 'reservation' => ReservationReference::class, 'review' => ReviewReference::class, 'shipping-method' => ShippingMethodReference::class, 'shopping-list' => ShoppingListReference::class, 'staged-quote' => StagedQuoteReference::class, 'standalone-price' => StandalonePriceReference::class, 'state' => StateReference::class, 'store' => StoreReference::class, 'tax-category' => TaxCategoryReference::class, 'type' => TypeReference::class, 'variant' => VariantReference::class, 'zone' => ZoneReference::class]), Required]
+    public AssociateRoleReference|AttributeGroupReference|BusinessUnitReference|CartDiscountReference|CartReference|CategoryReference|ChannelReference|CustomObjectReference|CustomerEmailTokenReference|CustomerGroupReference|CustomerPasswordTokenReference|CustomerReference|DirectDiscountReference|DiscountCodeReference|DiscountGroupReference|ExtensionReference|InventoryEntryReference|OrderEditReference|OrderReference|PaymentMethodReference|PaymentReference|ProductDiscountReference|ProductReference|ProductSelectionReference|ProductTailoringReference|ProductTypeReference|QuoteReference|QuoteRequestReference|RecurrencePolicyReference|RecurringOrderReference|ReservationReference|ReviewReference|ShippingMethodReference|ShoppingListReference|StagedQuoteReference|StandalonePriceReference|StateReference|StoreReference|TaxCategoryReference|TypeReference|VariantReference|ZoneReference $resource;
+
+    public UserProvidedIdentifiers $resourceUserProvidedIdentifiers;
+
+    #[Required]
+    public int $resourceVersion;
+
+    #[Required]
+    public int $sequenceNumber;
+
+    #[Required]
+    public string $type;
+
+    #[Required]
+    public StagedQuoteState $oldStagedQuoteState;
+
+    #[Required]
+    public StagedQuoteState $stagedQuoteState;
 }

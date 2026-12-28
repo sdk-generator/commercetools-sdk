@@ -1,43 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class RelativeAllocation extends \CommercetoolsSDK\DTOs\Allocation
+use \SDKRuntime\Attributes\{Format, Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class RelativeAllocation extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'percentage',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const array VALIDATION = [
-        'percentage' => [
-            'minimum' => 1,
-            'maximum' => 100,
-            'format' => 'int32',
-        ],
-    ];
-
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    /**
-     * Percentage of the Order total allocated to the Payment Method. For example, `100` allocates the entire Order total.
-     * Format: int32
-     */
-    public int $percentage {
-        set {
-            $this->assigning('percentage', $value);
-            $this->percentage = $value;
-        }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'percentage' => is_int($value) ? $this->percentage = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Format('int32'), Range(min: 1, max: 100)]
+    public int $percentage;
 }

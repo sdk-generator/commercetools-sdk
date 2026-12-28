@@ -1,33 +1,22 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class EnumKeyDoesNotExistError extends \CommercetoolsSDK\DTOs\ErrorObject
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class EnumKeyDoesNotExistError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'conflictingAttributeName',
-        'conflictingEnumKey',
-        'message',
-    ];
+    #[Required]
+    public string $code;
 
-    /**
-     * Name of the conflicting Attribute.
-     */
+    #[Required]
+    public string $message;
+
+    #[Required]
     public string $conflictingAttributeName;
-    /**
-     * Conflicting enum key.
-     */
-    public string $conflictingEnumKey;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'conflictingAttributeName' => is_string($value) ? $this->conflictingAttributeName = $value : parent::assignMember($name, $value),
-            'conflictingEnumKey' => is_string($value) ? $this->conflictingEnumKey = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public string $conflictingEnumKey;
 }

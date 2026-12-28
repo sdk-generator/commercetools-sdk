@@ -4,51 +4,60 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use CommercetoolsSDK\Client;
-use CommercetoolsSDK\Configuration;
-use CommercetoolsSDK\Resources\ByProjectKey\Categories;
-use GuzzleHttp\Client as HttpClient;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
-use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options, SecurityCredentials};
+use \CommercetoolsSDK\Api\ByProjectKey\CategoriesApi;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKClient\Authentication\OAuth2\ClientCredentials;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
 
 final class CategoryOAuthTest extends TestCase
 {
     public function testListingCategoriesAcceptsOneProjectScopedCategoryPermission(): void
     {
         $scope = 'view_categories:fixture-project';
-        $history = [];
-        $stack = HandlerStack::create(new MockHandler([
-            new Response(200, ['Content-Type' => 'application/json'], json_encode([
-                'access_token' => 'fixture-token',
-                'token_type' => 'Bearer',
-                'expires_in' => 3600,
-                'scope' => $scope,
-            ], JSON_THROW_ON_ERROR)),
-            new Response(200, ['Content-Type' => 'application/json'], '{"count":0,"total":0,"results":[]}'),
-        ]));
-        $stack->push(Middleware::history($history));
-        $http = new HttpClient(['handler' => $stack]);
+        $transport = $this->createMock(Transport::class);
+        $transport->expects($this->exactly(2))->method('send')
+            ->willReturnCallback(static function (RequestInterface $request) use ($scope): Response {
+                $headers = ['Content-Type' => 'application/json'];
+                if ($request->getMethod() === 'POST') {
+                    self::assertSame('https://auth.example.test/token', (string) $request->getUri());
+                    parse_str((string) $request->getBody(), $fields);
+                    self::assertSame('client_credentials', $fields['grant_type']);
+                    self::assertSame($scope, $fields['scope']);
 
-        $configuration = new Configuration();
-        $configuration->baseUrl = 'https://api.example.test';
-        $configuration->httpClient = $http;
-        $configuration->securityCredentials = new SecurityCredentials([
-            'oauth_2_0' => new OAuth2ClientCredentials(
-                new OAuth2Endpoints('https://auth.example.test/token'),
-                new OAuth2Client('fixture-client', 'fixture-secret'),
-                new OAuth2Options(scopes: [$scope], http: $http),
-            ),
-        ]);
+                    return new Response(200, $headers, json_encode([
+                        'access_token' => 'fixture-token',
+                        'token_type' => 'Bearer',
+                        'expires_in' => 3600,
+                        'scope' => $scope,
+                    ], JSON_THROW_ON_ERROR));
+                }
 
-        $categories = Client::connect($configuration)->resource(Categories::class)->get('fixture-project');
+                self::assertSame('GET', $request->getMethod());
+                self::assertSame('https://api.example.test/fixture-project/categories', (string) $request->getUri());
+                self::assertSame('Bearer fixture-token', $request->getHeaderLine('Authorization'));
 
+                return new Response(200, $headers, '{"count":0,"total":0,"results":[]}');
+            });
+
+        $provider = new ClientCredentials(
+            'https://auth.example.test/token',
+            'fixture-client',
+            'fixture-secret',
+            scopes: [$scope],
+            transport: $transport,
+        );
+        $connector = new Connector(
+            'https://api.example.test',
+            http_errors: true,
+            transport: $transport,
+            security: new Security(['oauth_2_0' => new Bearer($provider)]),
+        );
+
+        $categories = CategoriesApi::getByProjectKey('fixture-project', connector: $connector);
         self::assertSame(0, $categories->total);
-        self::assertCount(2, $history);
-        self::assertSame('/fixture-project/categories', $history[1]['request']->getUri()->getPath());
-        self::assertSame('Bearer fixture-token', $history[1]['request']->getHeaderLine('Authorization'));
     }
 }

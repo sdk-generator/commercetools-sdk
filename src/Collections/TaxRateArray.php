@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\TaxRate> */
-final class TaxRateArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\TaxRate;
+use \TypedArray\TypedCollection;
+
+final class TaxRateArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\TaxRate::class;
+    protected TaxRate $type;
 }

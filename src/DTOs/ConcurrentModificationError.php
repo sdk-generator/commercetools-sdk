@@ -1,27 +1,18 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ConcurrentModificationError extends \CommercetoolsSDK\DTOs\ErrorObject
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ConcurrentModificationError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'message',
-    ];
+    #[Required]
+    public string $code;
 
-    /**
-     * Current version of the resource.
-     * Format: int64
-     */
+    #[Required]
+    public string $message;
+
     public int $currentVersion;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'currentVersion' => is_int($value) ? $this->currentVersion = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

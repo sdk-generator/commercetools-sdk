@@ -1,105 +1,60 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ShippingMethod extends \CommercetoolsSDK\DTOs\Base\Resource
+use \CommercetoolsSDK\Collections\{LocalizedString, StoreKeyReferenceArray, ZoneRateArray};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class ShippingMethod extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'active',
-        'createdAt',
-        'id',
-        'isDefault',
-        'lastModifiedAt',
-        'name',
-        'stores',
-        'taxCategory',
-        'version',
-        'zoneRates',
-    ];
+    #[Required]
+    public string $createdAt;
 
-    protected const array VALIDATION = [
-        'key' => [
-            'minLength' => 2,
-            'maxLength' => 256,
-            'pattern' => '^[A-Za-z0-9_-]+$',
-        ],
-        'stores' => [
-            'maxItems' => 100,
-        ],
-    ];
+    #[Required]
+    public string $id;
 
-    /**
-     * Indicates if the ShippingMethod is active.
-     *
-     * If `true`, the ShippingMethod can be used during the creation or update of a Cart or Order.
-     */
+    #[Required]
+    public string $lastModifiedAt;
+
+    #[Required]
+    public int $version;
+
+    #[Required]
     public bool $active;
-    /**
-     * Name of the carrier that delivers the parcel, for example `DHL`.
-     */
-    public string $carrier;
-    public \CommercetoolsSDK\DTOs\CreatedBy $createdBy;
-    public \CommercetoolsSDK\DTOs\Custom\Fields $custom;
-    /**
-     * Description of the ShippingMethod.
-     */
-    public string $description;
-    /**
-     * Whether this ShippingMethod is the [Project](ctp:api:type:Project)'s default ShippingMethod. When retrieving [matching Shipping Methods](/projects/shippingMethods#get-matching-shipping-methods), it is returned as the first item in the array. This flag does not automatically apply the Shipping Method to Carts.
-     */
-    public bool $isDefault;
-    /**
-     * User-defined unique identifier of the ShippingMethod.
-     */
-    public string $key {
-        set {
-            $this->assigning('key', $value);
-            $this->key = $value;
-        }
-    }
-    public \CommercetoolsSDK\DTOs\LastModifiedBy $lastModifiedBy;
-    public \CommercetoolsSDK\DTOs\LocalizedString $localizedDescription;
-    public \CommercetoolsSDK\DTOs\LocalizedString $localizedName;
-    /**
-     * Unique name of the ShippingMethod within a [Project](ctp:api:type:Project).
-     */
-    public string $name;
-    /**
-     * Valid [Cart predicate](/projects/predicates#cart-predicates) to select a ShippingMethod for a Cart.
-     */
-    public string $predicate;
-    /**
-     * - If a value exists, the Shipping Method applies to [Carts](ctp:api:type:Cart) with a [Store](ctp:api:type:Store) that matches any Store in this field.
-     * - If empty, the Shipping Method applies to all [Carts](ctp:api:type:Cart), irrespective of a Store.
-     */
-    public \CommercetoolsSDK\Collections\Store\KeyReferenceArray $stores {
-        set {
-            $this->assigning('stores', $value);
-            $this->stores = $value;
-        }
-    }
-    public \CommercetoolsSDK\DTOs\TaxCategory\Reference $taxCategory;
-    /**
-     * Defines [ShippingRates](ctp:api:type:ShippingRate) (prices) for specific Zones.
-     */
-    public \CommercetoolsSDK\Collections\Zone\RateArray $zoneRates;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'carrier' => is_string($value) ? $this->carrier = $value : parent::assignMember($name, $value),
-            'custom' => $value instanceof \stdClass ? $this->custom = new \CommercetoolsSDK\DTOs\Custom\Fields($value) : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'isDefault' => is_bool($value) ? $this->isDefault = $value : parent::assignMember($name, $value),
-            'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'predicate' => is_string($value) ? $this->predicate = $value : parent::assignMember($name, $value),
-            'stores' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->stores = new \CommercetoolsSDK\Collections\Store\KeyReferenceArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Store\KeyReference::class)) : parent::assignMember($name, $value),
-            'zoneRates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->zoneRates = new \CommercetoolsSDK\Collections\Zone\RateArray(\SDKGenerator\Runtime\Hydrator::models($value, \CommercetoolsSDK\DTOs\Zone\Rate::class)) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $carrier;
+
+    public CreatedBy $createdBy;
+
+    public CustomFields $custom;
+
+    public string $description;
+
+    #[Required]
+    public bool $isDefault;
+
+    #[Pattern('^[A-Za-z0-9_-]+$'), Length(min: 2, max: 256)]
+    public string $key;
+
+    public LastModifiedBy $lastModifiedBy;
+
+    public LocalizedString $localizedDescription;
+
+    public LocalizedString $localizedName;
+
+    #[Required]
+    public string $name;
+
+    public string $predicate;
+
+    #[Required, Length(max: 100)]
+    public StoreKeyReferenceArray $stores;
+
+    #[Required]
+    public TaxCategoryReference $taxCategory;
+
+    #[Required]
+    public ZoneRateArray $zoneRates;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\StandalonePrice> */
-final class StandalonePriceArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\StandalonePrice;
+use \TypedArray\TypedCollection;
+
+final class StandalonePriceArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\StandalonePrice::class;
+    protected StandalonePrice $type;
 }

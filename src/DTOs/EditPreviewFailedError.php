@@ -1,16 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class EditPreviewFailedError extends \CommercetoolsSDK\DTOs\ErrorObject
-{
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'message',
-        'result',
-    ];
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \CommercetoolsSDK\DTOs\Order\EditPreviewFailure $result;
+final class EditPreviewFailedError extends DTO
+{
+    #[Required]
+    public string $code;
+
+    #[Required]
+    public string $message;
+
+    #[Required]
+    public OrderEditPreviewFailure $result;
 }

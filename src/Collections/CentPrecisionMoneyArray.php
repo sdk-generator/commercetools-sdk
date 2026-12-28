@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\CentPrecisionMoney> */
-final class CentPrecisionMoneyArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\CentPrecisionMoney;
+use \TypedArray\TypedCollection;
+
+final class CentPrecisionMoneyArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\CentPrecisionMoney::class;
+    protected CentPrecisionMoney $type;
 }

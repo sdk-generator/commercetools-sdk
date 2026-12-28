@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ApiClient> */
-final class ApiClientArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ApiClient;
+use \TypedArray\TypedCollection;
+
+final class ApiClientArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ApiClient::class;
+    protected ApiClient $type;
 }

@@ -1,30 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class HttpDestination extends \CommercetoolsSDK\DTOs\Extension\Destination
+use \SDKRuntime\Attributes\{Discriminator, Required};
+use \SDKRuntime\Models\DTO;
+
+final class HttpDestination extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'type',
-        'url',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
+    #[Discriminator('type', ['AuthorizationHeader' => AuthorizationHeaderAuthentication::class, 'AzureFunctions' => AzureFunctionsAuthentication::class])]
+    public AuthorizationHeaderAuthentication|AzureFunctionsAuthentication $authentication;
 
-    public \CommercetoolsSDK\DTOs\HttpDestinationAuthentication $authentication;
-    /**
-     * URL to the target destination.
-     */
+    #[Required]
     public string $url;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

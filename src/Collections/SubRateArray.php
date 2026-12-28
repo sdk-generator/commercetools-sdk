@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\SubRate> */
-final class SubRateArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\SubRate;
+use \TypedArray\TypedCollection;
+
+final class SubRateArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\SubRate::class;
+    protected SubRate $type;
 }

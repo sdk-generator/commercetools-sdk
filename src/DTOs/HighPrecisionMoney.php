@@ -1,40 +1,26 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class HighPrecisionMoney extends \CommercetoolsSDK\DTOs\TypedMoney
+use \CommercetoolsSDK\Enums\MoneyType;
+use \SDKRuntime\Attributes\{Format, Pattern, Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class HighPrecisionMoney extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'centAmount',
-        'currencyCode',
-        'fractionDigits',
-        'preciseAmount',
-        'type',
-    ];
+    #[Required]
+    public int $centAmount;
 
-    protected const array VALIDATION = [
-        'fractionDigits' => [
-            'maximum' => 20,
-            'format' => 'int32',
-        ],
-    ];
+    #[Required, Pattern('^[A-Z]{3}0?$')]
+    public string $currencyCode;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
+    #[Required, Format('int32'), Range(max: 20)]
+    public int $fractionDigits;
 
-    /**
-     * Amount in 1 / (10 ^ `fractionDigits`) of a currency.
-     * Format: int64
-     */
+    #[Required]
+    public MoneyType $type;
+
+    #[Required]
     public int $preciseAmount;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'preciseAmount' => is_int($value) ? $this->preciseAmount = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

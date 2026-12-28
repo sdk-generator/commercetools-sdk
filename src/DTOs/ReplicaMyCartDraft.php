@@ -1,14 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ReplicaMyCartDraft extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'reference',
-    ];
+use \stdClass;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \CommercetoolsSDK\DTOs\ReplicaMyCartDraft\ReferenceDTO $reference;
+final class ReplicaMyCartDraft extends DTO
+{
+    #[Required]
+    public stdClass $reference;
 }

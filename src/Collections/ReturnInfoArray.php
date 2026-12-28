@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\ReturnInfo> */
-final class ReturnInfoArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\ReturnInfo;
+use \TypedArray\TypedCollection;
+
+final class ReturnInfoArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\ReturnInfo::class;
+    protected ReturnInfo $type;
 }

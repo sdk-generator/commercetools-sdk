@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\McpServer> */
-final class McpServerArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\McpServer;
+use \TypedArray\TypedCollection;
+
+final class McpServerArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\McpServer::class;
+    protected McpServer $type;
 }

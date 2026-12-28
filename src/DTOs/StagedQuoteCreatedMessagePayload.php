@@ -1,15 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class StagedQuoteCreatedMessagePayload extends \CommercetoolsSDK\DTOs\Message\Payload
-{
-    public const array REQUIRED_FIELDS = [
-        'stagedQuote',
-        'type',
-    ];
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \CommercetoolsSDK\DTOs\StagedQuote $stagedQuote;
+final class StagedQuoteCreatedMessagePayload extends DTO
+{
+    #[Required]
+    public string $type;
+
+    #[Required]
+    public StagedQuote $stagedQuote;
 }

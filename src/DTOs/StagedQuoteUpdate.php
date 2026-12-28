@@ -1,32 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class StagedQuoteUpdate extends \SDKGenerator\Runtime\DTO
+use \CommercetoolsSDK\Collections\StagedQuoteUpdate\Actions;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class StagedQuoteUpdate extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'actions',
-        'version',
-    ];
+    #[Required]
+    public Actions $actions;
 
-    /**
-     * Update actions to be performed on the [StagedQuote](ctp:api:type:StagedQuote).
-     */
-    public \CommercetoolsSDK\Collections\StagedQuoteUpdateActionArray $actions;
-    /**
-     * Expected version of the [StagedQuote](ctp:api:type:StagedQuote) to which the changes should be applied.
-     * If the expected version does not match the actual version, a [ConcurrentModification](ctp:api:type:ConcurrentModificationError) error will be returned.
-     * Format: int64
-     */
+    #[Required]
     public int $version;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'version' => is_int($value) ? $this->version = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

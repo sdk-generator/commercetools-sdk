@@ -1,26 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class AbsoluteAllocationDraft extends \CommercetoolsSDK\DTOs\AllocationDraft
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class AbsoluteAllocationDraft extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'amount',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    public \CommercetoolsSDK\DTOs\HighPrecisionMoneyDraft $amount;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => $value instanceof \stdClass ? $this->amount = new \CommercetoolsSDK\DTOs\HighPrecisionMoneyDraft($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public HighPrecisionMoneyDraft $amount;
 }

@@ -1,31 +1,20 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ClassificationShippingRateInput extends \CommercetoolsSDK\DTOs\ShippingRateInput
+use \CommercetoolsSDK\Collections\LocalizedString;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ClassificationShippingRateInput extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'key',
-        'label',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
-    protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
-
-    /**
-     * Key of the value used as a programmatic identifier.
-     */
+    #[Required]
     public string $key;
-    public \CommercetoolsSDK\DTOs\LocalizedString $label;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public LocalizedString $label;
 }

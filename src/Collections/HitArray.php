@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\Hit> */
-final class HitArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\Hit;
+use \TypedArray\TypedCollection;
+
+final class HitArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\Hit::class;
+    protected Hit $type;
 }

@@ -1,29 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class StagedQuoteStateTransitionMessagePayload extends \CommercetoolsSDK\DTOs\Message\Payload
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class StagedQuoteStateTransitionMessagePayload extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'force',
-        'state',
-        'type',
-    ];
+    #[Required]
+    public string $type;
 
-    /**
-     * Whether [State](ctp:api:type:State) transition validations were turned off during the [Transition State](ctp:api:type:StagedQuoteTransitionStateAction) update action.
-     */
+    #[Required]
     public bool $force;
-    public \CommercetoolsSDK\DTOs\State\Reference $oldState;
-    public \CommercetoolsSDK\DTOs\State\Reference $state;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'force' => is_bool($value) ? $this->force = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public StateReference $oldState;
+
+    #[Required]
+    public StateReference $state;
 }

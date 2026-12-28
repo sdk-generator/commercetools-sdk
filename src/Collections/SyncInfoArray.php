@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CommercetoolsSDK\DTOs\SyncInfo> */
-final class SyncInfoArray extends \TypedArray\TypedArray
+use \CommercetoolsSDK\DTOs\SyncInfo;
+use \TypedArray\TypedCollection;
+
+final class SyncInfoArray extends TypedCollection
 {
-    protected string $expected_type = \CommercetoolsSDK\DTOs\SyncInfo::class;
+    protected SyncInfo $type;
 }

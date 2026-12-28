@@ -1,13 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CommercetoolsSDK\DTOs;
 
-final class ExpiredCustomerPasswordTokenError extends \CommercetoolsSDK\DTOs\ErrorObject
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ExpiredCustomerPasswordTokenError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'code',
-        'message',
-    ];
+    #[Required]
+    public string $code;
+
+    #[Required]
+    public string $message;
 }
